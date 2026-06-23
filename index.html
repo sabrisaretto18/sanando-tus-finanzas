@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanando Tus Finanzas en 30 días</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,900;1,500;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-dark:#2A2219;
+  --bg-dark-2:#372C21;
+  --bg-cream:#F5EFE4;
+  --bg-card:#ECE2D0;
+  --bg-card-2:#E3D6BE;
+  --ink:#2A2219;
+  --ink-soft:#6B5D4D;
+  --ink-faint:#9C8E7B;
+  --gold:#B07F4A;
+  --gold-soft:#D2A878;
+  --gold-line:rgba(176,127,74,0.35);
+  --forest:#3F5D4C;
+  --forest-soft:#E4EAE3;
+  --teal:#33545E;
+  --teal-soft:#E2EAEB;
+  --rust:#8B4734;
+  --rust-soft:#F1E2DC;
+  --cream-line:#D9CAAE;
+  --dark-line:#4A3D2C;
+  --white:#FBF8F1;
+  --shadow:0 18px 40px -20px rgba(42,34,25,0.35);
+  --font-display:'Playfair Display', Georgia, serif;
+  --font-body:'Inter', -apple-system, sans-serif;
+  --radius:3px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:var(--font-body);
+  background:var(--bg-cream);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.55;
+}
+img,svg{display:block;max-width:100%;}
+button{font-family:inherit;cursor:pointer;}
+input,textarea{font-family:inherit;}
+a{color:inherit;}
+.eyebrow{
+  font-size:0.72rem;
+  letter-spacing:0.16em;
+  text-transform:uppercase;
+  font-weight:700;
+  color:var(--gold);
+}
+.serif{font-family:var(--font-display);}
+.divider{height:1px;background:var(--cream-line);border:none;margin:28px 0;}
+.divider-dark{height:1px;background:var(--dark-line);border:none;margin:20px 0;}
+
+/* ---------- layout shells ---------- */
+#app{min-height:100vh;}
+.app-shell{display:flex;min-height:100vh;}
+.topbar{
+  position:sticky;top:0;z-index:40;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 22px;background:var(--bg-dark);
+  border-bottom:1px solid var(--dark-line);
+}
+.topbar .brand{display:flex;align-items:center;gap:10px;color:var(--white);cursor:pointer;}
+.brand-mark{width:28px;height:28px;flex:none;}
+.brand-name{font-family:var(--font-display);font-weight:700;font-size:1.0rem;letter-spacing:0.01em;}
+.topbar .nav-actions{display:flex;align-items:center;gap:8px;}
+.iconbtn{
+  background:transparent;border:1px solid var(--dark-line);color:var(--white);
+  padding:8px 14px;border-radius:var(--radius);font-size:0.78rem;font-weight:600;
+  letter-spacing:0.02em;display:flex;align-items:center;gap:6px;
+}
+.iconbtn:hover{border-color:var(--gold-soft);color:var(--gold-soft);}
+.iconbtn.drawer-toggle{display:none;}
+
+.main-area{display:flex;flex:1;width:100%;align-items:stretch;}
+
+/* ---------- path nav (sidebar) ---------- */
+.path-nav{
+  width:300px;flex:none;background:var(--bg-dark);color:var(--white);
+  padding:26px 20px 60px;overflow-y:auto;
+  border-right:1px solid var(--dark-line);
+}
+.path-nav h3{
+  font-family:var(--font-display);font-size:0.95rem;font-weight:600;color:var(--gold-soft);
+  margin:0 0 18px;letter-spacing:0.02em;
+}
+.part-block{position:relative;padding-left:22px;margin-bottom:6px;}
+.part-block::before{
+  content:'';position:absolute;left:6px;top:26px;bottom:-6px;width:1px;background:var(--dark-line);
+}
+.part-block:last-child::before{display:none;}
+.part-dot{
+  position:absolute;left:0;top:3px;width:13px;height:13px;border-radius:50%;
+  background:var(--bg-dark-2);border:1.5px solid var(--ink-faint);
+}
+.part-dot.done{background:var(--gold);border-color:var(--gold);}
+.part-dot.active{border-color:var(--gold-soft);box-shadow:0 0 0 3px rgba(176,127,74,0.25);}
+.part-head{
+  display:flex;align-items:baseline;gap:8px;cursor:default;margin-bottom:8px;
+}
+.part-num{font-family:var(--font-display);font-size:0.72rem;color:var(--ink-faint);font-weight:700;}
+.part-title{font-size:0.84rem;font-weight:700;color:var(--white);letter-spacing:0.01em;}
+.chapter-row{
+  display:flex;align-items:center;gap:9px;padding:7px 8px;margin:1px -8px 1px -8px;
+  border-radius:var(--radius);cursor:pointer;font-size:0.82rem;color:var(--ink-faint);
+  transition:background .15s ease;
+}
+.chapter-row:hover{background:rgba(255,255,255,0.05);color:var(--white);}
+.chapter-row.is-current{background:rgba(176,127,74,0.16);color:var(--white);font-weight:600;}
+.chapter-row.is-done{color:#D8CBB3;}
+.chapter-dot{width:7px;height:7px;border-radius:50%;background:var(--ink-faint);flex:none;}
+.chapter-row.is-done .chapter-dot{background:var(--gold);}
+.chapter-row.is-current .chapter-dot{background:var(--gold-soft);box-shadow:0 0 0 3px rgba(210,168,120,0.25);}
+.chapter-check{margin-left:auto;color:var(--gold);font-size:0.75rem;}
+.nav-bottom-link{
+  display:flex;align-items:center;gap:8px;margin-top:22px;padding:11px 12px;
+  border:1px solid var(--dark-line);border-radius:var(--radius);color:var(--gold-soft);
+  font-size:0.8rem;font-weight:700;letter-spacing:0.02em;
+}
+.nav-bottom-link:hover{border-color:var(--gold-soft);}
+
+.drawer-backdrop{display:none;}
+
+/* ---------- content area ---------- */
+.content-area{flex:1;min-width:0;display:flex;justify-content:center;}
+.content-inner{width:100%;max-width:760px;padding:48px 28px 100px;}
+
+/* ---------- cover ---------- */
+.cover-view{
+  min-height:100vh;width:100%;display:flex;flex-direction:column;
+  background:radial-gradient(circle at 75% 8%, rgba(176,127,74,0.16), transparent 45%), var(--bg-dark);
+  color:var(--white);
+}
+.cover-inner{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:60px 24px;max-width:680px;margin:0 auto;
+}
+.cover-eyebrow{color:var(--gold-soft);margin-bottom:18px;}
+.cover-title{
+  font-family:var(--font-display);font-weight:900;font-size:clamp(2.4rem,7vw,4rem);
+  line-height:1.04;margin:0;
+}
+.cover-title .line2{color:var(--gold-soft);display:block;font-style:italic;font-weight:600;}
+.cover-sub{
+  font-family:var(--font-display);font-style:italic;font-size:1.1rem;color:#D8CBB3;
+  margin:20px 0 6px;max-width:480px;
+}
+.cover-tag{font-size:0.85rem;color:var(--ink-faint);margin-top:4px;letter-spacing:0.02em;}
+.cover-art{margin:34px 0;}
+.cover-ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:30px;}
+.cover-foot{padding:20px;text-align:center;font-size:0.72rem;color:var(--ink-faint);letter-spacing:0.03em;}
+
+/* ---------- buttons ---------- */
+.btn{
+  border-radius:var(--radius);padding:13px 26px;font-size:0.85rem;font-weight:700;
+  letter-spacing:0.02em;border:1px solid transparent;display:inline-flex;align-items:center;gap:8px;
+}
+.btn-gold{background:var(--gold);color:var(--bg-dark);}
+.btn-gold:hover{background:var(--gold-soft);}
+.btn-outline-light{background:transparent;border-color:rgba(251,248,241,0.35);color:var(--white);}
+.btn-outline-light:hover{border-color:var(--gold-soft);color:var(--gold-soft);}
+.btn-outline{background:transparent;border-color:var(--ink);color:var(--ink);}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+.btn-dark{background:var(--ink);color:var(--white);}
+.btn-dark:hover{background:var(--bg-dark-2);}
+.btn-sm{padding:8px 16px;font-size:0.76rem;}
+.btn-block{width:100%;justify-content:center;}
+.btn[disabled]{opacity:0.4;pointer-events:none;}
+
+/* ---------- chapter header ---------- */
+.chapter-head{position:relative;padding-bottom:26px;margin-bottom:8px;overflow:hidden;}
+.chapter-numeral{
+  position:absolute;right:-10px;top:-34px;font-family:var(--font-display);font-weight:900;
+  font-size:9rem;line-height:1;color:rgba(176,127,74,0.13);z-index:0;user-select:none;pointer-events:none;
+}
+.chapter-head-content{position:relative;z-index:1;}
+.chapter-eyebrow{margin-bottom:14px;}
+.chapter-title{font-family:var(--font-display);font-weight:700;font-size:clamp(1.7rem,4vw,2.3rem);margin:0 0 8px;line-height:1.12;}
+.chapter-sub{font-family:var(--font-display);font-style:italic;color:var(--ink-soft);font-size:1.02rem;margin:0;}
+
+/* ---------- content blocks ---------- */
+.block{margin:22px 0;}
+.block p{margin:0;font-size:0.98rem;color:var(--ink);}
+.block-quote{
+  border-left:3px solid var(--gold);padding:4px 0 4px 18px;font-family:var(--font-display);
+  font-style:italic;font-size:1.08rem;color:var(--ink);
+}
+.callout{
+  background:var(--bg-card);border-left:3px solid var(--gold);border-radius:var(--radius);
+  padding:18px 20px;font-size:0.92rem;
+}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:6px;}
+.cards-grid.cols-2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
+.info-card{
+  background:var(--bg-card);border-radius:var(--radius);padding:16px 18px;border:1px solid var(--cream-line);
+}
+.info-card .card-title{font-weight:700;font-size:0.88rem;margin-bottom:6px;color:var(--ink);}
+.info-card .card-title.serif-it{font-family:var(--font-display);font-style:italic;font-weight:600;font-size:0.98rem;}
+.info-card .card-body{font-size:0.86rem;color:var(--ink-soft);}
+.tag{
+  display:inline-block;font-size:0.65rem;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;
+  padding:2px 8px;border-radius:20px;margin-bottom:8px;
+}
+.tag-low{background:var(--forest-soft);color:var(--forest);}
+.tag-mid{background:var(--gold-soft);color:#5C3E1F;}
+.tag-none{background:var(--teal-soft);color:var(--teal);}
+
+.steps-list{margin-top:10px;}
+.step-row{display:flex;gap:16px;padding:14px 0;border-top:1px solid var(--cream-line);}
+.step-row:first-child{border-top:none;}
+.step-n{
+  font-family:var(--font-display);font-weight:700;font-size:1.3rem;color:var(--gold);width:34px;flex:none;
+}
+.step-title{font-weight:700;font-size:0.9rem;margin-bottom:2px;}
+.step-body{font-size:0.86rem;color:var(--ink-soft);}
+
+/* ---------- exercise card ---------- */
+.exercise{
+  margin:30px 0;background:var(--white);border:1px solid var(--cream-line);border-radius:var(--radius);
+  box-shadow:var(--shadow);overflow:hidden;
+}
+.exercise-head{padding:20px 22px 14px;border-bottom:1px solid var(--cream-line);background:var(--bg-card);}
+.exercise-eyebrow{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.exercise-title{font-family:var(--font-display);font-weight:700;font-size:1.08rem;margin:0;}
+.exercise-desc{font-size:0.85rem;color:var(--ink-soft);margin-top:6px;}
+.exercise-body{padding:20px 22px 22px;}
+.field-row{margin-bottom:14px;}
+.field-row label{display:block;font-size:0.78rem;font-weight:600;color:var(--ink-soft);margin-bottom:6px;}
+.field-row input[type=text],.field-row input[type=number],.field-row textarea{
+  width:100%;padding:10px 12px;border:1px solid var(--cream-line);border-radius:var(--radius);
+  background:var(--bg-cream);font-size:0.92rem;color:var(--ink);
+}
+.field-row textarea{min-height:74px;resize:vertical;}
+.field-row input:focus,.field-row textarea:focus{outline:2px solid var(--gold-soft);outline-offset:1px;}
+.field-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;}
+
+.likert-group{margin-bottom:16px;}
+.likert-q{font-size:0.88rem;margin-bottom:8px;font-weight:500;}
+.likert-btns{display:flex;gap:6px;flex-wrap:wrap;}
+.likert-btn{
+  flex:1;min-width:84px;border:1px solid var(--cream-line);background:var(--bg-cream);
+  border-radius:var(--radius);padding:8px 6px;font-size:0.72rem;font-weight:600;color:var(--ink-soft);
+  text-align:center;
+}
+.likert-btn.active{background:var(--gold);border-color:var(--gold);color:var(--bg-dark);}
+.likert-group-label{
+  font-family:var(--font-display);font-style:italic;font-size:0.82rem;color:var(--gold);
+  margin:18px 0 10px;
+}
+
+.choice-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px;}
+.choice-card{
+  border:1.5px solid var(--cream-line);border-radius:var(--radius);padding:16px;cursor:pointer;background:var(--bg-cream);
+}
+.choice-card.selected{border-color:var(--gold);background:var(--bg-card);}
+.choice-card .ct{font-weight:700;font-size:0.9rem;margin-bottom:4px;}
+.choice-card .cd{font-size:0.82rem;color:var(--ink-soft);}
+
+.checklist-item{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-top:1px solid var(--cream-line);}
+.checklist-item:first-child{border-top:none;}
+.checklist-item input{margin-top:3px;width:16px;height:16px;accent-color:var(--gold);flex:none;}
+.checklist-item label{font-size:0.88rem;}
+
+table.deuda-table{width:100%;border-collapse:collapse;font-size:0.82rem;margin-bottom:10px;}
+table.deuda-table th{
+  text-align:left;font-size:0.68rem;letter-spacing:0.04em;text-transform:uppercase;color:var(--ink-faint);
+  padding:6px 8px;border-bottom:1px solid var(--cream-line);font-weight:700;
+}
+table.deuda-table td{padding:6px 8px;border-bottom:1px solid var(--cream-line);}
+table.deuda-table input{
+  width:100%;padding:6px 7px;border:1px solid var(--cream-line);border-radius:var(--radius);
+  background:var(--bg-cream);font-size:0.82rem;
+}
+.row-del{background:none;border:none;color:var(--rust);font-size:0.95rem;font-weight:700;}
+
+.result-box{
+  margin-top:16px;padding:16px 18px;border-radius:var(--radius);background:var(--bg-card-2);
+  border-left:3px solid var(--gold);
+}
+.result-score{font-family:var(--font-display);font-weight:900;font-size:1.8rem;color:var(--ink);}
+.result-band{font-weight:700;font-size:0.88rem;color:var(--gold);text-transform:uppercase;letter-spacing:0.03em;margin-top:2px;}
+.result-desc{font-size:0.85rem;color:var(--ink-soft);margin-top:6px;}
+
+.bucket-row{display:flex;align-items:stretch;border-radius:var(--radius);overflow:hidden;margin-bottom:8px;}
+.bucket-card{flex:1;padding:14px 16px;color:var(--white);}
+.bucket-pct{font-family:var(--font-display);font-weight:800;font-size:1.5rem;}
+.bucket-label{font-size:0.74rem;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;opacity:0.9;}
+.bucket-amount{font-size:1.05rem;font-weight:700;margin-top:4px;}
+.bucket-desc{font-size:0.74rem;opacity:0.85;margin-top:4px;}
+.bg-teal{background:var(--teal);}
+.bg-gold2{background:#9C6E3D;}
+.bg-forest{background:var(--forest);}
+
+.fase-bar{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;border-radius:var(--radius);margin-bottom:8px;color:var(--white);font-size:0.84rem;}
+.fase-bar .fl{font-weight:700;}
+.fase-bar .fr{font-weight:800;font-family:var(--font-display);}
+
+.progress-track{height:8px;background:var(--cream-line);border-radius:20px;overflow:hidden;margin-top:8px;}
+.progress-fill{height:100%;background:var(--gold);border-radius:20px;transition:width .4s ease;}
+
+.slider-row{padding:10px 0;border-top:1px solid var(--cream-line);}
+.slider-row:first-child{border-top:none;}
+.slider-row .sq{font-size:0.82rem;margin-bottom:6px;}
+.slider-row .sline{display:flex;align-items:center;gap:10px;}
+.slider-row input[type=range]{flex:1;accent-color:var(--gold);}
+.slider-val{
+  width:28px;height:28px;border-radius:50%;background:var(--bg-card);display:flex;align-items:center;
+  justify-content:center;font-size:0.78rem;font-weight:700;flex:none;
+}
+.total-bar{
+  position:sticky;bottom:0;background:var(--white);border-top:1px solid var(--cream-line);
+  padding:12px 22px;margin:0 -22px -22px;display:flex;align-items:center;justify-content:space-between;
+}
+.save-feedback{font-size:0.78rem;color:var(--forest);font-weight:700;opacity:0;transition:opacity .3s;}
+.save-feedback.show{opacity:1;}
+
+.belief-top{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--cream-line);}
+.belief-top:first-child{border-top:none;}
+.belief-rank{font-family:var(--font-display);font-weight:800;color:var(--gold);font-size:1rem;width:22px;flex:none;}
+
+/* footer nav */
+.chapter-footer{display:flex;justify-content:space-between;align-items:center;margin-top:40px;gap:10px;flex-wrap:wrap;}
+.footer-link{font-size:0.8rem;font-weight:700;color:var(--ink-soft);}
+.footer-link:hover{color:var(--gold);}
+
+/* dashboard */
+.dash-hero{display:flex;align-items:center;gap:24px;margin-bottom:30px;flex-wrap:wrap;}
+.ring-wrap{position:relative;width:108px;height:108px;flex:none;}
+.ring-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;}
+.ring-num b{font-family:var(--font-display);font-size:1.5rem;}
+.ring-num span{font-size:0.62rem;color:var(--ink-soft);letter-spacing:0.03em;text-transform:uppercase;}
+.dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;}
+.dash-card{background:var(--white);border:1px solid var(--cream-line);border-radius:var(--radius);padding:18px 20px;}
+.dash-card h4{font-family:var(--font-display);font-size:0.98rem;margin:0 0 10px;display:flex;align-items:center;justify-content:space-between;}
+.dash-empty{font-size:0.82rem;color:var(--ink-faint);}
+.mini-stat{display:flex;justify-content:space-between;font-size:0.84rem;padding:5px 0;border-top:1px solid var(--cream-line);}
+.mini-stat:first-child{border-top:none;}
+.history-tag{font-size:0.7rem;color:var(--ink-faint);}
+.danger-zone{margin-top:40px;padding-top:20px;border-top:1px solid var(--cream-line);}
+
+/* closing */
+.closing-view{text-align:center;padding:30px 0;}
+.closing-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;text-align:left;margin-top:22px;}
+
+/* responsive */
+@media (max-width: 900px){
+  .path-nav{
+    position:fixed;left:0;top:0;bottom:0;z-index:60;transform:translateX(-100%);
+    transition:transform .25s ease;width:84vw;max-width:320px;box-shadow:30px 0 60px rgba(0,0,0,0.3);
+  }
+  .path-nav.open{transform:translateX(0);}
+  .drawer-backdrop{
+    display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:55;
+  }
+  .drawer-backdrop.open{display:block;}
+  .iconbtn.drawer-toggle{display:flex;}
+  .content-inner{padding:32px 18px 80px;}
+  .chapter-numeral{font-size:6rem;top:-22px;right:-6px;}
+}
+@media (max-width:560px){
+  .cover-title{font-size:2.1rem;}
+  .topbar .brand-name{display:none;}
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important;animation:none !important;}
+}
+
+.fade-in{animation:fadeIn .35s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* ============================================================
+   DATA
+   ============================================================ */
+const PARTES = [
+  {n:1, title:"Diagnóstico y Origen", chs:[1,2]},
+  {n:2, title:"Mentalidad Financiera", chs:[3]},
+  {n:3, title:"Presupuesto Simple", chs:[4,5]},
+  {n:4, title:"Eliminar Deudas", chs:[6,7]},
+  {n:5, title:"Fondo de Emergencia", chs:[8]},
+  {n:6, title:"El Dinero y tu Atención", chs:[9]},
+  {n:7, title:"Creencias y Hábito", chs:[10,11]},
+  {n:8, title:"Crear Riqueza Real", chs:[12,13]},
+];
+
+const CHAPTERS = [
+{
+  id:1, parte:1,
+  title:"¿Dónde estás hoy?",
+  subtitle:"Los números que importan antes de cualquier plan",
+  blocks:[
+    {type:'p', text:"Antes de cualquier plan necesitas saber desde dónde partes. La mayoría evita mirar sus números porque da miedo — y ese miedo es justo lo que te mantiene estancado. Mirarlo no empeora la situación: la claridad siempre es el primer paso."},
+    {type:'p', text:"Vivir con la sensación vaga de que “las cosas no van bien”, sin saber exactamente por qué, tiene un nombre: piloto automático financiero. Mientras estés ahí, el dinero decide por ti."}
+  ],
+  exercises:[
+    {type:'numbers', id:'numeros', title:"Tus 5 números reales", desc:"Sin estimaciones. Revisa tus cuentas reales — este ejercicio toma 20 minutos y puede cambiar la dirección de tu vida financiera."},
+    {type:'autoeval', id:'autoeval1', title:"Autoevaluación: ¿en qué estado están tus finanzas?",
+      desc:"Puntúa cada frase del 1 al 3, con honestidad.",
+      scaleLabels:["Casi nunca","A veces","Siempre"],
+      groups:[
+        {label:"Conciencia", qs:["¿Sabes exactamente cuánto dinero entra cada mes?","¿Sabes exactamente cuánto gastas cada mes?","¿Conoces el total exacto de tus deudas?"]},
+        {label:"Control", qs:["¿Llegas a fin de mes sin usar crédito para básicos?","¿Tienes un presupuesto que revisas regularmente?","¿Separas dinero para ahorro antes de gastar?"]},
+        {label:"Futuro", qs:["¿Tienes un fondo de emergencia de al menos 1 mes?","¿Estás reduciendo tus deudas mes a mes?","¿Tienes dinero invertido o en proceso?"]}
+      ],
+      max:27,
+      bands:[
+        {min:9,max:15,label:"Punto de partida",desc:"Tus finanzas operan en piloto automático. Esta guía está hecha exactamente para ti."},
+        {min:16,max:22,label:"En proceso",desc:"Tienes conciencia pero te falta sistema. Aquí encontrarás la estructura que falta."},
+        {min:23,max:27,label:"Base sólida",desc:"Buenas bases. El trabajo ahora es optimizar, acelerar y construir más riqueza."}
+      ]
+    }
+  ]
+},
+{
+  id:2, parte:1,
+  title:"Tu historia con el dinero",
+  subtitle:"Por qué haces lo que haces, aunque sepas que no funciona",
+  blocks:[
+    {type:'p', text:"La mayoría de tus patrones con el dinero se formaron antes de los 10 años. No los elegiste: los absorbiste, y hoy los repites en piloto automático sin darte cuenta. Cuando entiendes el origen de un patrón, puedes empezar a cambiarlo."},
+    {type:'cards', title:"Patrones comunes que vienen de tu infancia", items:[
+      {title:"Dinero como conflicto", body:"Si en tu casa el dinero generaba peleas, hoy probablemente evitas mirar tus números — no por el dinero en sí, sino por la incomodidad que aprendiste a asociarle."},
+      {title:"Gasto sin ahorro", body:"Si viste a tus padres gastar todo sin ahorrar, hoy probablemente repites el patrón sin notarlo. El gasto impulsivo se siente normal porque siempre lo fue."},
+      {title:"Escasez", body:"Si el dinero era escaso y había que “cuidarlo mucho”, hoy puede darte ansiedad gastar aunque puedas — o gastar de más por rebeldía inconsciente contra esa escasez."},
+      {title:"Estatus", body:"Si el dinero era símbolo de estatus, hoy puedes gastar para proyectar imagen aunque no tengas resuelto lo básico."}
+    ]}
+  ],
+  exercises:[
+    {type:'journal', id:'historia', title:"Reconocer mi patrón del dinero",
+      desc:"No hay respuestas correctas ni incorrectas. Al escribirlas, vuelves consciente algo que hoy es automático — y lo que es consciente, se puede cambiar.",
+      prompts:[
+        "¿Qué haces cuando necesitas dinero? (¿pides prestado, usas tarjeta, buscas trabajo extra, vendes algo?)",
+        "¿Tus ingresos son constantes o esporádicos? ¿Crecientes o decrecientes?",
+        "Cuando recibes dinero, ¿se queda contigo o se va rápido? ¿Sientes urgencia de gastarlo?",
+        "¿Qué frase recuerdas que tu familia decía sobre el dinero cuando eras niño/a?",
+        "Ahora que reconoces tu patrón — ¿qué es lo primero que quieres cambiar?"
+      ]
+    }
+  ]
+},
+{
+  id:3, parte:2,
+  title:"El entrenamiento de tu mente financiera",
+  subtitle:"El capítulo más importante de esta guía",
+  blocks:[
+    {type:'p', text:"Puedes tener el mejor presupuesto del mundo y seguir quebrado. El dinero es 80% psicología y 20% matemática — y eso solo cambia entrenando la mente, igual que un atleta entrena el cuerpo todos los días, no por perfección, sino porque el proceso está activo."},
+    {type:'steps', title:"La cadena de transformación de $100 invertidos en ti", items:[
+      {title:"$100 en conocimiento", body:"Un libro, un curso, una mentalidad nueva."},
+      {title:"Cambian tus pensamientos", body:"Empiezas a ver el dinero diferente."},
+      {title:"Cambian tus sentimientos", body:"Seguridad, fe, gratitud, ganas de seguir."},
+      {title:"Cambian tus decisiones", body:"Actúas diferente porque piensas diferente."},
+      {title:"Cambian tus resultados", body:"La riqueza se construye de adentro hacia afuera."}
+    ]},
+    {type:'cards', title:"Lo que dicen los grandes libros sobre mentalidad de dinero", cols2:true, items:[
+      {title:"Napoleon Hill · Piense y Hágase Rico", quote:true, body:"“Todo lo que la mente puede concebir y creer, puede lograrlo.”"},
+      {title:"Robert Kiyosaki · Padre Rico, Padre Pobre", quote:true, body:"“Los ricos no trabajan por dinero. Hacen que el dinero trabaje para ellos.”"},
+      {title:"Thomas Stanley · El Millonario de la Puerta de Al Lado", quote:true, body:"“Los verdaderos millonarios viven por debajo de sus posibilidades.”"},
+      {title:"Morgan Housel · Psicología del Dinero", quote:true, body:"“El comportamiento financiero importa más que la inteligencia financiera.”"}
+    ]},
+    {type:'quote', text:"Leer esta guía es sembrar la semilla. Pero debes regarla todos los días — estudiar, revisar, practicar — y esperar con paciencia a que el árbol del dinero florezca."}
+  ],
+  exercises:[
+    {type:'journal', id:'compromiso', title:"Compromiso de entrenamiento", desc:"Una sola pregunta — concreta.",
+      prompts:["¿Qué vas a hacer hoy, de forma específica, para entrenar tu mente financiera?"]}
+  ]
+},
+{
+  id:4, parte:3,
+  title:"El mapa de tu dinero",
+  subtitle:"La regla 50/30/20",
+  blocks:[
+    {type:'p', text:"Existen decenas de métodos de presupuesto. Si sientes que un sistema detallado es mucho para empezar, esta fórmula es la más fácil de implementar y la más flexible: divide cada peso que entra en tres grupos."},
+  ],
+  exercises:[
+    {type:'presupuesto', id:'presupuesto', title:"Calcula tu mapa 50/30/20",
+      desc:"Ingresa tu ingreso neto mensual y descubre cuánto le corresponde a cada categoría.",
+      buckets:[
+        {key:'necesidades', pct:50, label:'Necesidades', cls:'bg-teal', desc:'Renta, servicios, comida, transporte, mínimos de deuda. Si supera el 50%, ahí está tu primer problema.'},
+        {key:'deseos', pct:30, label:'Deseos', cls:'bg-gold2', desc:'Restaurantes, ropa, entretenimiento, salidas. No es malo disfrutar — pero tiene que caber aquí.'},
+        {key:'futuro', pct:20, label:'Futuro', cls:'bg-forest', desc:'Ahorro, pago extra de deudas, inversión. El más importante y el primero en recortarse en crisis.'}
+      ]
+    }
+  ],
+  blocksAfter:[
+    {type:'callout', text:"¿Tienes deudas? El 20% de “Futuro” va primero a pagarlas. Cada peso que usas para cancelar una deuda de alto interés genera más beneficio que la mayoría de las inversiones. Cuando salgas de deudas, ese mismo 20% impulsará tu riqueza."}
+  ]
+},
+{
+  id:5, parte:3,
+  title:"Cómo ejecutarlo sin complicarte",
+  subtitle:"Un sistema que toma 30 minutos al mes",
+  blocks:[
+    {type:'p', text:"Saber que necesitas presupuesto no es suficiente — hay que ejecutarlo. La mayoría falla porque siente que el sistema es complicado. Este toma 30 minutos al mes y 10 minutos a la semana."},
+    {type:'steps', title:"El sistema semanal", items:[
+      {title:"Registra tus movimientos diariamente", body:"5 a 10 minutos al final del día para anotar ingresos y gastos."},
+      {title:"Verifica tus datos 1 vez a la semana", body:"Compara tu presupuesto con tus cuentas bancarias y tarjetas."},
+      {title:"Revisa tu presupuesto antes de gastar", body:"Antes de comprar, verifica cuánto queda en esa categoría."},
+      {title:"Guíate por tu presupuesto, no por tu saldo", body:"Tu saldo muestra cuánto tienes; tu presupuesto muestra para qué está destinado."},
+      {title:"Programa tus pagos y ahorros", body:"Dos fechas al mes para pagar, transferir ahorros e invertir."},
+      {title:"Ajusta tu presupuesto al cierre del mes", body:"Revisa resultados y modifica lo que necesite mejorar."}
+    ]},
+    {type:'callout', text:"¿Un imprevisto te obliga a mover dinero? Trátalo como un autopréstamo: regístralo (de dónde salió y para qué), sé honesto sobre el motivo, y devuélvelo poco a poco con tu 20% de “Futuro”. Si se repite cada mes, ya no es un imprevisto — es una señal de que estás gastando de más o que tu presupuesto necesita algún ajuste."},
+    {type:'cards', title:"Los 4 errores más comunes", items:[
+      {title:"Hacer el presupuesto de memoria", body:"Los números reales siempre sorprenden. Revisa tu banco, no lo que crees recordar."},
+      {title:"No incluir gastos irregulares", body:"Cumpleaños, médico, ropa, todo cuenta. Anótalo en el campo que corresponda en tu presupuesto."},
+      {title:"Olvidar los gastos variables pequeños", body:"Café, propinas, antojos. A esto se le llama gastos hormiga — suman más de lo que crees."},
+      {title:"Nunca ajustarlo", body:"Un presupuesto que no se revisa cada mes deja de representar tu realidad."}
+    ]}
+  ],
+  exercises:[
+    {type:'checklist', id:'semana1', title:"Tu primera semana", desc:"Marca lo que ya hiciste hoy.",
+      items:["Registré mis ingresos y gastos de hoy","Comparé mi presupuesto con mi banco o tarjeta","Revisé mi presupuesto antes de una compra","Programé mis pagos y ahorros del mes"]}
+  ]
+},
+{
+  id:6, parte:4,
+  title:"Entiende lo que realmente te cuesta",
+  subtitle:"El costo real de tu deuda",
+  blocks:[
+    {type:'p', text:"La deuda no es un fallo moral. Es una herramienta que tiene un precio — y la mayoría no sabe cuánto le cuesta realmente. Solo ve la cuota mensual; el costo real es lo que paga en total, con todos los intereses sumados."},
+    {type:'callout', text:"Tarjeta con $5,000 de deuda al 36% anual: si pagas solo el mínimo ($150/mes), tardas 5 años en pagarla y acabas pagando más de $9,000. El interés es el precio del tiempo — cuanto más rápido liquidas, menos pagas en total."}
+  ],
+  exercises:[
+    {type:'deudas', id:'deudas', title:"Mapea todas tus deudas",
+      desc:"Sin omitir ninguna. Incluso las informales — familia, amigos. La claridad duele menos que la ignorancia."}
+  ],
+  blocksAfter:[
+    {type:'quote', text:"La deuda más cara que tienes es la que no estás atacando activamente."}
+  ]
+},
+{
+  id:7, parte:4,
+  title:"El plan para salir",
+  subtitle:"Avalancha vs. Bola de Nieve",
+  blocks:[
+    {type:'p', text:"No existe un solo camino correcto para salir de deudas. Escoge una estrategia y apégate a ella — el peor error es conocer ambas y no aplicar ninguna."}
+  ],
+  exercises:[
+    {type:'choice', id:'metodo', title:"Elige tu método", noteLabel:"¿Por qué eliges este método? (opcional)",
+      options:[
+        {key:'avalancha', label:'Método Avalancha', desc:'Todo el extra va a la deuda con mayor tasa de interés. Matemáticamente óptimo: pagas menos en total. Ideal con disciplina y visión de largo plazo.'},
+        {key:'bola', label:'Método Bola de Nieve', desc:'Todo el extra va a la deuda más pequeña. Psicológicamente poderoso: victorias rápidas que mantienen la motivación.'}
+      ]}
+  ],
+  blocksAfter:[
+    {type:'callout', text:"Cuando canceles una deuda sentirás alivio y ganas de celebrar — es normal. Pero el dinero que liberaste no es para premios ni caprichos: tiene una nueva misión, acelerar la siguiente deuda. Tus caprichos pueden esperar; tu libertad financiera no."},
+    {type:'cards', title:"¿Y si no me queda dinero extra?", items:[
+      {title:"Recortar gastos variables", body:"¿Qué puedes eliminar este mes, aunque sea temporalmente? $50 extra al mes son $600 al año."},
+      {title:"Generar ingreso extra", body:"Un ingreso puntual aplicado directo a deuda puede cambiar los tiempos radicalmente."},
+      {title:"Renegociar con el acreedor", body:"Muchos prefieren renegociar antes de que dejes de pagar. La peor respuesta es un no."},
+      {title:"Consolidar deudas", body:"Cambiar varias deudas por una sola con menor tasa, siempre que no vuelvas a endeudarte."}
+    ]},
+    {type:'cards', title:"La tarjeta de crédito: aliada o enemiga", items:[
+      {title:"Paga el saldo completo, no el mínimo", body:"Si no puedes pagar el total a fin de mes, esa es la señal de que no debiste comprarlo con tarjeta."},
+      {title:"Usa menos del 30% de tu límite", body:"Aunque lo pagues a tiempo, usar casi todo tu límite afecta tu historial y tu salud financiera."},
+      {title:"Es una herramienta para construir confianza", body:"Usarla bien construye historial con el banco. Ese historial es lo que más adelante te abre la puerta a la deuda buena — como un crédito hipotecario o de inversión."},
+      {title:"Automatiza el pago del saldo total", body:"Así no dependes de tu memoria, y nunca pagas un solo colón de interés."}
+    ]}
+  ]
+},
+{
+  id:8, parte:5,
+  title:"Tu red de seguridad",
+  subtitle:"Fondo de emergencia",
+  blocks:[
+    {type:'p', text:"El fondo de emergencia no es un lujo: es tu red de seguridad. Sin él, cualquier gasto inesperado puede desordenar tus finanzas y hacer que vuelvas a endeudarte. Antes de invertir un solo colón, esta es tu prioridad."},
+    {type:'cards', title:"Cómo construirlo aunque “no sobre nada”", items:[
+      {title:"Págate primero", body:"Separa el ahorro el mismo día que recibes tu ingreso, antes de pagar cualquier otra cosa."},
+      {title:"Cuenta separada", body:"Ponlo en una cuenta distinta a la del día a día. Lo que no ves, no lo gastas."},
+      {title:"Automatízalo", body:"Programa una transferencia automática el mismo día que recibes tu ingreso."}
+    ]}
+  ],
+  exercises:[
+    {type:'fondoEmergencia', id:'fondo', title:"Calcula tus 3 fases",
+      desc:"Ingresa tus gastos esenciales mensuales (renta, comida, servicios, transporte, deudas mínimas) y cuánto tienes ahorrado hoy.",
+      fases:[
+        {months:1, label:'Fase 1', desc:'Tu primera meta urgente. Te saca del ciclo emergencia = tarjeta de crédito.'},
+        {months:3, label:'Fase 2', desc:'Estabilidad real. Tiempo para reaccionar sin pánico ni malas decisiones.'},
+        {months:6, label:'Fase 3', desc:'Libertad de decisión. Actúas desde la calma, no desde el miedo.'}
+      ]}
+  ],
+  blocksAfter:[
+    {type:'quote', text:"Un fondo de emergencia construido con $20 a la vez sigue siendo un fondo de emergencia real. Lo que importa no es cuánto apartas cada vez, sino que nunca dejes de apartar."}
+  ]
+},
+{
+  id:9, parte:6,
+  title:"Al dinero le gusta que lo veas",
+  subtitle:"La atención cambia el resultado",
+  blocks:[
+    {type:'p', text:"El dinero deja de perderse mágicamente y crece cuando le prestas atención. Lo que no mides, no lo puedes mejorar. Lo que no revisas, no lo puedes controlar. El dinero que ignoras suele terminar en manos de alguien más."},
+    {type:'p', text:"Una de las peores cosas que puedes hacer es delegar por completo el control de tu dinero a alguien más — no porque todos sean deshonestos, sino porque tú debes ser el primer responsable. Puedes buscar ayuda, pero entendiendo lo suficiente para saber qué pasa con tu dinero."}
+  ],
+  exercises:[
+    {type:'selfcheck', id:'atencion', title:"¿Qué sabes de tu dinero hoy?", desc:"Marca lo que ya sabes con certeza, sin revisar nada.",
+      items:["Sé exactamente cuánto entra cada mes y de dónde","Sé a dónde va exactamente cada peso que sale","Sé cuánto tengo en cada cuenta y su función","Sé cuánto pago en intereses y comisiones","Sé cuánto crece o decrece mi patrimonio cada mes"]}
+  ],
+  blocksAfter:[
+    {type:'quote', text:"El dinero no se queda donde lo ignoran."}
+  ]
+},
+{
+  id:10, parte:7,
+  title:"Las creencias que te frenan",
+  subtitle:"El cuestionario más importante de esta guía",
+  blocks:[
+    {type:'p', text:"El problema financiero de la mayoría no está en los números: está en cómo piensan. Tus resultados financieros son el reflejo de las decisiones que tomas cada día, y esas decisiones nacen de lo que crees sobre el dinero."},
+    {type:'cards', title:"Creencias comunes que te frenan", cols2:true, items:[
+      {title:"“El dinero corrompe a las personas”", body:"Nuevo pensamiento: el dinero es una herramienta neutral. Lo que importa es cómo lo usas."},
+      {title:"“Yo no sirvo para los números”", body:"Nuevo pensamiento: no necesitas ser experto. Solo entender hacia dónde se dirige tu dinero."},
+      {title:"“Cuando gane más, entonces ahorro”", body:"Nuevo pensamiento: empieza con lo que tienes. El hábito primero, el monto después."},
+      {title:"“Me lo merezco” (como razón para gastar)", body:"Nuevo pensamiento: mereces disfrutar y construir futuro — no son opuestos, solo necesitas un plan."},
+      {title:"“Las deudas son normales, todos las tienen”", body:"Nuevo pensamiento: las deudas son una etapa, no un estado permanente."},
+      {title:"“La inversión es solo para ricos”", body:"Nuevo pensamiento: puedes invertir desde $10 al mes. El tiempo vale más que el monto."},
+      {title:"“Si no emprendo, no puedo hacerme rico”", body:"Nuevo pensamiento: la acumulación constante también construye riqueza real."}
+    ]}
+  ],
+  exercises:[
+    {type:'creencias', id:'creencias', title:"Cuestionario de Creencias sobre el Dinero",
+      desc:"Califica cada frase del 1 al 10, con honestidad. Mientras más alto tu puntaje total, más creencias limitantes tienes activas.",
+      max:360,
+      bands:[
+        {min:36,max:107,label:"Bloqueo leve",desc:"Tienes pocas creencias limitantes. Enfócate en el sistema."},
+        {min:108,max:214,label:"Bloqueo moderado",desc:"Varias creencias te frenan. El trabajo mental es tan importante como el presupuesto."},
+        {min:215,max:360,label:"Bloqueo fuerte",desc:"Tus creencias sabotean tu prosperidad. Prioriza tu mentalidad."}
+      ],
+      statements:[
+        "Todos los que tienen dinero se vuelven malas personas.",
+        "Los pobres están más cerca de Dios (o tu creencia) que los ricos.",
+        "Solo se puede ser rico si entro en negocios malos.",
+        "Seré blanco de inseguridades por ser rico.",
+        "Me sentiré culpable si me vuelvo rico.",
+        "No creo que yo pueda volverme rico.",
+        "Tener mucho dinero es demasiada responsabilidad.",
+        "Ser rico es solo para algunos elegidos por Dios o el Universo.",
+        "No necesito más dinero.",
+        "Con poco dinero tengo menos tentaciones.",
+        "A la gente le produciría envidia que me volviera rico/a.",
+        "Volverse rico toma mucho tiempo y esfuerzo.",
+        "No soy bueno/a con las finanzas.",
+        "Si soy rico todos querrán quitarme algo.",
+        "Para ser rico tienes que aprovecharte de los demás.",
+        "La verdad es que no merezco ser rico/a.",
+        "Me siento mal recibiendo mucho dinero.",
+        "Si me vuelvo rico habrá gente a la que no le gustará.",
+        "Si consigo mucho dinero otros van a perder.",
+        "Tener mucho dinero es equivalente a ser avaro.",
+        "Para qué acumular si lo importante es disfrutar.",
+        "Si consigo mucho dinero es probable que lo pierda.",
+        "El dinero no es tan importante.",
+        "El dinero causa muchos problemas.",
+        "Es difícil volverse rico haciendo lo que te gusta.",
+        "Debes tener dinero para hacer dinero.",
+        "Si me vuelvo rico tendré que pagar muchos impuestos.",
+        "Si gano mucho dinero perderé mi paz y tranquilidad.",
+        "Si me hago rico está bien, pero si no, también.",
+        "Lo mejor es tener la seguridad de un cheque fijo.",
+        "Me incomoda vender y ganar dinero.",
+        "La opinión de los demás en lo que hago importa mucho.",
+        "La gente rica no es feliz.",
+        "Los ricos son insensibles y malos.",
+        "Me da pena o me siento mal cuando cobro o me pagan.",
+        "Es mejor dar que recibir."
+      ]
+    }
+  ]
+},
+{
+  id:11, parte:7,
+  title:"Cómo reajustar cuando algo se sale del plan",
+  subtitle:"Gastaste de más o tus ingresos bajaron — y ahora qué",
+  blocks:[
+    {type:'p', text:"En algún momento vas a gastar más de lo que planeaste, o tus ingresos van a bajar por una razón fuera de tu control. Eso no significa que el sistema falló: significa que necesitas reajustar, no abandonar. Lo que determina tu resultado final no es si te saliste del plan, sino qué tan rápido y de forma ordenada vuelves a él."},
+    {type:'cards', title:"Si gastaste de más este mes", items:[
+      {title:"Identifica en qué categoría te excediste", body:"Revisa tu presupuesto y ubica exactamente dónde se fue el dinero extra — Necesidades, Deseos o Futuro."},
+      {title:"Resta ese exceso del mes siguiente", body:"Si te pasaste $50 en Deseos, ese mismo monto se recorta del próximo mes en esa misma categoría."},
+      {title:"No lo compenses sacando de Futuro", body:"Si puedes evitarlo, no le quites a tu ahorro o inversión para tapar un exceso en Deseos. Ajusta primero ahí donde gastaste de más."}
+    ]},
+    {type:'cards', title:"Si tus ingresos bajaron", items:[
+      {title:"Recalcula tu 50/30/20 con el nuevo ingreso", body:"Tus porcentajes no cambian, pero los montos sí. Ajusta cada categoría al ingreso real, no al que tenías antes."},
+      {title:"Protege primero las Necesidades", body:"Si hay que recortar, recorta Deseos antes que Necesidades o Futuro."},
+      {title:"Reduce metas, no las elimines", body:"Si no puedes ahorrar el 20% completo, ahorra lo que puedas. Un sistema reducido sigue siendo mejor que ningún sistema."}
+    ]},
+    {type:'quote', text:"La consistencia imperfecta siempre gana a la perfección que nunca empieza."}
+  ],
+  exercises:[
+    {type:'journal', id:'reajuste', title:"Si hoy necesitas reajustar", desc:"",
+      prompts:["¿En qué categoría te excediste, o qué ingreso bajó?","¿Qué ajuste concreto vas a hacer este mes para volver al plan?"]}
+  ]
+},
+{
+  id:12, parte:8,
+  title:"Cómo hace crecer tu dinero el tiempo",
+  subtitle:"Acumular, no solo ganar",
+  blocks:[
+    {type:'p', text:"Crear riqueza no significa necesariamente emprender un negocio. Crear riqueza es aprender a acumular — y eso está al alcance de cualquier persona, con un ingreso del tamaño que sea. Puedes ganar $10,000 al mes y ser pobre si gastas $10,000. Puedes ganar $1,000 y construir riqueza si acumulas correctamente."},
+    {type:'cards', title:"Dos caminos para construir riqueza", cols2:true, items:[
+      {title:"Interés compuesto", body:"Poco esfuerzo, poco riesgo, mucho tiempo. Pones tu dinero a multiplicarse solo (fondos indexados, retiro, depósitos a largo plazo). Los resultados grandes se ven en 20 o 30 años."},
+      {title:"Aprendizaje activo", body:"Mucho esfuerzo, algo de riesgo, poco tiempo. Te preparas y pones tu dinero —y tu mente— a trabajar directamente. Exige estudio, pero los resultados pueden verse más rápido."}
+    ]},
+    {type:'quote', text:"Ahorra una parte y ponla en interés compuesto, y no la vuelvas a tocar — eso es tu futuro, ya resuelto. Luego, con otra parte, enfócate en aprender a invertir activamente. El tiempo va a pasar igual; la diferencia es si construyes riqueza o sigues al límite."}
+  ],
+  exercises:[
+    {type:'choice', id:'camino', title:"¿Qué camino vas a priorizar primero?", noteLabel:"Una nota para ti mismo/a (opcional)",
+      options:[
+        {key:'compuesto', label:'Interés compuesto', desc:'Automatizar y no tocar. Construir el futuro en silencio.'},
+        {key:'activo', label:'Aprendizaje activo', desc:'Estudiar e invertir con participación más directa.'},
+        {key:'ambos', label:'Ambos a la vez', desc:'Una parte automática, otra parte de aprendizaje.'}
+      ]}
+  ]
+},
+{
+  id:13, parte:8,
+  title:"Primeros pasos para invertir",
+  subtitle:"Sin necesidad de saber de economía",
+  blocks:[
+    {type:'cards', title:"Opciones para personas normales", items:[
+      {tag:'Sin riesgo', tagCls:'tag-none', title:"Cuenta de ahorro de alto rendimiento", body:"Para el fondo de emergencia. El objetivo no es crecer, es mantener tu dinero seguro y disponible."},
+      {tag:'Riesgo bajo', tagCls:'tag-low', title:"Fondos indexados (ETFs)", body:"Inviertes en cientos de empresas a la vez con un solo movimiento. Bajo costo, historial probado."},
+      {tag:'Riesgo bajo', tagCls:'tag-low', title:"Fondos de retiro / pensión voluntaria", body:"Beneficios fiscales importantes. Si tu empresa los ofrece, úsalos primero."},
+      {tag:'Riesgo medio', tagCls:'tag-mid', title:"Acciones de empresas sólidas", body:"Te subes al crecimiento de largo plazo de negocios que ya funcionan."},
+      {tag:'Riesgo medio', tagCls:'tag-mid', title:"Metales preciosos (oro, plata)", body:"Activos que históricamente han protegido el valor del dinero ante la inflación."},
+      {tag:'Riesgo medio', tagCls:'tag-mid', title:"Bienes raíces vía REITs", body:"Inviertes en propiedades sin comprar un inmueble. Accesible desde montos pequeños."}
+    ]},
+    {type:'steps', title:"Tres reglas para invertir bien", items:[
+      {title:"Ten claridad hacia dónde va tu dinero", body:"No le entregues tu dinero a nadie. No inviertas en negocios que no conoces. Usa siempre entidades confiables y reguladas."},
+      {title:"Diversifica", body:"Si una inversión cae, las otras te sostienen."},
+      {title:"No revises todos los días", body:"Las inversiones de largo plazo necesitan tiempo. Ver caídas diarias genera decisiones emocionales."}
+    ]}
+  ],
+  exercises:[
+    {type:'checklist', id:'primerpaso', title:"Tu primer paso esta semana", desc:"No necesitas tenerlo todo resuelto — necesitas un movimiento concreto.",
+      items:["Abrí o investigué una cuenta de inversión confiable","Automaticé una transferencia mensual, aunque sea pequeña","Puse una fecha en mi calendario para revisar en 6 meses"]}
+  ]
+}
+];
+
+const TOTAL_CHAPTERS = CHAPTERS.length;
+
+/* ============================================================
+   STATE + STORAGE
+   Esta versión usa localStorage del navegador (en vez de window.storage
+   de Claude.ai) para que la app funcione como archivo .html independiente:
+   abierta directamente, enviada por correo, o subida a tu plataforma de
+   cursos / Gumroad / Hotmart. El progreso se guarda en el navegador y
+   dispositivo de cada cliente — no se sincroniza entre dispositivos.
+   ============================================================ */
+const STORAGE_KEY = 'sanando-finanzas-state-v1';
+let state = {
+  completedChapters: [],
+  exercises: {},
+  hasStarted:false
+};
+let ui = { view:'cover', chapterId:1, drawerOpen:false, confirmReset:false };
+let storageReady = false;
+let storageAvailable = true;
+
+function defaultExerciseState(){ return {}; }
+
+async function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      const parsed = JSON.parse(raw);
+      state = Object.assign({completedChapters:[],exercises:{},hasStarted:false}, parsed);
+    }
+  }catch(e){
+    storageAvailable = false;
+    console.warn('No se pudo leer el progreso guardado (localStorage no disponible).', e);
+  }
+  storageReady = true;
+}
+let saveTimer=null;
+function persist(){
+  if(saveTimer) clearTimeout(saveTimer);
+  saveTimer = setTimeout(()=>{
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    catch(e){ storageAvailable = false; console.warn('No se pudo guardar el progreso.', e); }
+  }, 180);
+}
+
+function getChapter(id){ return CHAPTERS.find(c=>c.id===id); }
+function getParte(n){ return PARTES.find(p=>p.n===n); }
+function isDone(id){ return state.completedChapters.includes(id); }
+function currentChapterId(){
+  for(const c of CHAPTERS){ if(!isDone(c.id)) return c.id; }
+  return CHAPTERS[CHAPTERS.length-1].id;
+}
+function progressPct(){ return Math.round((state.completedChapters.length/TOTAL_CHAPTERS)*100); }
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+const App = {};
+App.goCover = ()=>{ ui.view='cover'; render(); };
+App.goIntro = ()=>{ ui.view='intro'; ui.drawerOpen=false; window.scrollTo(0,0); render(); };
+App.goChapter = (id)=>{ ui.view='chapter'; ui.chapterId=id; ui.drawerOpen=false; window.scrollTo(0,0); render(); };
+App.goDashboard = ()=>{ ui.view='dashboard'; ui.drawerOpen=false; window.scrollTo(0,0); render(); };
+App.goClosing = ()=>{ ui.view='closing'; ui.drawerOpen=false; window.scrollTo(0,0); render(); };
+App.startJourney = ()=>{ state.hasStarted=true; persist(); App.goIntro(); };
+App.toggleDrawer = ()=>{ ui.drawerOpen = !ui.drawerOpen; render(); };
+App.completeChapter = (id)=>{
+  if(!state.completedChapters.includes(id)) state.completedChapters.push(id);
+  persist();
+  const idx = CHAPTERS.findIndex(c=>c.id===id);
+  if(idx === CHAPTERS.length-1){ App.goClosing(); return; }
+  App.goChapter(CHAPTERS[idx+1].id);
+};
+App.askReset = ()=>{ ui.confirmReset = true; render(); };
+App.cancelReset = ()=>{ ui.confirmReset = false; render(); };
+App.doReset = ()=>{
+  state = {completedChapters:[],exercises:{},hasStarted:false};
+  ui.confirmReset = false;
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+  App.goCover();
+};
+
+
+/* ============================================================
+   SMALL HELPERS
+   ============================================================ */
+function n(v){ const x = parseFloat(v); return isNaN(x)?0:x; }
+function fmt(v){ return Math.round(n(v)).toLocaleString('es-CR'); }
+function flash(elId){
+  const el = document.getElementById(elId);
+  if(!el) return;
+  el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'), 1800);
+}
+function bandFor(score, bands){
+  return bands.find(b=>score>=b.min && score<=b.max) || bands[bands.length-1];
+}
+
+/* ============================================================
+   RENDER: SHELL
+   ============================================================ */
+function render(){
+  const app = document.getElementById('app');
+  if(ui.view==='cover'){ app.innerHTML = renderCover(); attachCoverEvents(); return; }
+
+  app.innerHTML = `
+    <div class="app-shell">
+      <div style="display:flex;flex-direction:column;flex:1;min-width:0;">
+        ${renderTopbar()}
+        <div class="main-area">
+          ${renderPathNav()}
+          <div class="drawer-backdrop ${ui.drawerOpen?'open':''}" onclick="App.toggleDrawer()"></div>
+          <div class="content-area">
+            <div class="content-inner fade-in">
+              ${ui.view==='intro' ? renderIntro() : ''}
+              ${ui.view==='chapter' ? renderChapterView(ui.chapterId) : ''}
+              ${ui.view==='dashboard' ? renderDashboard() : ''}
+              ${ui.view==='closing' ? renderClosing() : ''}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+  attachDynamicEvents();
+}
+
+function renderTopbar(){
+  return `
+    <div class="topbar">
+      <div class="brand" onclick="App.goCover()">
+        <svg class="brand-mark" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="13" stroke="#B07F4A" stroke-width="1.4"/><path d="M8 17c2-5 5-8 12-9" stroke="#D2A878" stroke-width="1.4" stroke-linecap="round"/><circle cx="20" cy="8" r="1.6" fill="#D2A878"/></svg>
+        <span class="brand-name">Sanando Tus Finanzas</span>
+      </div>
+      <div class="nav-actions">
+        ${!storageAvailable ? `<span style="font-size:0.7rem;color:var(--rust-soft);margin-right:4px;" title="Tu navegador está bloqueando el guardado de progreso (ej. modo incógnito).">⚠ No se está guardando tu progreso</span>` : ''}
+        <button class="iconbtn drawer-toggle" onclick="App.toggleDrawer()">☰ Camino</button>
+        <button class="iconbtn" onclick="App.goDashboard()">Mi progreso</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderPathNav(){
+  let html = `<nav class="path-nav ${ui.drawerOpen?'open':''}"><h3>El camino</h3>`;
+  html += `<div class="chapter-row ${ui.view==='intro'?'is-current':''}" style="margin:-2px -8px 16px -8px;" onclick="App.goIntro()">
+      <span class="chapter-dot"></span><span>Introducción</span>
+    </div>`;
+  const curId = currentChapterId();
+  PARTES.forEach(parte=>{
+    const allDone = parte.chs.every(id=>isDone(id));
+    const hasCurrent = parte.chs.includes(curId);
+    html += `<div class="part-block">
+      <div class="part-dot ${allDone?'done':''} ${hasCurrent && !allDone?'active':''}"></div>
+      <div class="part-head">
+        <span class="part-num">P${String(parte.n).padStart(2,'0')}</span>
+        <span class="part-title">${parte.title}</span>
+      </div>`;
+    parte.chs.forEach(id=>{
+      const ch = getChapter(id);
+      const done = isDone(id);
+      const cur = id===curId;
+      html += `<div class="chapter-row ${done?'is-done':''} ${cur?'is-current':''}" onclick="App.goChapter(${id})">
+        <span class="chapter-dot"></span>
+        <span>Cap. ${id} · ${ch.title}</span>
+        ${done?'<span class="chapter-check">✓</span>':''}
+      </div>`;
+    });
+    html += `</div>`;
+  });
+  html += `<a class="nav-bottom-link" onclick="App.goDashboard()">📊 &nbsp;Ver mi progreso</a>`;
+  html += `</nav>`;
+  return html;
+}
+
+/* ============================================================
+   RENDER: COVER
+   ============================================================ */
+function renderCover(){
+  const started = state.hasStarted || state.completedChapters.length>0;
+  const curId = currentChapterId();
+  const curCh = getChapter(curId);
+  return `
+  <div class="cover-view">
+    <div class="cover-inner">
+      <div class="eyebrow cover-eyebrow">El precio del crecimiento · Guía 03 interactiva</div>
+      <h1 class="cover-title">SANANDO TUS<span class="line2">finanzas en 30 días</span></h1>
+      <p class="cover-sub">Sana lo que debes antes de que te siga costando.</p>
+      <p class="cover-tag">Para personas normales. Sin tecnicismos. Con un sistema que sí funciona — más la mentalidad que nadie te enseñó.</p>
+
+      <div class="cover-art">
+        <svg width="220" height="90" viewBox="0 0 220 90" fill="none">
+          <path d="M5 80C45 80 60 30 110 30C150 30 165 65 215 15" stroke="#B07F4A" stroke-width="1.6" stroke-dasharray="3 5"/>
+          <circle cx="5" cy="80" r="4" fill="#D2A878"/>
+          <circle cx="110" cy="30" r="4" fill="#D2A878"/>
+          <circle cx="215" cy="15" r="6" fill="#B07F4A"/>
+        </svg>
+      </div>
+
+      <div class="cover-ctas">
+        ${started
+          ? `<button class="btn btn-gold" onclick="App.goChapter(${curId})">Continuar — Capítulo ${curId}: ${curCh.title}</button>
+             <button class="btn btn-outline-light" onclick="App.goDashboard()">Ver mi progreso</button>`
+          : `<button class="btn btn-gold" onclick="App.startJourney()">Comenzar mi camino</button>`
+        }
+      </div>
+    </div>
+    <div class="cover-foot">13 capítulos · 8 bloques · resultados guardados automáticamente</div>
+  </div>`;
+}
+function attachCoverEvents(){}
+
+/* ============================================================
+   RENDER: INTRO
+   ============================================================ */
+function renderIntro(){
+  return `
+    <div class="chapter-head">
+      <div class="chapter-head-content">
+        <div class="eyebrow chapter-eyebrow">Antes de empezar</div>
+        <h1 class="chapter-title">Abre la mente primero</h1>
+        <p class="chapter-sub">Lo que necesitas entender antes del Capítulo 1</p>
+      </div>
+    </div>
+    <hr class="divider">
+    <div class="block"><p>Lo primero, antes de cualquier número o presupuesto, es abrir la mente. Para cambiar tu relación con el dinero necesitas dos cosas al mismo tiempo: <b>cambiar tus pensamientos</b> sobre el dinero, y <b>comenzar hábitos diferentes</b> a los que tienes hoy. Ninguna de las dos funciona sola — si solo cambias el pensamiento sin actuar, no pasa nada; si solo cambias el hábito sin entender el porqué, no dura.</p></div>
+    <div class="block"><p>Esta guía está diseñada para trabajarse por partes. Cada capítulo tiene una idea, un ejercicio, y una acción real que debes tomar antes de avanzar al siguiente. No es un libro para leer de un tirón — es un sistema para aplicar uno a uno.</p></div>
+    <div class="block"><div class="callout">Si lees todo de corrido y solo contestas las preguntas sin aplicarlas en tu vida real, vas a sentir que es demasiada información — y que no aplica para ti. Pero si avanzas un capítulo a la vez, poniendo en práctica lo que aprendes antes de seguir, en 30 días estarás en la dirección correcta para darle vuelta a tu vida financiera.</div></div>
+    <div class="chapter-footer">
+      <span></span>
+      <button class="btn btn-gold" onclick="App.goChapter(1)">Comenzar con el Capítulo 1 →</button>
+    </div>
+  `;
+}
+
+/* ============================================================
+   RENDER: BLOCKS
+   ============================================================ */
+function renderBlock(b){
+  if(b.type==='p') return `<div class="block"><p>${b.text}</p></div>`;
+  if(b.type==='quote') return `<div class="block"><div class="block-quote">${b.text}</div></div>`;
+  if(b.type==='callout') return `<div class="block"><div class="callout">${b.text}</div></div>`;
+  if(b.type==='cards'){
+    let inner = b.items.map(it=>`
+      <div class="info-card">
+        ${it.tag?`<span class="tag ${it.tagCls||''}">${it.tag}</span>`:''}
+        <div class="card-title ${it.quote?'serif-it':''}">${it.title}</div>
+        <div class="card-body">${it.body}</div>
+      </div>`).join('');
+    return `<div class="block">${b.title?`<div class="likert-group-label" style="margin-top:0;">${b.title}</div>`:''}<div class="cards-grid ${b.cols2?'cols-2':''}">${inner}</div></div>`;
+  }
+  if(b.type==='steps'){
+    let inner = b.items.map((it,i)=>`
+      <div class="step-row">
+        <div class="step-n">${String(i+1).padStart(2,'0')}</div>
+        <div><div class="step-title">${it.title}</div><div class="step-body">${it.body}</div></div>
+      </div>`).join('');
+    return `<div class="block">${b.title?`<div class="likert-group-label" style="margin-top:0;">${b.title}</div>`:''}<div class="steps-list">${inner}</div></div>`;
+  }
+  return '';
+}
+
+/* ============================================================
+   RENDER: EXERCISES (dispatch)
+   ============================================================ */
+function exerciseState(chId, exId){
+  const key = chId+':'+exId;
+  if(!state.exercises[key]) state.exercises[key] = {};
+  return state.exercises[key];
+}
+function saveExerciseState(chId, exId, data){
+  const key = chId+':'+exId;
+  state.exercises[key] = Object.assign(exerciseState(chId,exId), data);
+  persist();
+}
+
+function renderExercise(ex, chId){
+  const saved = exerciseState(chId, ex.id);
+  let bodyHtml = '';
+  if(ex.type==='numbers') bodyHtml = renderNumbersExercise(ex, chId, saved);
+  else if(ex.type==='autoeval') bodyHtml = renderAutoevalExercise(ex, chId, saved);
+  else if(ex.type==='journal') bodyHtml = renderJournalExercise(ex, chId, saved);
+  else if(ex.type==='presupuesto') bodyHtml = renderPresupuestoExercise(ex, chId, saved);
+  else if(ex.type==='checklist') bodyHtml = renderChecklistExercise(ex, chId, saved);
+  else if(ex.type==='deudas') bodyHtml = renderDeudasExercise(ex, chId, saved);
+  else if(ex.type==='choice') bodyHtml = renderChoiceExercise(ex, chId, saved);
+  else if(ex.type==='fondoEmergencia') bodyHtml = renderFondoExercise(ex, chId, saved);
+  else if(ex.type==='selfcheck') bodyHtml = renderSelfcheckExercise(ex, chId, saved);
+  else if(ex.type==='creencias') bodyHtml = renderCreenciasExercise(ex, chId, saved);
+
+  return `
+    <div class="exercise" id="ex-${chId}-${ex.id}">
+      <div class="exercise-head">
+        <div class="exercise-eyebrow"><span class="eyebrow">Ejercicio</span></div>
+        <h4 class="exercise-title">${ex.title}</h4>
+        ${ex.desc?`<div class="exercise-desc">${ex.desc}</div>`:''}
+      </div>
+      <div class="exercise-body">${bodyHtml}</div>
+    </div>
+  `;
+}
+
+/* ---- numbers (cap 1) ---- */
+function renderNumbersExercise(ex, chId, saved){
+  const v = saved.values || {};
+  return `
+    <div class="field-grid">
+      <div class="field-row"><label>Ingresos netos mensuales</label><input type="number" id="num-ingresos-${chId}" value="${v.ingresos||''}" placeholder="0"></div>
+      <div class="field-row"><label>Gastos fijos</label><input type="number" id="num-fijos-${chId}" value="${v.fijos||''}" placeholder="0"></div>
+      <div class="field-row"><label>Gastos variables</label><input type="number" id="num-variables-${chId}" value="${v.variables||''}" placeholder="0"></div>
+      <div class="field-row"><label>Deuda total</label><input type="number" id="num-deuda-${chId}" value="${v.deuda||''}" placeholder="0"></div>
+    </div>
+    <button class="btn btn-dark btn-sm" onclick="App.calcNumbers(${chId})">Calcular lo que sobra o falta</button>
+    <div id="numbers-result-${chId}">${saved.values ? numbersResultHtml(saved.values) : ''}</div>
+  `;
+}
+function numbersResultHtml(v){
+  const sobra = n(v.ingresos) - (n(v.fijos)+n(v.variables));
+  const negative = sobra < 0;
+  return `<div class="result-box" style="${negative?'border-left-color:var(--rust);':''}">
+    <div class="result-score" style="${negative?'color:var(--rust);':''}">${sobra<0?'−':''}${fmt(Math.abs(sobra))}</div>
+    <div class="result-band" style="${negative?'color:var(--rust);':''}">${negative?'Hay una fuga activa':'Te sobra cada mes'}</div>
+    <div class="result-desc">Deuda total registrada: ${fmt(v.deuda)}. ${negative?'Ahí empieza el trabajo real: revisa tus gastos variables primero.':'Este es tu punto de partida real para construir tu presupuesto 50/30/20.'}</div>
+  </div>`;
+}
+App.calcNumbers = (chId)=>{
+  const values = {
+    ingresos: document.getElementById('num-ingresos-'+chId).value,
+    fijos: document.getElementById('num-fijos-'+chId).value,
+    variables: document.getElementById('num-variables-'+chId).value,
+    deuda: document.getElementById('num-deuda-'+chId).value
+  };
+  saveExerciseState(chId, 'numeros', {values});
+  document.getElementById('numbers-result-'+chId).innerHTML = numbersResultHtml(values);
+};
+
+/* ---- autoeval (likert groups) ---- */
+function renderAutoevalExercise(ex, chId, saved){
+  const answers = saved.answers || {};
+  let qIndex = 0;
+  let groupsHtml = ex.groups.map(g=>{
+    let qs = g.qs.map(q=>{
+      const myIndex = qIndex++;
+      const val = answers[myIndex];
+      let btns = ex.scaleLabels.map((lab,i)=>{
+        const v=i+1;
+        return `<button class="likert-btn ${val===v?'active':''}" data-q="${myIndex}" data-v="${v}" onclick="App.setLikert(${chId},'${ex.id}',${myIndex},${v},${ex.max})">${v} · ${lab}</button>`;
+      }).join('');
+      return `<div class="likert-group"><div class="likert-q">${q}</div><div class="likert-btns">${btns}</div></div>`;
+    }).join('');
+    return `<div class="likert-group-label">${g.label}</div>${qs}`;
+  }).join('');
+  return `${groupsHtml}
+    <div id="autoeval-result-${chId}-${ex.id}">${saved.score!==undefined ? autoevalResultHtml(saved.score, ex) : ''}</div>
+  `;
+}
+function autoevalResultHtml(score, ex){
+  const band = bandFor(score, ex.bands);
+  return `<div class="result-box">
+    <div class="result-score">${score} / ${ex.max}</div>
+    <div class="result-band">${band.label}</div>
+    <div class="result-desc">${band.desc}</div>
+  </div>`;
+}
+App.setLikert = (chId, exId, qIndex, val, max)=>{
+  const saved = exerciseState(chId, exId);
+  const answers = Object.assign({}, saved.answers, {[qIndex]:val});
+  const totalQs = getChapter(chId).exercises.find(e=>e.id===exId).groups.reduce((s,g)=>s+g.qs.length,0);
+  let answeredAll = Object.keys(answers).length >= totalQs;
+  let score = Object.values(answers).reduce((s,v)=>s+v,0);
+  saveExerciseState(chId, exId, {answers, score: answeredAll?score:undefined});
+  render();
+};
+
+/* ---- journal ---- */
+function renderJournalExercise(ex, chId, saved){
+  const ans = saved.answers || {};
+  let fields = ex.prompts.map((p,i)=>`
+    <div class="field-row"><label>${p}</label><textarea id="jr-${chId}-${ex.id}-${i}">${ans[i]||''}</textarea></div>
+  `).join('');
+  return `${fields}
+    <button class="btn btn-dark btn-sm" onclick="App.saveJournal(${chId},'${ex.id}',${ex.prompts.length})">Guardar mis respuestas</button>
+    <span class="save-feedback" id="jr-feedback-${chId}-${ex.id}">Guardado ✓</span>`;
+}
+App.saveJournal = (chId, exId, count)=>{
+  const answers = {};
+  for(let i=0;i<count;i++){ answers[i] = document.getElementById(`jr-${chId}-${exId}-${i}`).value; }
+  saveExerciseState(chId, exId, {answers, savedAt:Date.now()});
+  flash(`jr-feedback-${chId}-${exId}`);
+};
+
+/* ---- presupuesto 50/30/20 ---- */
+function renderPresupuestoExercise(ex, chId, saved){
+  return `
+    <div class="field-row" style="max-width:260px;">
+      <label>Ingreso neto mensual</label>
+      <input type="number" id="presu-ingreso-${chId}" value="${saved.ingreso||''}" placeholder="0">
+    </div>
+    <button class="btn btn-dark btn-sm" onclick="App.calcPresupuesto(${chId})">Calcular mi mapa</button>
+    <div id="presu-result-${chId}" style="margin-top:14px;">${saved.ingreso? presupuestoResultHtml(ex, saved.ingreso): ''}</div>
+  `;
+}
+function presupuestoResultHtml(ex, ingreso){
+  const v = n(ingreso);
+  return ex.buckets.map(b=>`
+    <div class="bucket-row"><div class="bucket-card ${b.cls}">
+      <div class="bucket-pct">${b.pct}%</div>
+      <div class="bucket-label">${b.label}</div>
+      <div class="bucket-amount">${fmt(v*b.pct/100)}</div>
+      <div class="bucket-desc">${b.desc}</div>
+    </div></div>`).join('');
+}
+App.calcPresupuesto = (chId)=>{
+  const ingreso = document.getElementById('presu-ingreso-'+chId).value;
+  const ex = getChapter(chId).exercises.find(e=>e.type==='presupuesto');
+  saveExerciseState(chId, ex.id, {ingreso});
+  document.getElementById('presu-result-'+chId).innerHTML = presupuestoResultHtml(ex, ingreso);
+};
+
+/* ---- checklist ---- */
+function renderChecklistExercise(ex, chId, saved){
+  const checked = saved.checked || [];
+  let items = ex.items.map((it,i)=>`
+    <div class="checklist-item">
+      <input type="checkbox" id="chk-${chId}-${ex.id}-${i}" ${checked.includes(i)?'checked':''} onchange="App.toggleChecklist(${chId},'${ex.id}',${i},${ex.items.length})">
+      <label for="chk-${chId}-${ex.id}-${i}">${it}</label>
+    </div>`).join('');
+  const pct = ex.items.length? Math.round((checked.length/ex.items.length)*100):0;
+  return `${items}
+    <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+    <div style="font-size:0.78rem;color:var(--ink-soft);margin-top:6px;">${checked.length} de ${ex.items.length} completado · ${pct}%</div>`;
+}
+App.toggleChecklist = (chId, exId, i, total)=>{
+  const saved = exerciseState(chId, exId);
+  let checked = saved.checked || [];
+  if(checked.includes(i)) checked = checked.filter(x=>x!==i); else checked = checked.concat([i]);
+  saveExerciseState(chId, exId, {checked});
+  render();
+};
+
+/* ---- deudas ---- */
+let localDeudas = {};
+function getLocalDeudas(chId, exId, saved){
+  const key = chId+':'+exId;
+  if(!localDeudas[key]) localDeudas[key] = (saved.rows||[]).map(r=>Object.assign({},r));
+  return localDeudas[key];
+}
+function renderDeudasExercise(ex, chId, saved){
+  const rows = getLocalDeudas(chId, ex.id, saved);
+  return `
+    <div style="overflow-x:auto;">
+    <table class="deuda-table" id="deuda-table-${chId}-${ex.id}">
+      <thead><tr><th>Acreedor</th><th>Saldo total</th><th>Tasa %</th><th>Cuota mín.</th><th></th></tr></thead>
+      <tbody>${deudaRowsHtml(chId, ex.id, rows)}</tbody>
+    </table>
+    </div>
+    <button class="btn btn-outline btn-sm" onclick="App.addDeudaRow(${chId},'${ex.id}')">+ Agregar deuda</button>
+    <button class="btn btn-dark btn-sm" onclick="App.saveDeudas(${chId},'${ex.id}')">Guardar y calcular total</button>
+    <div id="deuda-result-${chId}-${ex.id}">${saved.rows && saved.rows.length ? deudaResultHtml(saved.rows) : ''}</div>
+  `;
+}
+function deudaRowsHtml(chId, exId, rows){
+  if(!rows.length) return `<tr><td colspan="5" style="color:var(--ink-faint);font-size:0.8rem;">Aún no has agregado deudas.</td></tr>`;
+  return rows.map((r,i)=>`
+    <tr data-i="${i}">
+      <td><input value="${r.acreedor||''}" oninput="App.editDeuda(${chId},'${exId}',${i},'acreedor',this.value)"></td>
+      <td><input type="number" value="${r.saldo||''}" oninput="App.editDeuda(${chId},'${exId}',${i},'saldo',this.value)"></td>
+      <td><input type="number" value="${r.tasa||''}" oninput="App.editDeuda(${chId},'${exId}',${i},'tasa',this.value)"></td>
+      <td><input type="number" value="${r.cuota||''}" oninput="App.editDeuda(${chId},'${exId}',${i},'cuota',this.value)"></td>
+      <td><button class="row-del" onclick="App.delDeudaRow(${chId},'${exId}',${i})">✕</button></td>
+    </tr>`).join('');
+}
+App.addDeudaRow = (chId, exId)=>{
+  const key = chId+':'+exId;
+  localDeudas[key] = localDeudas[key]||[];
+  localDeudas[key].push({});
+  document.querySelector(`#deuda-table-${chId}-${exId} tbody`).innerHTML = deudaRowsHtml(chId, exId, localDeudas[key]);
+};
+App.delDeudaRow = (chId, exId, i)=>{
+  const key = chId+':'+exId;
+  localDeudas[key].splice(i,1);
+  document.querySelector(`#deuda-table-${chId}-${exId} tbody`).innerHTML = deudaRowsHtml(chId, exId, localDeudas[key]);
+};
+App.editDeuda = (chId, exId, i, field, val)=>{
+  const key = chId+':'+exId;
+  localDeudas[key][i][field] = val;
+};
+function deudaResultHtml(rows){
+  const total = rows.reduce((s,r)=>s+n(r.saldo),0);
+  const sorted = rows.slice().sort((a,b)=>n(b.tasa)-n(a.tasa));
+  const top = sorted[0];
+  return `<div class="result-box">
+    <div class="result-score">${fmt(total)}</div>
+    <div class="result-band">Total de tu deuda</div>
+    ${top && top.acreedor ? `<div class="result-desc">Mayor prioridad por tasa (método Avalancha): <b>${top.acreedor}</b> al ${top.tasa||0}%.</div>` : ''}
+  </div>`;
+}
+App.saveDeudas = (chId, exId)=>{
+  const key = chId+':'+exId;
+  const rows = (localDeudas[key]||[]).filter(r=>r.acreedor || r.saldo);
+  saveExerciseState(chId, exId, {rows});
+  document.getElementById(`deuda-result-${chId}-${exId}`).innerHTML = deudaResultHtml(rows);
+};
+
+/* ---- choice ---- */
+function renderChoiceExercise(ex, chId, saved){
+  const sel = saved.selected;
+  let cards = ex.options.map(o=>`
+    <div class="choice-card ${sel===o.key?'selected':''}" onclick="App.selectChoice(${chId},'${ex.id}','${o.key}')">
+      <div class="ct">${o.label}</div><div class="cd">${o.desc}</div>
+    </div>`).join('');
+  return `
+    <div class="choice-cards">${cards}</div>
+    ${ex.noteLabel?`<div class="field-row"><label>${ex.noteLabel}</label><textarea id="choice-note-${chId}-${ex.id}">${saved.note||''}</textarea></div>`:''}
+    <button class="btn btn-dark btn-sm" onclick="App.saveChoice(${chId},'${ex.id}')">Guardar</button>
+    <span class="save-feedback" id="choice-feedback-${chId}-${ex.id}">Guardado ✓</span>
+  `;
+}
+App.selectChoice = (chId, exId, key)=>{
+  saveExerciseState(chId, exId, {selected:key});
+  render();
+};
+App.saveChoice = (chId, exId)=>{
+  const noteEl = document.getElementById(`choice-note-${chId}-${exId}`);
+  saveExerciseState(chId, exId, {note: noteEl? noteEl.value : undefined});
+  flash(`choice-feedback-${chId}-${exId}`);
+};
+
+/* ---- fondo de emergencia ---- */
+function renderFondoExercise(ex, chId, saved){
+  return `
+    <div class="field-grid">
+      <div class="field-row"><label>Gastos esenciales mensuales</label><input type="number" id="fondo-gastos-${chId}" value="${saved.gastos||''}" placeholder="0"></div>
+      <div class="field-row"><label>Ahorro actual de emergencia</label><input type="number" id="fondo-ahorro-${chId}" value="${saved.ahorro||''}" placeholder="0"></div>
+    </div>
+    <button class="btn btn-dark btn-sm" onclick="App.calcFondo(${chId})">Calcular mis 3 fases</button>
+    <div id="fondo-result-${chId}" style="margin-top:14px;">${saved.gastos? fondoResultHtml(ex, saved.gastos, saved.ahorro||0) : ''}</div>
+  `;
+}
+function fondoResultHtml(ex, gastos, ahorro){
+  const g = n(gastos), a = n(ahorro);
+  const colors=['bg-teal','bg-gold2','bg-forest'];
+  return ex.fases.map((f,i)=>{
+    const meta = g*f.months;
+    const pct = meta? Math.min(100, Math.round((a/meta)*100)) : 0;
+    return `<div class="fase-bar ${colors[i]}">
+      <div><div class="fl">${f.label} · ${f.months} mes${f.months>1?'es':''}</div><div style="font-size:0.74rem;opacity:0.85;">${f.desc}</div></div>
+      <div class="fr">${fmt(meta)}</div>
+    </div>
+    <div class="progress-track" style="margin-bottom:14px;"><div class="progress-fill" style="width:${pct}%"></div></div>`;
+  }).join('') + `<div style="font-size:0.78rem;color:var(--ink-soft);">Tienes ${fmt(a)} ahorrado hoy.</div>`;
+}
+App.calcFondo = (chId)=>{
+  const gastos = document.getElementById('fondo-gastos-'+chId).value;
+  const ahorro = document.getElementById('fondo-ahorro-'+chId).value;
+  const ex = getChapter(chId).exercises.find(e=>e.type==='fondoEmergencia');
+  saveExerciseState(chId, ex.id, {gastos, ahorro});
+  document.getElementById('fondo-result-'+chId).innerHTML = fondoResultHtml(ex, gastos, ahorro);
+};
+
+/* ---- selfcheck ---- */
+function renderSelfcheckExercise(ex, chId, saved){
+  const checked = saved.checked || [];
+  let items = ex.items.map((it,i)=>`
+    <div class="checklist-item">
+      <input type="checkbox" id="sc-${chId}-${ex.id}-${i}" ${checked.includes(i)?'checked':''} onchange="App.toggleSelfcheck(${chId},'${ex.id}',${i})">
+      <label for="sc-${chId}-${ex.id}-${i}">${it}</label>
+    </div>`).join('');
+  const pct = Math.round((checked.length/ex.items.length)*100);
+  return `${items}
+    <div class="result-box">
+      <div class="result-score">${pct}%</div>
+      <div class="result-band">de consciencia financiera</div>
+    </div>`;
+}
+App.toggleSelfcheck = (chId, exId, i)=>{
+  const saved = exerciseState(chId, exId);
+  let checked = saved.checked || [];
+  if(checked.includes(i)) checked = checked.filter(x=>x!==i); else checked = checked.concat([i]);
+  saveExerciseState(chId, exId, {checked});
+  render();
+};
+
+/* ---- creencias (37 sliders) ---- */
+function renderCreenciasExercise(ex, chId, saved){
+  const values = saved.values || {};
+  let rows = ex.statements.map((s,i)=>`
+    <div class="slider-row">
+      <div class="sq">${String(i+1).padStart(2,'0')}. ${s}</div>
+      <div class="sline">
+        <input type="range" min="1" max="10" value="${values[i]||1}" id="bel-${chId}-${i}" oninput="App.updateBeliefTotal(${chId},'${ex.id}',${ex.statements.length})">
+        <span class="slider-val" id="bel-val-${chId}-${i}">${values[i]||1}</span>
+      </div>
+    </div>`).join('');
+  return `
+    <div>${rows}</div>
+    <div class="total-bar">
+      <div>Total: <b id="bel-total-${chId}">${saved.score!==undefined?saved.score:'—'}</b> / ${ex.max}</div>
+      <button class="btn btn-gold btn-sm" onclick="App.saveCreencias(${chId},'${ex.id}',${ex.statements.length})">Guardar resultados</button>
+    </div>
+    <div id="bel-result-${chId}">${saved.score!==undefined ? creenciasResultHtml(ex, saved) : ''}</div>
+  `;
+}
+App.updateBeliefTotal = (chId, exId, count)=>{
+  let total = 0;
+  for(let i=0;i<count;i++){
+    const v = n(document.getElementById(`bel-${chId}-${i}`).value);
+    document.getElementById(`bel-val-${chId}-${i}`).textContent = v;
+    total += v;
+  }
+  document.getElementById(`bel-total-${chId}`).textContent = total;
+};
+function creenciasResultHtml(ex, saved){
+  const band = bandFor(saved.score, ex.bands);
+  const top = (saved.top||[]).map((t,i)=>`
+    <div class="belief-top"><div class="belief-rank">${i+1}</div><div>${t.text} <span style="color:var(--gold);font-weight:700;">(${t.val}/10)</span></div></div>
+  `).join('');
+  return `<div class="result-box">
+    <div class="result-score">${saved.score} / ${ex.max}</div>
+    <div class="result-band">${band.label}</div>
+    <div class="result-desc">${band.desc}</div>
+  </div>
+  ${top?`<div style="margin-top:14px;"><div class="likert-group-label" style="margin:0 0 6px;">Tus 5 creencias más activas</div>${top}</div>`:''}
+  ${saved.history && saved.history.length>1 ? `<div class="history-tag" style="margin-top:10px;">Intentos guardados: ${saved.history.map(h=>h.score).join(' → ')}</div>` : ''}
+  `;
+}
+App.saveCreencias = (chId, exId, count)=>{
+  const ex = getChapter(chId).exercises.find(e=>e.id===exId);
+  const values = {};
+  let total = 0;
+  for(let i=0;i<count;i++){
+    const v = n(document.getElementById(`bel-${chId}-${i}`).value);
+    values[i]=v; total+=v;
+  }
+  const ranked = Object.keys(values).map(i=>({text:ex.statements[i], val:values[i]})).sort((a,b)=>b.val-a.val).slice(0,5);
+  const prevSaved = exerciseState(chId, exId);
+  const history = (prevSaved.history||[]).concat([{score:total, date:Date.now()}]).slice(-8);
+  saveExerciseState(chId, exId, {values, score:total, top:ranked, history});
+  document.getElementById('bel-result-'+chId).innerHTML = creenciasResultHtml(ex, exerciseState(chId, exId));
+};
+
+/* ============================================================
+   RENDER: CHAPTER VIEW
+   ============================================================ */
+function renderChapterView(chId){
+  const ch = getChapter(chId);
+  const parte = getParte(ch.parte);
+  const idx = CHAPTERS.findIndex(c=>c.id===chId);
+  const prevCh = idx>0 ? CHAPTERS[idx-1] : null;
+  const isLast = idx === CHAPTERS.length-1;
+  const done = isDone(chId);
+
+  let html = `
+    <div class="chapter-head">
+      <div class="chapter-numeral">${String(parte.n).padStart(2,'0')}</div>
+      <div class="chapter-head-content">
+        <div class="eyebrow chapter-eyebrow">Parte ${parte.n} · ${parte.title} — Capítulo ${chId} de ${TOTAL_CHAPTERS}</div>
+        <h1 class="chapter-title">${ch.title}</h1>
+        <p class="chapter-sub">${ch.subtitle}</p>
+      </div>
+    </div>
+    <hr class="divider">
+  `;
+  ch.blocks.forEach(b=>{ html += renderBlock(b); });
+  (ch.exercises||[]).forEach(ex=>{ html += renderExercise(ex, chId); });
+  (ch.blocksAfter||[]).forEach(b=>{ html += renderBlock(b); });
+
+  html += `
+    <div class="chapter-footer">
+      <div>${prevCh ? `<span class="footer-link" onclick="App.goChapter(${prevCh.id})" style="cursor:pointer;">← Cap. ${prevCh.id}: ${prevCh.title}</span>` : '<span></span>'}</div>
+      <button class="btn ${done?'btn-outline':'btn-gold'}" onclick="App.completeChapter(${chId})">
+        ${done ? '✓ Completado — ir al siguiente' : (isLast? 'Marcar como completado y terminar' : 'Marcar como completado y continuar →')}
+      </button>
+    </div>
+  `;
+  return html;
+}
+
+/* ============================================================
+   RENDER: DASHBOARD
+   ============================================================ */
+function renderDashboard(){
+  const pct = progressPct();
+  const deg = Math.round(pct*3.6);
+  let cards = '';
+
+  // Autoeval
+  const ae = state.exercises['1:autoeval1'];
+  cards += dashCard('Autoevaluación inicial', ae && ae.score!==undefined
+    ? `<div class="mini-stat"><span>Puntaje</span><b>${ae.score} / 27</b></div><div class="mini-stat"><span>Estado</span><b>${bandFor(ae.score, getChapter(1).exercises[1].bands).label}</b></div>`
+    : null, '1');
+
+  // Presupuesto
+  const pr = state.exercises['4:presupuesto'];
+  cards += dashCard('Presupuesto 50/30/20', pr && pr.ingreso
+    ? `<div class="mini-stat"><span>Ingreso registrado</span><b>${fmt(pr.ingreso)}</b></div><div class="mini-stat"><span>Para Futuro (20%)</span><b>${fmt(n(pr.ingreso)*0.2)}</b></div>`
+    : null, '4');
+
+  // Deudas
+  const de = state.exercises['6:deudas'];
+  const totalDeuda = de && de.rows ? de.rows.reduce((s,r)=>s+n(r.saldo),0) : 0;
+  cards += dashCard('Deudas mapeadas', de && de.rows && de.rows.length
+    ? `<div class="mini-stat"><span>Deudas registradas</span><b>${de.rows.length}</b></div><div class="mini-stat"><span>Total</span><b>${fmt(totalDeuda)}</b></div>`
+    : null, '6');
+
+  // Fondo emergencia
+  const fo = state.exercises['8:fondo'];
+  cards += dashCard('Fondo de emergencia', fo && fo.gastos
+    ? `<div class="mini-stat"><span>Meta Fase 1</span><b>${fmt(n(fo.gastos)*1)}</b></div><div class="mini-stat"><span>Ahorrado hoy</span><b>${fmt(fo.ahorro||0)}</b></div>`
+    : null, '8');
+
+  // Creencias
+  const cr = state.exercises['10:creencias'];
+  cards += dashCard('Cuestionario de creencias', cr && cr.score!==undefined
+    ? `<div class="mini-stat"><span>Puntaje</span><b>${cr.score} / 360</b></div><div class="mini-stat"><span>Estado</span><b>${bandFor(cr.score, getChapter(10).exercises[0].bands).label}</b></div>`
+    : null, '10');
+
+  return `
+    <div class="eyebrow">Mi progreso</div>
+    <h1 class="chapter-title" style="margin-top:8px;">Tu camino hasta hoy</h1>
+    <div class="dash-hero">
+      <div class="ring-wrap">
+        <svg width="108" height="108" viewBox="0 0 108 108">
+          <circle cx="54" cy="54" r="46" fill="none" stroke="#E3D6BE" stroke-width="10"/>
+          <circle cx="54" cy="54" r="46" fill="none" stroke="#B07F4A" stroke-width="10" stroke-linecap="round"
+            stroke-dasharray="${2*Math.PI*46}" stroke-dashoffset="${2*Math.PI*46*(1-pct/100)}" transform="rotate(-90 54 54)"/>
+        </svg>
+        <div class="ring-num"><b>${pct}%</b><span>${state.completedChapters.length}/${TOTAL_CHAPTERS} caps.</span></div>
+      </div>
+      <div style="max-width:380px;">
+        <p style="margin:0;font-size:0.92rem;color:var(--ink-soft);">Has completado <b>${state.completedChapters.length} de ${TOTAL_CHAPTERS}</b> capítulos. Cada resultado que guardas aquí se actualiza solo, a medida que avanzas en tu camino.</p>
+        <button class="btn btn-gold btn-sm" style="margin-top:14px;" onclick="App.goChapter(${currentChapterId()})">Continuar mi camino</button>
+      </div>
+    </div>
+    <div class="dash-grid">${cards}</div>
+    <div class="danger-zone">
+      ${ui.confirmReset
+        ? `<p style="font-size:0.86rem;">¿Seguro que quieres reiniciar todo tu progreso? Esta acción no se puede deshacer.</p>
+           <button class="btn btn-outline btn-sm" onclick="App.cancelReset()">Cancelar</button>
+           <button class="btn btn-sm" style="background:var(--rust);color:white;margin-left:8px;" onclick="App.doReset()">Sí, reiniciar todo</button>`
+        : `<button class="footer-link" style="background:none;border:none;cursor:pointer;" onclick="App.askReset()">Reiniciar todo mi progreso</button>`
+      }
+    </div>
+  `;
+}
+function dashCard(title, innerHtml, chId){
+  return `<div class="dash-card">
+    <h4>${title} <span style="font-size:0.7rem;color:var(--ink-faint);cursor:pointer;" onclick="App.goChapter(${chId})">Ver →</span></h4>
+    ${innerHtml || `<div class="dash-empty">Aún no has completado este ejercicio.</div>`}
+  </div>`;
+}
+
+/* ============================================================
+   RENDER: CLOSING
+   ============================================================ */
+function renderClosing(){
+  return `
+    <div class="closing-view">
+      <div class="eyebrow">— El precio del crecimiento —</div>
+      <h1 class="serif" style="font-size:2rem;font-weight:700;margin:14px 0 6px;">El dinero no es el enemigo</h1>
+      <p class="serif" style="font-style:italic;font-size:1.1rem;color:var(--ink-soft);max-width:480px;margin:0 auto;">
+        “La prosperidad no es un destino. Es el resultado de decisiones pequeñas y constantes tomadas durante suficiente tiempo.”
+      </p>
+      <div class="closing-list">
+        ${PARTES.map(p=>`<div class="info-card"><div class="card-title">Parte ${p.n} — ${p.title}</div><div class="card-body">Capítulo${p.chs.length>1?'s':''} ${p.chs.join(' y ')} completado${p.chs.every(id=>isDone(id))?'':' (en proceso)'}</div></div>`).join('')}
+      </div>
+      <p style="margin-top:26px;font-size:0.92rem;color:var(--ink-soft);">Como consejo personal: no intentes aplicar todo de golpe. Ve sección por sección, poniendo en práctica cada aprendizaje antes de pasar al siguiente.</p>
+
+      <hr class="divider" style="max-width:480px;margin:32px auto;">
+      <div style="max-width:520px;margin:0 auto;text-align:left;">
+        <p class="serif" style="font-style:italic;font-size:1.05rem;text-align:center;color:var(--ink);">Sanar tus finanzas, como todo lo que vale la pena, requiere tiempo. Esto no es el final — es el inicio de tu vida financiera en abundancia.</p>
+        <div class="likert-group-label" style="margin:26px 0 10px;text-align:center;">En recursos te dejé</div>
+        <div class="cards-grid" style="margin-top:6px;">
+          <div class="info-card">
+            <div class="card-title">📚 Las ideas clave de los 10 mejores libros sobre mentalidad de dinero</div>
+            <div class="card-body">Un resumen de los aprendizajes más importantes de cada uno, para que entrenes tu mente financiera incluso sin tiempo para leerlos todos.</div>
+          </div>
+          <div class="info-card">
+            <div class="card-title">🧾 El machote de presupuesto que yo misma uso</div>
+            <div class="card-body">La plantilla real con la que organizo mis propias finanzas, lista para que la copies y la adaptes a tu vida.</div>
+          </div>
+        </div>
+        <p style="font-size:0.78rem;color:var(--ink-faint);margin-top:14px;text-align:center;">Búscalos en la sección de recursos / bonus de tu guía.</p>
+      </div>
+
+      <button class="btn btn-gold" style="margin-top:28px;" onclick="App.goDashboard()">Ver mi progreso completo</button>
+    </div>
+  `;
+}
+
+/* ============================================================
+   EVENTS + INIT
+   ============================================================ */
+function attachDynamicEvents(){ /* events are inline via onclick/oninput for simplicity */ }
+
+(async function init(){
+  await loadState();
+  render();
+})();
+</script>
+</body>
+</html>
