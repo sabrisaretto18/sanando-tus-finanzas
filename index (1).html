@@ -1,0 +1,2671 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanando Tus Finanzas en 30 días</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,900;1,500;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-dark:#2A2219;
+  --bg-dark-2:#372C21;
+  --bg-cream:#F5EFE4;
+  --bg-card:#ECE2D0;
+  --bg-card-2:#E3D6BE;
+  --ink:#2A2219;
+  --ink-soft:#6B5D4D;
+  --ink-faint:#9C8E7B;
+  --gold:#B07F4A;
+  --gold-soft:#D2A878;
+  --gold-line:rgba(176,127,74,0.35);
+  --forest:#3F5D4C;
+  --forest-soft:#E4EAE3;
+  --teal:#33545E;
+  --teal-soft:#E2EAEB;
+  --rust:#8B4734;
+  --rust-soft:#F1E2DC;
+  --cream-line:#D9CAAE;
+  --dark-line:#4A3D2C;
+  --white:#FBF8F1;
+  --shadow:0 18px 40px -20px rgba(42,34,25,0.35);
+  --font-display:'Playfair Display', Georgia, serif;
+  --font-body:'Inter', -apple-system, sans-serif;
+  --radius:3px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:var(--font-body);
+  background:var(--bg-cream);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.55;
+}
+img,svg{display:block;max-width:100%;}
+button{font-family:inherit;cursor:pointer;}
+input,textarea{font-family:inherit;}
+a{color:inherit;}
+.eyebrow{
+  font-size:0.72rem;
+  letter-spacing:0.16em;
+  text-transform:uppercase;
+  font-weight:700;
+  color:var(--gold);
+}
+.serif{font-family:var(--font-display);}
+.divider{height:1px;background:var(--cream-line);border:none;margin:28px 0;}
+.divider-dark{height:1px;background:var(--dark-line);border:none;margin:20px 0;}
+
+/* ---------- layout shells ---------- */
+#app{min-height:100vh;}
+.app-shell{display:flex;min-height:100vh;}
+.topbar{
+  position:sticky;top:0;z-index:40;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 22px;background:var(--bg-dark);
+  border-bottom:1px solid var(--dark-line);
+}
+.topbar .brand{display:flex;align-items:center;gap:10px;color:var(--white);cursor:pointer;}
+.brand-mark{width:28px;height:28px;flex:none;}
+.brand-name{font-family:var(--font-display);font-weight:700;font-size:1.0rem;letter-spacing:0.01em;}
+.topbar .nav-actions{display:flex;align-items:center;gap:8px;}
+.iconbtn{
+  background:transparent;border:1px solid var(--dark-line);color:var(--white);
+  padding:8px 14px;border-radius:var(--radius);font-size:0.78rem;font-weight:600;
+  letter-spacing:0.02em;display:flex;align-items:center;gap:6px;
+}
+.iconbtn:hover{border-color:var(--gold-soft);color:var(--gold-soft);}
+.iconbtn.drawer-toggle{display:none;}
+
+.main-area{display:flex;flex:1;width:100%;align-items:stretch;}
+
+/* ---------- path nav (sidebar) ---------- */
+.path-nav{
+  width:300px;flex:none;background:var(--bg-dark);color:var(--white);
+  padding:26px 20px 60px;overflow-y:auto;
+  border-right:1px solid var(--dark-line);
+}
+.path-nav h3{
+  font-family:var(--font-display);font-size:0.95rem;font-weight:600;color:var(--gold-soft);
+  margin:0 0 18px;letter-spacing:0.02em;
+}
+.part-block{position:relative;padding-left:22px;margin-bottom:6px;}
+.part-block::before{
+  content:'';position:absolute;left:6px;top:26px;bottom:-6px;width:1px;background:var(--dark-line);
+}
+.part-block:last-child::before{display:none;}
+.part-dot{
+  position:absolute;left:0;top:3px;width:13px;height:13px;border-radius:50%;
+  background:var(--bg-dark-2);border:1.5px solid var(--ink-faint);
+}
+.part-dot.done{background:var(--gold);border-color:var(--gold);}
+.part-dot.active{border-color:var(--gold-soft);box-shadow:0 0 0 3px rgba(176,127,74,0.25);}
+.part-head{
+  display:flex;align-items:baseline;gap:8px;cursor:default;margin-bottom:8px;
+}
+.part-num{font-family:var(--font-display);font-size:0.72rem;color:var(--ink-faint);font-weight:700;}
+.part-title{font-size:0.84rem;font-weight:700;color:var(--white);letter-spacing:0.01em;}
+.chapter-row{
+  display:flex;align-items:center;gap:9px;padding:7px 8px;margin:1px -8px 1px -8px;
+  border-radius:var(--radius);cursor:pointer;font-size:0.82rem;color:var(--ink-faint);
+  transition:background .15s ease;
+}
+.chapter-row:hover{background:rgba(255,255,255,0.05);color:var(--white);}
+.chapter-row.is-current{background:rgba(176,127,74,0.16);color:var(--white);font-weight:600;}
+.chapter-row.is-done{color:#D8CBB3;}
+.chapter-dot{width:7px;height:7px;border-radius:50%;background:var(--ink-faint);flex:none;}
+.chapter-row.is-done .chapter-dot{background:var(--gold);}
+.chapter-row.is-current .chapter-dot{background:var(--gold-soft);box-shadow:0 0 0 3px rgba(210,168,120,0.25);}
+.chapter-check{margin-left:auto;color:var(--gold);font-size:0.75rem;}
+.nav-bottom-link{
+  display:flex;align-items:center;gap:8px;margin-top:22px;padding:11px 12px;
+  border:1px solid var(--dark-line);border-radius:var(--radius);color:var(--gold-soft);
+  font-size:0.8rem;font-weight:700;letter-spacing:0.02em;
+}
+.nav-bottom-link:hover{border-color:var(--gold-soft);}
+
+.drawer-backdrop{display:none;}
+
+/* ---------- content area ---------- */
+.content-area{flex:1;min-width:0;display:flex;justify-content:center;}
+.content-inner{width:100%;max-width:760px;padding:48px 28px 100px;}
+
+/* ---------- cover ---------- */
+.cover-view{
+  min-height:100vh;width:100%;display:flex;flex-direction:column;
+  background:radial-gradient(circle at 75% 8%, rgba(176,127,74,0.16), transparent 45%), var(--bg-dark);
+  color:var(--white);
+}
+.cover-inner{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:60px 24px;max-width:680px;margin:0 auto;
+}
+.cover-eyebrow{color:var(--gold-soft);margin-bottom:18px;}
+.cover-title{
+  font-family:var(--font-display);font-weight:900;font-size:clamp(2.4rem,7vw,4rem);
+  line-height:1.04;margin:0;
+}
+.cover-title .line2{color:var(--gold-soft);display:block;font-style:italic;font-weight:600;}
+.cover-sub{
+  font-family:var(--font-display);font-style:italic;font-size:1.1rem;color:#D8CBB3;
+  margin:20px 0 6px;max-width:480px;
+}
+.cover-tag{font-size:0.85rem;color:var(--ink-faint);margin-top:4px;letter-spacing:0.02em;}
+.cover-art{margin:34px 0;}
+.cover-ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:30px;}
+.cover-foot{padding:20px;text-align:center;font-size:0.72rem;color:var(--ink-faint);letter-spacing:0.03em;}
+
+/* ---------- buttons ---------- */
+.btn{
+  border-radius:var(--radius);padding:13px 26px;font-size:0.85rem;font-weight:700;
+  letter-spacing:0.02em;border:1px solid transparent;display:inline-flex;align-items:center;gap:8px;
+}
+.btn-gold{background:var(--gold);color:var(--bg-dark);}
+.btn-gold:hover{background:var(--gold-soft);}
+.btn-outline-light{background:transparent;border-color:rgba(251,248,241,0.35);color:var(--white);}
+.btn-outline-light:hover{border-color:var(--gold-soft);color:var(--gold-soft);}
+.btn-outline{background:transparent;border-color:var(--ink);color:var(--ink);}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+.btn-dark{background:var(--ink);color:var(--white);}
+.btn-dark:hover{background:var(--bg-dark-2);}
+.btn-sm{padding:8px 16px;font-size:0.76rem;}
+.btn-block{width:100%;justify-content:center;}
+.btn[disabled]{opacity:0.4;pointer-events:none;}
+
+/* ---------- chapter header ---------- */
+.chapter-head{position:relative;padding-bottom:26px;margin-bottom:8px;overflow:hidden;}
+.chapter-numeral{
+  position:absolute;right:-10px;top:-34px;font-family:var(--font-display);font-weight:900;
+  font-size:9rem;line-height:1;color:rgba(176,127,74,0.13);z-index:0;user-select:none;pointer-events:none;
+}
+.chapter-head-content{position:relative;z-index:1;}
+.chapter-eyebrow{margin-bottom:14px;}
+.chapter-title{font-family:var(--font-display);font-weight:700;font-size:clamp(1.7rem,4vw,2.3rem);margin:0 0 8px;line-height:1.12;}
+.chapter-sub{font-family:var(--font-display);font-style:italic;color:var(--ink-soft);font-size:1.02rem;margin:0;}
+
+/* ---------- content blocks ---------- */
+.block{margin:22px 0;}
+.block p{margin:0;font-size:0.98rem;color:var(--ink);}
+.block-quote{
+  border-left:3px solid var(--gold);padding:4px 0 4px 18px;font-family:var(--font-display);
+  font-style:italic;font-size:1.08rem;color:var(--ink);
+}
+.callout{
+  background:var(--bg-card);border-left:3px solid var(--gold);border-radius:var(--radius);
+  padding:18px 20px;font-size:0.92rem;
+}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:6px;}
+.cards-grid.cols-2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
+.info-card{
+  background:var(--bg-card);border-radius:var(--radius);padding:16px 18px;border:1px solid var(--cream-line);
+}
+.info-card .card-title{font-weight:700;font-size:0.88rem;margin-bottom:6px;color:var(--ink);}
+.info-card .card-title.serif-it{font-family:var(--font-display);font-style:italic;font-weight:600;font-size:0.98rem;}
+.info-card .card-body{font-size:0.86rem;color:var(--ink-soft);}
+.tag{
+  display:inline-block;font-size:0.65rem;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;
+  padding:2px 8px;border-radius:20px;margin-bottom:8px;
+}
+.tag-low{background:var(--forest-soft);color:var(--forest);}
+.tag-mid{background:var(--gold-soft);color:#5C3E1F;}
+.tag-none{background:var(--teal-soft);color:var(--teal);}
+
+.steps-list{margin-top:10px;}
+.step-row{display:flex;gap:16px;padding:14px 0;border-top:1px solid var(--cream-line);}
+.step-row:first-child{border-top:none;}
+.step-n{
+  font-family:var(--font-display);font-weight:700;font-size:1.3rem;color:var(--gold);width:34px;flex:none;
+}
+.step-title{font-weight:700;font-size:0.9rem;margin-bottom:2px;}
+.step-body{font-size:0.86rem;color:var(--ink-soft);}
+
+/* ---------- exercise card ---------- */
+.exercise{
+  margin:30px 0;background:var(--white);border:1px solid var(--cream-line);border-radius:var(--radius);
+  box-shadow:var(--shadow);overflow:hidden;
+}
+.exercise-head{padding:20px 22px 14px;border-bottom:1px solid var(--cream-line);background:var(--bg-card);}
+.exercise-eyebrow{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.exercise-title{font-family:var(--font-display);font-weight:700;font-size:1.08rem;margin:0;}
+.exercise-desc{font-size:0.85rem;color:var(--ink-soft);margin-top:6px;}
+.exercise-body{padding:20px 22px 22px;}
+.field-row{margin-bottom:14px;}
+.field-row label{display:block;font-size:0.78rem;font-weight:600;color:var(--ink-soft);margin-bottom:6px;}
+.field-row input[type=text],.field-row input[type=number],.field-row textarea{
+  width:100%;padding:10px 12px;border:1px solid var(--cream-line);border-radius:var(--radius);
+  background:var(--bg-cream);font-size:0.92rem;color:var(--ink);
+}
+.field-row textarea{min-height:74px;resize:vertical;}
+.field-row input:focus,.field-row textarea:focus{outline:2px solid var(--gold-soft);outline-offset:1px;}
+.field-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;}
+
+.likert-group{margin-bottom:16px;}
+.likert-q{font-size:0.88rem;margin-bottom:8px;font-weight:500;}
+.likert-btns{display:flex;gap:6px;flex-wrap:wrap;}
+.likert-btn{
+  flex:1;min-width:84px;border:1px solid var(--cream-line);background:var(--bg-cream);
+  border-radius:var(--radius);padding:8px 6px;font-size:0.72rem;font-weight:600;color:var(--ink-soft);
+  text-align:center;
+}
+.likert-btn.active{background:var(--gold);border-color:var(--gold);color:var(--bg-dark);}
+.likert-group-label{
+  font-family:var(--font-display);font-style:italic;font-size:0.82rem;color:var(--gold);
+  margin:18px 0 10px;
+}
+
+.choice-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px;}
+.choice-card{
+  border:1.5px solid var(--cream-line);border-radius:var(--radius);padding:16px;cursor:pointer;background:var(--bg-cream);
+}
+.choice-card.selected{border-color:var(--gold);background:var(--bg-card);}
+.choice-card .ct{font-weight:700;font-size:0.9rem;margin-bottom:4px;}
+.choice-card .cd{font-size:0.82rem;color:var(--ink-soft);}
+
+.checklist-item{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-top:1px solid var(--cream-line);}
+.checklist-item:first-child{border-top:none;}
+.checklist-item input{margin-top:3px;width:16px;height:16px;accent-color:var(--gold);flex:none;}
+.checklist-item label{font-size:0.88rem;}
+
+table.deuda-table{width:100%;border-collapse:collapse;font-size:0.82rem;margin-bottom:10px;}
+table.deuda-table th{
+  text-align:left;font-size:0.68rem;letter-spacing:0.04em;text-transform:uppercase;color:var(--ink-faint);
+  padding:6px 8px;border-bottom:1px solid var(--cream-line);font-weight:700;
+}
+table.deuda-table td{padding:6px 8px;border-bottom:1px solid var(--cream-line);}
+table.deuda-table input{
+  width:100%;padding:6px 7px;border:1px solid var(--cream-line);border-radius:var(--radius);
+  background:var(--bg-cream);font-size:0.82rem;
+}
+.row-del{background:none;border:none;color:var(--rust);font-size:0.95rem;font-weight:700;}
+
+.result-box{
+  margin-top:16px;padding:16px 18px;border-radius:var(--radius);background:var(--bg-card-2);
+  border-left:3px solid var(--gold);
+}
+.result-score{font-family:var(--font-display);font-weight:900;font-size:1.8rem;color:var(--ink);}
+.result-band{font-weight:700;font-size:0.88rem;color:var(--gold);text-transform:uppercase;letter-spacing:0.03em;margin-top:2px;}
+.result-desc{font-size:0.85rem;color:var(--ink-soft);margin-top:6px;}
+
+.bucket-row{display:flex;align-items:stretch;border-radius:var(--radius);overflow:hidden;margin-bottom:8px;}
+.bucket-card{flex:1;padding:14px 16px;color:var(--white);}
+.bucket-pct{font-family:var(--font-display);font-weight:800;font-size:1.5rem;}
+.bucket-label{font-size:0.74rem;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;opacity:0.9;}
+.bucket-amount{font-size:1.05rem;font-weight:700;margin-top:4px;}
+.bucket-desc{font-size:0.74rem;opacity:0.85;margin-top:4px;}
+.bg-teal{background:var(--teal);}
+.bg-gold2{background:#9C6E3D;}
+.bg-forest{background:var(--forest);}
+
+.fase-bar{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;border-radius:var(--radius);margin-bottom:8px;color:var(--white);font-size:0.84rem;}
+.fase-bar .fl{font-weight:700;}
+.fase-bar .fr{font-weight:800;font-family:var(--font-display);}
+
+.progress-track{height:8px;background:var(--cream-line);border-radius:20px;overflow:hidden;margin-top:8px;}
+.progress-fill{height:100%;background:var(--gold);border-radius:20px;transition:width .4s ease;}
+
+.slider-row{padding:10px 0;border-top:1px solid var(--cream-line);}
+.slider-row:first-child{border-top:none;}
+.slider-row .sq{font-size:0.82rem;margin-bottom:6px;}
+.slider-row .sline{display:flex;align-items:center;gap:10px;}
+.slider-row input[type=range]{flex:1;accent-color:var(--gold);}
+.slider-val{
+  width:28px;height:28px;border-radius:50%;background:var(--bg-card);display:flex;align-items:center;
+  justify-content:center;font-size:0.78rem;font-weight:700;flex:none;
+}
+.total-bar{
+  position:sticky;bottom:0;background:var(--white);border-top:1px solid var(--cream-line);
+  padding:12px 22px;margin:0 -22px -22px;display:flex;align-items:center;justify-content:space-between;
+}
+.save-feedback{font-size:0.78rem;color:var(--forest);font-weight:700;opacity:0;transition:opacity .3s;}
+.save-feedback.show{opacity:1;}
+
+.belief-top{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--cream-line);}
+.belief-top:first-child{border-top:none;}
+.belief-rank{font-family:var(--font-display);font-weight:800;color:var(--gold);font-size:1rem;width:22px;flex:none;}
+
+/* footer nav */
+.chapter-footer{display:flex;justify-content:space-between;align-items:center;margin-top:40px;gap:10px;flex-wrap:wrap;}
+.footer-link{font-size:0.8rem;font-weight:700;color:var(--ink-soft);}
+.footer-link:hover{color:var(--gold);}
+
+/* dashboard */
+.dash-hero{display:flex;align-items:center;gap:24px;margin-bottom:30px;flex-wrap:wrap;}
+.ring-wrap{position:relative;width:108px;height:108px;flex:none;}
+.ring-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;}
+.ring-num b{font-family:var(--font-display);font-size:1.5rem;}
+.ring-num span{font-size:0.62rem;color:var(--ink-soft);letter-spacing:0.03em;text-transform:uppercase;}
+.dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;}
+.dash-card{background:var(--white);border:1px solid var(--cream-line);border-radius:var(--radius);padding:18px 20px;}
+.dash-card h4{font-family:var(--font-display);font-size:0.98rem;margin:0 0 10px;display:flex;align-items:center;justify-content:space-between;}
+.dash-empty{font-size:0.82rem;color:var(--ink-faint);}
+.mini-stat{display:flex;justify-content:space-between;font-size:0.84rem;padding:5px 0;border-top:1px solid var(--cream-line);}
+.mini-stat:first-child{border-top:none;}
+.history-tag{font-size:0.7rem;color:var(--ink-faint);}
+.danger-zone{margin-top:40px;padding-top:20px;border-top:1px solid var(--cream-line);}
+
+/* closing */
+.closing-view{text-align:center;padding:30px 0;}
+.closing-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;text-align:left;margin-top:22px;}
+
+/* responsive */
+@media (max-width: 900px){
+  .path-nav{
+    position:fixed;left:0;top:0;bottom:0;z-index:60;transform:translateX(-100%);
+    transition:transform .25s ease;width:84vw;max-width:320px;box-shadow:30px 0 60px rgba(0,0,0,0.3);
+  }
+  .path-nav.open{transform:translateX(0);}
+  .drawer-backdrop{
+    display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:55;
+  }
+  .drawer-backdrop.open{display:block;}
+  .iconbtn.drawer-toggle{display:flex;}
+  .content-inner{padding:32px 18px 80px;}
+  .chapter-numeral{font-size:6rem;top:-22px;right:-6px;}
+}
+@media (max-width:560px){
+  .cover-title{font-size:2.1rem;}
+  .topbar .brand-name{display:none;}
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important;animation:none !important;}
+}
+
+.fade-in{animation:fadeIn .35s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* ============================================================
+   DATA
+   ============================================================ */
+const PARTES = [
+  {n:1, title:"Diagnóstico y Origen", chs:[1,2]},
+  {n:2, title:"Tus Ingresos", chs:[3]},
+  {n:3, title:"Gastos y Flujo de Dinero", chs:[4]},
+  {n:4, title:"Sistema para Sanar tus Finanzas", chs:[5,6]},
+  {n:5, title:"Eliminar Deudas", chs:[7]},
+  {n:6, title:"Tu Patrimonio", chs:[8]},
+  {n:7, title:"Fondo de Emergencia", chs:[9]},
+  {n:8, title:"El Dinero y tu Atención", chs:[10]},
+  {n:9, title:"Reajuste y Constancia", chs:[11]},
+  {n:10, title:"Haz Crecer tu Dinero", chs:[12]},
+];
+
+const CHAPTERS = [
+{
+  id:1, parte:1,
+  title:"¿Dónde estás hoy?",
+  subtitle:"Los números que importan antes de cualquier plan",
+  blocks:[
+    {type:'p', text:"Antes de cualquier plan necesitas saber desde dónde partes. La mayoría evita mirar sus números porque da miedo — y ese miedo es justo lo que te mantiene estancado. Mirarlo no empeora la situación: la claridad siempre es el primer paso."},
+    {type:'p', text:"Vivir con la sensación vaga de que “las cosas no van bien”, sin saber exactamente por qué, tiene un nombre: piloto automático financiero. Mientras estés ahí, el dinero decide por ti."}
+  ],
+  exercises:[
+    {type:'numbers', id:'numeros', title:"Tus 5 números más importantes", desc:"Sin estimaciones. Revisa tus cuentas reales — este ejercicio toma 20 minutos y puede cambiar la dirección de tu vida financiera."},
+    {type:'autoeval', id:'autoeval1', title:"Autoevaluación: ¿en qué estado están tus finanzas?",
+      desc:"Responde con honestidad. Al final verás una evaluación completa de tu estado financiero actual.",
+      groups:[
+        {label:"Conciencia", qs:[
+          {text:"¿Sabes exactamente cuánto dinero entra cada mes?", options:[{v:1,label:"No tengo idea"},{v:2,label:"Una idea aproximada"},{v:3,label:"Sí, con exactitud"}]},
+          {text:"¿Sabes exactamente cuánto gastas cada mes?", options:[{v:1,label:"No lo registro"},{v:2,label:"Más o menos"},{v:3,label:"Sí, lo tengo registrado"}]},
+          {text:"¿Conoces el total exacto de tus deudas?", options:[{v:1,label:"No sé cuánto debo"},{v:2,label:"Una idea general"},{v:3,label:"Sí, el monto exacto"}]}
+        ]},
+        {label:"Control", qs:[
+          {text:"¿Llegas a fin de mes sin usar crédito para lo básico?", options:[{v:1,label:"Casi siempre uso crédito"},{v:2,label:"A veces"},{v:3,label:"Nunca lo necesito"}]},
+          {text:"¿Tienes un presupuesto que revisas regularmente?", options:[{v:1,label:"No tengo presupuesto"},{v:2,label:"Tengo uno, no lo reviso"},{v:3,label:"Sí, lo reviso seguido"}]},
+          {text:"¿Separas dinero para ahorro antes de gastar?", options:[{v:1,label:"Ahorro solo si sobra"},{v:2,label:"A veces primero"},{v:3,label:"Siempre ahorro primero"}]}
+        ]},
+        {label:"Futuro", qs:[
+          {text:"¿Tienes un fondo de emergencia de al menos 1 mes de gastos?", options:[{v:1,label:"No tengo fondo"},{v:2,label:"Tengo algo, no llega a 1 mes"},{v:3,label:"Sí, al menos 1 mes cubierto"}]},
+          {text:"¿Estás reduciendo tus deudas mes a mes?", options:[{v:1,label:"Se mantienen o crecen"},{v:2,label:"Bajan lentamente"},{v:3,label:"Bajan de forma constante"}]},
+          {text:"¿Tienes dinero invertido o en proceso de invertir?", options:[{v:1,label:"No invierto nada"},{v:2,label:"Estoy por empezar"},{v:3,label:"Sí, de forma constante"}]}
+        ]}
+      ],
+      max:27,
+      bands:[
+        {min:9,max:15,label:"Punto de partida",desc:"Tus finanzas operan en piloto automático. Este sistema está hecho exactamente para ti."},
+        {min:16,max:22,label:"En proceso",desc:"Tienes conciencia pero te falta sistema. Aquí encontrarás la estructura que falta."},
+        {min:23,max:27,label:"Base sólida",desc:"Buenas bases. El trabajo ahora es optimizar, acelerar y construir más riqueza."}
+      ]
+    }
+  ]
+},
+{
+  id:2, parte:1,
+  title:"Tu historia con el dinero",
+  subtitle:"Por qué haces lo que haces, aunque sepas que no funciona",
+  blocks:[
+    {type:'p', text:"La mayoría de tus creencias sobre el dinero se formaron antes de los 10 años. No las elegiste: las absorbiste, y hoy las repites en piloto automático sin darte cuenta. Selecciona las que reconozcas en ti."}
+  ],
+  exercises:[
+    {type:'creenciasSeleccion', id:'creencias_historia', title:"¿Con cuáles creencias te identificas?",
+      desc:"Selecciona todas las que te resuenen. No hay respuestas correctas ni incorrectas — solo estás reconociendo lo que hoy vive en piloto automático.",
+      items:[
+        {title:"“El dinero no alcanza.”", manifiesta:"Vives con ansiedad cada vez que recibes dinero. Gastas rápidamente o sientes que, por más que ganes, nunca será suficiente.", nueva:"Si administro mejor mi dinero, tengo mayores posibilidades de construir tranquilidad financiera y generar más oportunidades."},
+        {title:"“Los ricos son egoístas.”", manifiesta:"Limitas tus ingresos porque asocias tener dinero con convertirte en una mala persona. Incluso puedes sentir culpa cuando comienzas a prosperar.", nueva:"El dinero no cambia mis valores. Solo amplía las posibilidades de vivir, decidir y compartir con mayor libertad."},
+        {title:"“Hay que trabajar muy duro para ganar dinero.”", manifiesta:"Crees que descansar es perder el tiempo, rechazas oportunidades de generar ingresos de forma más inteligente y piensas que, si algo produce dinero con facilidad, probablemente no sea legítimo.", nueva:"El esfuerzo siempre será importante, pero aprender, crear valor y utilizar mi tiempo de forma inteligente también forman parte del trabajo."},
+        {title:"“El dinero es la raíz de todos los males.”", manifiesta:"Mantienes una relación de rechazo con el dinero. Lo ganas, pero lo gastas rápidamente o tomas decisiones que te impiden conservarlo porque, en el fondo, piensas que traerá cosas negativas.", nueva:"El dinero no tiene valores propios. Es una herramienta que refleja las decisiones de quien lo administra."},
+        {title:"“Nunca tendremos suficiente.”", manifiesta:"Vives desde la escasez. Te cuesta disfrutar tus logros, sientes miedo constante al futuro, evitas invertir porque temes perder lo poco que tienes.", nueva:"La tranquilidad no depende únicamente de cuánto dinero tengo, sino de mi capacidad para administrarlo y seguir construyendo."},
+        {title:"“La gente como nosotros nunca será rica.”", manifiesta:"Ni siquiera intentas mejorar tu situación financiera porque crees que la riqueza está reservada para otras personas. Sin darte cuenta, limitas tus posibilidades antes de empezar.", nueva:"Mi situación actual no determina mi futuro. Las decisiones que tome a partir de hoy sí pueden hacerlo."},
+        {title:"“El dinero cambia a las personas.”", manifiesta:"Saboteas tu crecimiento económico porque temes dejar de ser quién eres o que los demás te juzguen si comienzas a prosperar.", nueva:"El dinero no define mi identidad. Mis principios y valores no cambiarán porque sé quién soy."},
+        {title:"“Los negocios siempre fracasan.”", manifiesta:"Evitas emprender, invertir o asumir riesgos calculados, aunque existan buenas oportunidades para crecer.", nueva:"Todo proyecto implica riesgo, pero también aprendizaje. Prepararme aumenta significativamente mis probabilidades de éxito."},
+        {title:"“Hablar de dinero es de mala educación.”", manifiesta:"Nunca preguntas, no negocias tu salario, evitas aprender sobre finanzas y tomas decisiones importantes sin suficiente información.", nueva:"Hablar de dinero con respeto es una forma de aprender, tomar mejores decisiones y construir un mejor futuro financiero."}
+      ]
+    }
+  ]
+},
+{
+  id:3, parte:2,
+  title:"Tus fuentes de ingreso",
+  subtitle:"Haz una radiografía completa de tu dinero",
+  blocks:[
+    {type:'p', text:"Registra cada fuente real de dinero que recibes hoy."}
+  ],
+  exercises:[
+    {type:'fuentesIngreso', id:'fuentes', title:"Mapea todas tus fuentes de ingreso",
+      desc:"Registra cada fuente real de dinero que recibes hoy, sin omitir ninguna."},
+    {type:'checklistScore', id:'diversificacion', title:"Información adicional", desc:"Marca todas las que apliquen. Al final verás tu % de tranquilidad financiera según tus fuentes de ingreso.",
+      items:[
+        {text:"Tengo una sola fuente de ingreso", weight:-1},
+        {text:"Tengo dos fuentes de ingreso", weight:1},
+        {text:"Tengo tres o más fuentes de ingreso", weight:2},
+        {text:"Si pierdo mi ingreso principal tendría problemas", weight:-1},
+        {text:"Tengo ingresos que llegan aunque no trabaje", weight:2}
+      ],
+      resultLabel:"de tranquilidad financiera"},
+    {type:'journal', id:'radiografia', title:"Reflexiona", desc:"",
+      prompts:[
+        "Si mañana dejaras de trabajar durante tres meses… ¿qué pasaría?",
+        "Escribe una idea realista para crear una segunda fuente de ingresos en los próximos 6 meses.",
+        "¿Cuál es el primer paso que darás esta semana hacia esa idea?"
+      ]}
+  ]
+},
+{
+  id:4, parte:3,
+  title:"Descubre dónde se está escapando tu dinero",
+  subtitle:"No necesitas ganar más. Primero deja de perder lo que ya ganas",
+  blocks:[
+    {type:'p', text:"Durante la próxima semana anota absolutamente todo lo que gastas, con montos, en el bloc de notas de tu celular."}
+  ],
+  exercises:[
+    {type:'choice', id:'flujo', title:"Descubre cómo fluye tu dinero", noteLabel:"¿Qué tendría que cambiar para pasar al siguiente nivel? (opcional)",
+      options:[
+        {key:'gasto_todo', label:'Gasto todo', desc:'El dinero entra y se va sin un rumbo claro. Casi nunca queda algo al final del mes.'},
+        {key:'ahorro_sobra', label:'Ahorro cuando sobra', desc:'Primero gastas, y si queda algo, lo ahorras. El problema es que casi nunca sobra.'},
+        {key:'ahorro_primero', label:'Ahorro primero', desc:'Separas tu ahorro apenas recibes el ingreso, y organizas el resto del gasto alrededor de eso.'},
+        {key:'invierto', label:'Invierto una parte', desc:'Ya tienes un sistema: ahorras, y además destinas una parte de forma constante a invertir.'}
+      ]},
+    {type:'journal', id:'recorte', title:"Reflexiona", desc:"",
+      prompts:["¿Qué gasto eliminarías o reducirías si tu salario bajara un 30%?"]}
+  ]
+},
+{
+  id:5, parte:4,
+  title:"Sistema para Sanar tus Finanzas",
+  subtitle:"El camino completo, de un vistazo",
+  blocks:[
+    {type:'p', text:"Este es tu sistema completo. Cada bloque construye sobre el anterior — no te saltes pasos."},
+    {type:'sistemaDiagram', title:"TU SISTEMA FINANCIERO", subtitle:"Orden hoy, libertad mañana.", items:[
+      {icon:'wallet', label:"Ingresos", desc:"Conoce todas tus fuentes de dinero."},
+      {icon:'receipt', label:"Gastos", desc:"Conoce exactamente en qué se va tu dinero."},
+      {icon:'flow', label:"Flujo de Dinero", desc:"Entiende cómo se mueve tu dinero."},
+      {icon:'clipboard', label:"Presupuesto", desc:"Dale un plan a cada colón."},
+      {icon:'drop', label:"Dinero Disponible (Liquidez)", desc:"Ten dinero disponible para lo inesperado."},
+      {icon:'shield', label:"Fondo de Emergencia", desc:"Tu seguridad financiera."},
+      {icon:'card', label:"Deudas", desc:"Úsalas a tu favor, no en tu contra."},
+      {icon:'house', label:"Patrimonio", desc:"Construye lo que te da estabilidad y opciones."},
+      {icon:'chart', label:"Inversión", desc:"Haz crecer tu dinero y tu libertad."}
+    ]}
+  ],
+  exercises:[
+    {type:'presupuesto', id:'presupuesto', title:"Calcula tu 50/30/20",
+      desc:"Una estrategia simple para avanzar más rápido: divide tu ingreso neto mensual en tres partes. Ingrésalo y se dividirá automático.",
+      buckets:[
+        {key:'fijos', pct:50, label:'Gastos fijos', cls:'bg-teal', desc:'Renta, servicios, comida, transporte, mínimos de deuda.'},
+        {key:'variables', pct:30, label:'Gastos variables', cls:'bg-gold2', desc:'Restaurantes, ropa, entretenimiento, salidas.'},
+        {key:'sanar', pct:20, label:'Sanar y construir tus finanzas', cls:'bg-forest', desc:'Ahorro, pago extra de deudas, inversión.'}
+      ]
+    },
+    {type:'objetivosFuturo', id:'objetivos20', title:"¿En qué vas a invertir tu 20%?",
+      desc:"Selecciona tus primeros objetivos con ese 20% destinado a “Sanar y construir”.",
+      items:[
+        {key:'fondo', label:'Fondo de emergencia', base:true},
+        {key:'deudas', label:'Cancelar deudas anticipado', base:true},
+        {key:'educacion', label:'Educación', base:false},
+        {key:'viajes', label:'Viajes', base:false},
+        {key:'salud', label:'Salud', base:false},
+        {key:'inversion', label:'Inversión', base:false}
+      ]
+    }
+  ]
+},
+{
+  id:6, parte:4,
+  title:"Cómo ejecutarlo sin complicarte",
+  subtitle:"Un sistema que toma 30 minutos al mes",
+  blocks:[
+    {type:'p', text:"Saber que necesitas presupuesto no es suficiente — hay que ejecutarlo. Este sistema toma 30 minutos al mes y 10 minutos a la semana."},
+    {type:'steps', title:"El sistema semanal", items:[
+      {title:"Registra tus movimientos diariamente", body:"5 a 10 minutos al final del día para anotar ingresos y gastos."},
+      {title:"Verifica tus datos 1 vez a la semana", body:"Compara tu presupuesto con tus cuentas bancarias y tarjetas."},
+      {title:"Revisa tu presupuesto antes de gastar", body:"Antes de comprar, verifica cuánto queda en esa categoría."},
+      {title:"Guíate por tu presupuesto, no por tu saldo", body:"Tu saldo muestra cuánto tienes; tu presupuesto muestra para qué está destinado."},
+      {title:"Programa tus pagos y ahorros", body:"Dos fechas al mes para pagar, transferir ahorros e invertir."},
+      {title:"Ajusta tu presupuesto al cierre del mes", body:"Revisa resultados y modifica lo que necesite mejorar."}
+    ]}
+  ],
+  exercises:[
+    {type:'checklist', id:'semana1', title:"Tu primera semana", desc:"Marca lo que ya hiciste hoy.",
+      items:["Registré mis ingresos y gastos de hoy","Comparé mi presupuesto con mi banco o tarjeta","Revisé mi presupuesto antes de una compra","Programé mis pagos y ahorros del mes"]}
+  ]
+},
+{
+  id:7, parte:5,
+  title:"Elimina tus deudas",
+  subtitle:"Todos los números, en un solo lugar",
+  blocks:[
+    {type:'p', text:"Registra cada deuda con todos sus datos. El sistema calculará cuánto te falta por pagar y cuánto pagarás en intereses — y te mostrará qué estrategia te conviene más."}
+  ],
+  exercises:[
+    {type:'deudasPro', id:'deudas', title:"Mapea y ataca tus deudas",
+      desc:"Sin omitir ninguna. Incluso las informales — familia, amigos."}
+  ]
+},
+{
+  id:8, parte:6,
+  title:"Descubre tu patrimonio",
+  subtitle:"El dinero que ganas no define tu riqueza. Lo que construyes, sí",
+  blocks:[
+    {type:'p', text:"Ganar más dinero no garantiza que estés construyendo patrimonio. Lo que realmente importa es cuánto conservas."},
+    {type:'callout', text:"📘 ¿No sabes cómo valorar alguno de tus activos (una propiedad, un negocio, un vehículo)? En el ebook teórico encontrarás una guía detallada para evaluar correctamente cada tipo de activo."}
+  ],
+  exercises:[
+    {type:'patrimonio', id:'patrimonio', title:"Tu auditoría patrimonial",
+      desc:"Registra tus activos y pasivos reales. Patrimonio = Activos − Pasivos."},
+    {type:'choice', id:'estado_patrimonio', title:"Marca la opción con la que más te identificas",
+      options:[
+        {key:'negativo', label:'Patrimonio negativo', desc:'Debo más de lo que tengo.'},
+        {key:'cero', label:'Cerca de cero', desc:'No debo mucho, pero tampoco he construido demasiado.'},
+        {key:'comenzando', label:'Estoy comenzando', desc:'Ya estoy empezando a construir patrimonio real.'},
+        {key:'positivo', label:'Patrimonio positivo', desc:'Tengo un patrimonio positivo y quiero hacerlo crecer.'}
+      ]}
+  ]
+},
+{
+  id:9, parte:7,
+  title:"Tu red de seguridad",
+  subtitle:"Fondo de emergencia",
+  blocks:[
+    {type:'p', text:"El fondo de emergencia no es un lujo: es tu red de seguridad. Antes de invertir un solo colón, esta es tu prioridad."},
+    {type:'cards', title:"Cómo construirlo aunque “no sobre nada”", items:[
+      {title:"Págate primero", body:"Separa el ahorro el mismo día que recibes tu ingreso, antes de pagar cualquier otra cosa."},
+      {title:"Cuenta separada", body:"Ponlo en una cuenta distinta a la del día a día. Lo que no ves, no lo gastas."},
+      {title:"Automatízalo", body:"Programa una transferencia automática el mismo día que recibes tu ingreso."}
+    ]}
+  ],
+  exercises:[
+    {type:'fondoTiempo', id:'fondo_tiempo', title:"¿Cuánto tardarás en construir tu fondo de emergencia?",
+      desc:"Ingresa tu ingreso mensual y el % que destinarás cada mes a tu fondo. Tu meta: al menos 3 meses de tu ingreso."}
+  ]
+},
+{
+  id:10, parte:8,
+  title:"Al dinero le gusta que lo veas",
+  subtitle:"La atención cambia el resultado",
+  blocks:[
+    {type:'p', text:"El dinero deja de perderse mágicamente y crece cuando le prestas atención. Lo que no mides, no lo puedes mejorar."}
+  ],
+  exercises:[
+    {type:'selfcheck', id:'atencion', title:"¿Qué sabes de tu dinero hoy?", desc:"Marca lo que ya sabes con certeza, sin revisar nada.",
+      items:["Sé exactamente cuánto entra cada mes y de dónde","Sé a dónde va exactamente cada peso que sale","Sé cuánto tengo en cada cuenta y su función","Sé cuánto pago en intereses y comisiones","Sé cuánto crece o decrece mi patrimonio cada mes"]}
+  ],
+  blocksAfter:[
+    {type:'quote', text:"El dinero no se queda donde lo ignoran."}
+  ]
+},
+{
+  id:11, parte:9,
+  title:"Cómo reajustar cuando algo se sale del plan",
+  subtitle:"Gastaste de más o tus ingresos bajaron — y ahora qué",
+  blocks:[
+    {type:'p', text:"En algún momento vas a gastar más de lo planeado, o tus ingresos van a bajar. Eso no significa que el sistema falló: significa que necesitas reajustar, no abandonar."},
+    {type:'cards', title:"Si gastaste de más este mes", items:[
+      {title:"Identifica en qué categoría te excediste", body:"Revisa tu presupuesto y ubica exactamente dónde se fue el dinero extra."},
+      {title:"Resta ese exceso del mes siguiente", body:"Si te pasaste $50, ese mismo monto se recorta del próximo mes en esa categoría."},
+      {title:"No lo compenses sacando de tu 20%", body:"Si puedes evitarlo, no le quites a tu ahorro o inversión para tapar un exceso en gastos variables."}
+    ]},
+    {type:'cards', title:"Si tus ingresos bajaron", items:[
+      {title:"Recalcula tu 50/30/20 con el nuevo ingreso", body:"Tus porcentajes no cambian, pero los montos sí."},
+      {title:"Protege primero los gastos fijos", body:"Si hay que recortar, recorta gastos variables antes."},
+      {title:"Reduce metas, no las elimines", body:"Un sistema reducido sigue siendo mejor que ningún sistema."}
+    ]},
+    {type:'quote', text:"La consistencia imperfecta siempre gana a la perfección que nunca empieza."}
+  ],
+  exercises:[
+    {type:'journal', id:'reajuste', title:"Si hoy necesitas reajustar", desc:"",
+      prompts:["¿En qué categoría te excediste, o qué ingreso bajó?","¿Qué ajuste concreto vas a hacer este mes para volver al plan?"]}
+  ]
+},
+{
+  id:12, parte:10,
+  title:"Diseña tu plan para hacer crecer tu dinero",
+  subtitle:"Antes de hablar de inversiones",
+  blocks:[
+    {type:'p', text:"Antes de hablar de inversiones, pregúntate qué quieres lograr y verifica que ya tienes las bases resueltas."}
+  ],
+  exercises:[
+    {type:'metasEstrategia', id:'metas', title:"¿Qué quieres lograr?",
+      desc:"Selecciona tus metas. Al guardar verás una estrategia específica para cada una.",
+      items:[
+        {key:'libertad', label:'Libertad financiera', strategy:'La libertad financiera no depende solo de invertir en bolsa — depende de construir ingresos pasivos que sigan entrando sin que cambies tu tiempo por dinero. Ejemplos comunes en Latinoamérica: alquilar una habitación, un local o un apartamento; vender un curso o ebook digital; poner una máquina expendedora; alquilar equipo (herramientas, cámaras, inflables para fiestas, un carro por app); o monetizar contenido (YouTube, redes). Empieza con un solo ingreso pasivo, hazlo crecer, y luego suma el siguiente.'},
+        {key:'casa', label:'Comprar casa', strategy:'Define la prima de entrada (normalmente 10-20% del valor) y ábrete una cuenta de ahorro exclusiva para eso. Revisa que la cuota de la hipoteca no supere el 30% de tu ingreso neto antes de comprometerte.'},
+        {key:'viajar', label:'Viajar', strategy:'Crea un fondo de viaje separado del fondo de emergencia. Define el costo total del viaje y divídelo entre los meses que faltan — así ahorras el monto exacto sin financiarlo con crédito. Eso sí, ese ahorro debe salir de ajustar otros gastos (variables sobre todo), no de improvisar: si no ajustas algo, desbalanceas el resto de tu presupuesto.'},
+        {key:'jubilacion', label:'Jubilación', strategy:'Aporta a un plan de pensión voluntario además del obligatorio. Automatiza un % fijo de tu ingreso desde ya — mientras antes empieces, más trabaja el interés compuesto a tu favor.'},
+        {key:'inversiones', label:'Vivir de inversiones', strategy:'Calcula cuánto capital necesitas para que solo los rendimientos cubran tus gastos (regla del 4%). Diversifica en fondos indexados y reinvierte todo rendimiento hasta llegar a esa meta.'},
+        {key:'emprender', label:'Emprender', strategy:'Valida tu idea de lado, sin dejar tu ingreso activo todavía. Separa las finanzas del negocio de las personales desde el primer día, y construye un fondo de emergencia más grande (6+ meses) antes de dar el salto completo.'}
+      ]},
+    {type:'checklist', id:'reglas_inversion', title:"Antes de invertir, ¿ya cumples estas 4 reglas?",
+      desc:"Si todavía no cumples estas condiciones, tu mejor inversión sigue siendo fortalecer tu sistema financiero.",
+      items:["Ya tengo un presupuesto","Ya controlo mis gastos","Ya comencé mi fondo de emergencia","No voy a invertir dinero que pueda necesitar en el corto plazo"]}
+  ]
+}
+];
+
+const TOTAL_CHAPTERS = CHAPTERS.length;
+
+/* ============================================================
+   STATE + STORAGE
+   Esta versión usa localStorage del navegador (en vez de window.storage
+   de Claude.ai) para que la app funcione como archivo .html independiente:
+   abierta directamente, enviada por correo, o subida a tu plataforma de
+   cursos / Gumroad / Hotmart. El progreso se guarda en el navegador y
+   dispositivo de cada cliente — no se sincroniza entre dispositivos.
+   ============================================================ */
+const STORAGE_KEY = 'sanando-finanzas-state-v1';
+let state = {
+  completedChapters: [],
+  exercises: {},
+  hasStarted:false
+};
+let ui = { view:'cover', chapterId:1, drawerOpen:false, confirmReset:false, closingExpanded:null };
+let storageReady = false;
+let storageAvailable = true;
+
+function defaultExerciseState(){ return {}; }
+
+async function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      const parsed = JSON.parse(raw);
+      state = Object.assign({completedChapters:[],exercises:{},hasStarted:false}, parsed);
+    }
+  }catch(e){
+    storageAvailable = false;
+    console.warn('No se pudo leer el progreso guardado (localStorage no disponible).', e);
+  }
+  storageReady = true;
+}
+let saveTimer=null;
+function persist(){
+  if(saveTimer) clearTimeout(saveTimer);
+  saveTimer = setTimeout(()=>{
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    catch(e){ storageAvailable = false; console.warn('No se pudo guardar el progreso.', e); }
+  }, 180);
+}
+
+function getChapter(id){ return CHAPTERS.find(c=>c.id===id); }
+function getParte(n){ return PARTES.find(p=>p.n===n); }
+function isDone(id){ return state.completedChapters.includes(id); }
+function currentChapterId(){
+  for(const c of CHAPTERS){ if(!isDone(c.id)) return c.id; }
+  return CHAPTERS[CHAPTERS.length-1].id;
+}
+function progressPct(){ return Math.round((state.completedChapters.length/TOTAL_CHAPTERS)*100); }
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+const App = {};
+App.goCover = ()=>{ ui.view='cover'; render(); };
+App.goIntro = ()=>{ ui.view='intro'; ui.drawerOpen=false; window.scrollTo(0,0); render(); };
+App.goChapter = (id)=>{ ui.view='chapter'; ui.chapterId=id; ui.drawerOpen=false; window.scrollTo(0,0); render(); };
+App.goDashboard = ()=>{ ui.view='dashboard'; ui.drawerOpen=false; window.scrollTo(0,0); render(); };
+App.goClosing = ()=>{ ui.view='closing'; ui.drawerOpen=false; window.scrollTo(0,0); render(); };
+App.toggleClosingPart = (n)=>{ ui.closingExpanded = ui.closingExpanded===n? null : n; render(); };
+App.startJourney = ()=>{ state.hasStarted=true; persist(); App.goIntro(); };
+App.toggleDrawer = ()=>{ ui.drawerOpen = !ui.drawerOpen; render(); };
+App.completeChapter = (id)=>{
+  if(!state.completedChapters.includes(id)) state.completedChapters.push(id);
+  persist();
+  const idx = CHAPTERS.findIndex(c=>c.id===id);
+  if(idx === CHAPTERS.length-1){ App.goClosing(); return; }
+  App.goChapter(CHAPTERS[idx+1].id);
+};
+App.askReset = ()=>{ ui.confirmReset = true; render(); };
+App.cancelReset = ()=>{ ui.confirmReset = false; render(); };
+App.doReset = ()=>{
+  state = {completedChapters:[],exercises:{},hasStarted:false};
+  ui.confirmReset = false;
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+  App.goCover();
+};
+
+
+/* ============================================================
+   SMALL HELPERS
+   ============================================================ */
+function n(v){ const x = parseFloat(v); return isNaN(x)?0:x; }
+function fmt(v){ return Math.round(n(v)).toLocaleString('es-CR'); }
+function flash(elId){
+  const el = document.getElementById(elId);
+  if(!el) return;
+  el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'), 1800);
+}
+function bandFor(score, bands){
+  return bands.find(b=>score>=b.min && score<=b.max) || bands[bands.length-1];
+}
+
+/* ============================================================
+   RENDER: SHELL
+   ============================================================ */
+function render(){
+  const app = document.getElementById('app');
+  if(ui.view==='cover'){ app.innerHTML = renderCover(); attachCoverEvents(); return; }
+
+  app.innerHTML = `
+    <div class="app-shell">
+      <div style="display:flex;flex-direction:column;flex:1;min-width:0;">
+        ${renderTopbar()}
+        <div class="main-area">
+          ${renderPathNav()}
+          <div class="drawer-backdrop ${ui.drawerOpen?'open':''}" onclick="App.toggleDrawer()"></div>
+          <div class="content-area">
+            <div class="content-inner fade-in">
+              ${ui.view==='intro' ? renderIntro() : ''}
+              ${ui.view==='chapter' ? renderChapterView(ui.chapterId) : ''}
+              ${ui.view==='dashboard' ? renderDashboard() : ''}
+              ${ui.view==='closing' ? renderClosing() : ''}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+  attachDynamicEvents();
+}
+
+function renderTopbar(){
+  return `
+    <div class="topbar">
+      <div class="brand" onclick="App.goCover()">
+        <svg class="brand-mark" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="13" stroke="#B07F4A" stroke-width="1.4"/><path d="M8 17c2-5 5-8 12-9" stroke="#D2A878" stroke-width="1.4" stroke-linecap="round"/><circle cx="20" cy="8" r="1.6" fill="#D2A878"/></svg>
+        <span class="brand-name">Sanando Tus Finanzas</span>
+      </div>
+      <div class="nav-actions">
+        ${!storageAvailable ? `<span style="font-size:0.7rem;color:var(--rust-soft);margin-right:4px;" title="Tu navegador está bloqueando el guardado de progreso (ej. modo incógnito).">⚠ No se está guardando tu progreso</span>` : ''}
+        <button class="iconbtn drawer-toggle" onclick="App.toggleDrawer()">☰ Camino</button>
+        <button class="iconbtn" onclick="App.goDashboard()">Mi progreso</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderPathNav(){
+  let html = `<nav class="path-nav ${ui.drawerOpen?'open':''}"><h3>El camino</h3>`;
+  html += `<div class="chapter-row ${ui.view==='intro'?'is-current':''}" style="margin:-2px -8px 16px -8px;" onclick="App.goIntro()">
+      <span class="chapter-dot"></span><span>Introducción</span>
+    </div>`;
+  const curId = currentChapterId();
+  PARTES.forEach(parte=>{
+    const allDone = parte.chs.every(id=>isDone(id));
+    const hasCurrent = parte.chs.includes(curId);
+    html += `<div class="part-block">
+      <div class="part-dot ${allDone?'done':''} ${hasCurrent && !allDone?'active':''}"></div>
+      <div class="part-head">
+        <span class="part-num">P${String(parte.n).padStart(2,'0')}</span>
+        <span class="part-title">${parte.title}</span>
+      </div>`;
+    parte.chs.forEach(id=>{
+      const ch = getChapter(id);
+      const done = isDone(id);
+      const cur = id===curId;
+      html += `<div class="chapter-row ${done?'is-done':''} ${cur?'is-current':''}" onclick="App.goChapter(${id})">
+        <span class="chapter-dot"></span>
+        <span>Cap. ${id} · ${ch.title}</span>
+        ${done?'<span class="chapter-check">✓</span>':''}
+      </div>`;
+    });
+    html += `</div>`;
+  });
+  html += `<a class="nav-bottom-link" onclick="App.goDashboard()">📊 &nbsp;Ver mi progreso</a>`;
+  html += `</nav>`;
+  return html;
+}
+
+/* ============================================================
+   RENDER: COVER
+   ============================================================ */
+function renderCover(){
+  const started = state.hasStarted || state.completedChapters.length>0;
+  const curId = currentChapterId();
+  const curCh = getChapter(curId);
+  return `
+  <div class="cover-view">
+    <div class="cover-inner">
+      <div class="eyebrow cover-eyebrow">El precio del crecimiento · Guía 03 interactiva</div>
+      <h1 class="cover-title">SANANDO TUS<span class="line2">finanzas en 30 días</span></h1>
+      <p class="cover-sub">Sana lo que debes antes de que te siga costando.</p>
+      <p class="cover-tag">Para personas normales. Sin tecnicismos. Un sistema paso a paso que sí funciona, con tu información real.</p>
+
+      <div class="cover-art">
+        <svg width="220" height="90" viewBox="0 0 220 90" fill="none">
+          <path d="M5 80C45 80 60 30 110 30C150 30 165 65 215 15" stroke="#B07F4A" stroke-width="1.6" stroke-dasharray="3 5"/>
+          <circle cx="5" cy="80" r="4" fill="#D2A878"/>
+          <circle cx="110" cy="30" r="4" fill="#D2A878"/>
+          <circle cx="215" cy="15" r="6" fill="#B07F4A"/>
+        </svg>
+      </div>
+
+      <div class="cover-ctas">
+        ${started
+          ? `<button class="btn btn-gold" onclick="App.goChapter(${curId})">Continuar — Capítulo ${curId}: ${curCh.title}</button>
+             <button class="btn btn-outline-light" onclick="App.goDashboard()">Ver mi progreso</button>`
+          : `<button class="btn btn-gold" onclick="App.startJourney()">Comenzar mi camino</button>`
+        }
+      </div>
+    </div>
+    <div class="cover-foot">12 capítulos · 10 bloques · resultados guardados automáticamente</div>
+  </div>`;
+}
+function attachCoverEvents(){}
+
+/* ============================================================
+   RENDER: INTRO
+   ============================================================ */
+function renderIntro(){
+  return `
+    <div class="chapter-head">
+      <div class="chapter-head-content">
+        <div class="eyebrow chapter-eyebrow">Antes de empezar</div>
+        <h1 class="chapter-title">Abre la mente primero</h1>
+        <p class="chapter-sub">Lo que necesitas entender antes del Capítulo 1</p>
+      </div>
+    </div>
+    <hr class="divider">
+    <div class="block"><p>Lo primero, antes de cualquier número o presupuesto, es abrir la mente. Para cambiar tu relación con el dinero necesitas dos cosas al mismo tiempo: <b>cambiar tus pensamientos</b> sobre el dinero, y <b>comenzar hábitos diferentes</b> a los que tienes hoy. Ninguna de las dos funciona sola — si solo cambias el pensamiento sin actuar, no pasa nada; si solo cambias el hábito sin entender el porqué, no dura.</p></div>
+    <div class="block"><p>Esta guía está diseñada para trabajarse por partes. Cada capítulo tiene una idea, un ejercicio, y una acción real que debes tomar antes de avanzar al siguiente. No es un libro para leer de un tirón — es un sistema para aplicar uno a uno.</p></div>
+    <div class="block"><div class="callout">Si lees todo de corrido y solo contestas las preguntas sin aplicarlas en tu vida real, vas a sentir que es demasiada información — y que no aplica para ti. Pero si avanzas un capítulo a la vez, poniendo en práctica lo que aprendes antes de seguir, en 30 días estarás en la dirección correcta para darle vuelta a tu vida financiera.</div></div>
+    <div class="chapter-footer">
+      <span></span>
+      <button class="btn btn-gold" onclick="App.goChapter(1)">Comenzar con el Capítulo 1 →</button>
+    </div>
+  `;
+}
+
+/* ============================================================
+   RENDER: BLOCKS
+   ============================================================ */
+function renderBlock(b){
+  if(b.type==='p') return `<div class="block"><p>${b.text}</p></div>`;
+  if(b.type==='quote') return `<div class="block"><div class="block-quote">${b.text}</div></div>`;
+  if(b.type==='callout') return `<div class="block"><div class="callout">${b.text}</div></div>`;
+  if(b.type==='cards'){
+    let inner = b.items.map(it=>`
+      <div class="info-card">
+        ${it.tag?`<span class="tag ${it.tagCls||''}">${it.tag}</span>`:''}
+        <div class="card-title ${it.quote?'serif-it':''}">${it.title}</div>
+        <div class="card-body">${it.body}</div>
+      </div>`).join('');
+    return `<div class="block">${b.title?`<div class="likert-group-label" style="margin-top:0;">${b.title}</div>`:''}<div class="cards-grid ${b.cols2?'cols-2':''}">${inner}</div></div>`;
+  }
+  if(b.type==='steps'){
+    let inner = b.items.map((it,i)=>`
+      <div class="step-row">
+        <div class="step-n">${String(i+1).padStart(2,'0')}</div>
+        <div><div class="step-title">${it.title}</div><div class="step-body">${it.body}</div></div>
+      </div>`).join('');
+    return `<div class="block">${b.title?`<div class="likert-group-label" style="margin-top:0;">${b.title}</div>`:''}<div class="steps-list">${inner}</div></div>`;
+  }
+  if(b.type==='sistemaDiagram') return renderSistemaDiagramBlock(b);
+  return '';
+}
+
+/* ============================================================
+   BLOCK: DIAGRAMA CIRCULAR "TU SISTEMA FINANCIERO"
+   ============================================================ */
+function iconSvg(name){
+  switch(name){
+    case 'wallet': return `<rect x="-16" y="-11" width="32" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M-16,-3 H16" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="3" r="2.4" fill="currentColor"/>`;
+    case 'receipt': return `<path d="M-11,-15 H11 V13 L7,10 L3,13 L-1,10 L-5,13 L-9,10 L-11,13 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M-6,-8 H6 M-6,-2 H6 M-6,4 H2" stroke="currentColor" stroke-width="1.6"/>`;
+    case 'flow': return `<path d="M-13,-4 A13,13 0 0 1 10,-12" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8,-16 L12,-11 L4,-10 Z" fill="currentColor"/><path d="M13,4 A13,13 0 0 1 -10,12" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M-8,16 L-12,11 L-4,10 Z" fill="currentColor"/>`;
+    case 'clipboard': return `<rect x="-11" y="-14" width="22" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="-5" y="-17" width="10" height="6" rx="2" fill="currentColor"/><path d="M-6,-3 L-2,1 L7,-8 M-6,5 L-2,9 L7,0" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+    case 'drop': return `<path d="M0,-16 C8,-4 13,3 13,9 A13,13 0 0 1 -13,9 C-13,3 -8,-4 0,-16 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><text x="0" y="12" text-anchor="middle" font-size="12" fill="currentColor" font-weight="700">$</text>`;
+    case 'shield': return `<path d="M0,-16 L13,-10 V2 C13,10 7,15 0,17 C-7,15 -13,10 -13,2 V-10 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M0,-6 V6 M-6,0 H6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>`;
+    case 'card': return `<rect x="-15" y="-10" width="30" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="-15" y="-5" width="30" height="4" fill="currentColor"/><path d="M-10,7 H-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`;
+    case 'house': return `<path d="M-14,2 L0,-14 L14,2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M-9,0 V15 H9 V0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><rect x="-3" y="5" width="6" height="10" fill="currentColor"/>`;
+    case 'chart': return `<path d="M-13,13 H13" stroke="currentColor" stroke-width="2"/><rect x="-11" y="2" width="5" height="11" fill="currentColor"/><rect x="-3" y="-4" width="5" height="17" fill="currentColor"/><rect x="5" y="-10" width="5" height="23" fill="currentColor"/><path d="M-11,-8 L-2,-1 L4,-6 L12,-13" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M7,-14 L13,-13 L11,-7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+    default: return '';
+  }
+}
+function renderSistemaDiagramBlock(b){
+  const items = b.items;
+  const N = items.length;
+  const size = 720, cx=360, cy=360, ring=252, nodeR=50;
+  const angleStep = 360/N;
+  const points = items.map((it,i)=>{
+    const angle = -90 + i*angleStep;
+    const rad = angle*Math.PI/180;
+    return {x: cx+ring*Math.cos(rad), y: cy+ring*Math.sin(rad), it, i};
+  });
+  let connectors = '';
+  for(let i=0;i<N;i++){
+    const a = points[i], p2 = points[(i+1)%N];
+    const dx=p2.x-a.x, dy=p2.y-a.y, dist=Math.sqrt(dx*dx+dy*dy);
+    const ux=dx/dist, uy=dy/dist;
+    const x1=a.x+ux*(nodeR+14), y1=a.y+uy*(nodeR+14);
+    const x2=p2.x-ux*(nodeR+14), y2=p2.y-uy*(nodeR+14);
+    const midx=(x1+x2)/2, midy=(y1+y2)/2;
+    connectors += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#D2A878" stroke-width="1.6" stroke-dasharray="2 6" stroke-linecap="round"/><circle cx="${midx.toFixed(1)}" cy="${midy.toFixed(1)}" r="2.6" fill="#B07F4A"/>`;
+  }
+  let nodes = points.map(p=>{
+    const labelWidth = Math.max(76, p.it.label.length*6.6+22);
+    return `
+    <g>
+      <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${nodeR}" fill="#ECE2D0" stroke="#D2A878" stroke-width="1.4"/>
+      <g transform="translate(${p.x.toFixed(1)},${(p.y-10).toFixed(1)})" style="color:#6B5D4D;">${iconSvg(p.it.icon)}</g>
+      <circle cx="${(p.x+nodeR*0.62).toFixed(1)}" cy="${(p.y-nodeR*0.62).toFixed(1)}" r="15" fill="#B07F4A" stroke="#F5EFE4" stroke-width="2"/>
+      <text x="${(p.x+nodeR*0.62).toFixed(1)}" y="${(p.y-nodeR*0.62+5).toFixed(1)}" text-anchor="middle" font-family="'Playfair Display', serif" font-weight="700" font-size="14" fill="#FBF8F1">${p.i+1}</text>
+      <rect x="${(p.x-labelWidth/2).toFixed(1)}" y="${(p.y+nodeR-14).toFixed(1)}" width="${labelWidth.toFixed(1)}" height="24" rx="12" fill="#2A2219"/>
+      <text x="${p.x.toFixed(1)}" y="${(p.y+nodeR+2).toFixed(1)}" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="10" letter-spacing="0.02em" fill="#F5EFE4">${p.it.label.toUpperCase()}</text>
+      <foreignObject x="${(p.x-72).toFixed(1)}" y="${(p.y+nodeR+16).toFixed(1)}" width="144" height="48">
+        <div xmlns="http://www.w3.org/1999/xhtml" style="font-family:Inter,sans-serif;font-size:10.5px;line-height:1.35;color:#6B5D4D;text-align:center;">${p.it.desc}</div>
+      </foreignObject>
+    </g>`;
+  }).join('');
+  const words = (b.title||'').split(' ');
+  const bigWord = words.pop()||'';
+  const smallLine = words.join(' ');
+  return `<div class="block">
+    <div style="text-align:center;">
+      <svg viewBox="0 0 ${size} ${size}" style="width:100%;max-width:640px;display:inline-block;">
+        ${connectors}
+        ${nodes}
+        <circle cx="${cx}" cy="${cy}" r="118" fill="#F5EFE4" stroke="#B07F4A" stroke-width="2"/>
+        <circle cx="${cx}" cy="${cy}" r="108" fill="none" stroke="#D2A878" stroke-width="1"/>
+        <text x="${cx}" y="${cy-42}" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="11" letter-spacing="0.2em" fill="#2A2219">${smallLine.toUpperCase()}</text>
+        <text x="${cx}" y="${cy-14}" text-anchor="middle" font-family="'Playfair Display', serif" font-weight="700" font-size="22" letter-spacing="0.03em" fill="#2A2219">${bigWord.toUpperCase()}</text>
+        <line x1="${cx-34}" y1="${cy-2}" x2="${cx+34}" y2="${cy-2}" stroke="#D2A878" stroke-width="1"/>
+        <circle cx="${cx}" cy="${cy-2}" r="2.5" fill="#B07F4A"/>
+        <text x="${cx}" y="${cy+16}" text-anchor="middle" font-family="Inter, sans-serif" font-size="8" letter-spacing="0.12em" fill="#6B5D4D">${(b.subtitle||'').toUpperCase()}</text>
+        <path d="M${cx-30},${cy+62} L${cx-14},${cy+36} L${cx-4},${cy+48} L${cx+8},${cy+26} L${cx+30},${cy+62} Z" fill="none" stroke="#B07F4A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   RENDER: EXERCISES (dispatch)
+   ============================================================ */
+function exerciseState(chId, exId){
+  const key = chId+':'+exId;
+  if(!state.exercises[key]) state.exercises[key] = {};
+  return state.exercises[key];
+}
+function saveExerciseState(chId, exId, data){
+  const key = chId+':'+exId;
+  state.exercises[key] = Object.assign(exerciseState(chId,exId), data);
+  persist();
+}
+
+function renderExercise(ex, chId){
+  const saved = exerciseState(chId, ex.id);
+  let bodyHtml = '';
+  if(ex.type==='numbers') bodyHtml = renderNumbersExercise(ex, chId, saved);
+  else if(ex.type==='autoeval') bodyHtml = renderAutoevalExercise(ex, chId, saved);
+  else if(ex.type==='journal') bodyHtml = renderJournalExercise(ex, chId, saved);
+  else if(ex.type==='presupuesto') bodyHtml = renderPresupuestoExercise(ex, chId, saved);
+  else if(ex.type==='checklist') bodyHtml = renderChecklistExercise(ex, chId, saved);
+  else if(ex.type==='checklistScore') bodyHtml = renderChecklistScoreExercise(ex, chId, saved);
+  else if(ex.type==='deudas') bodyHtml = renderDeudasExercise(ex, chId, saved);
+  else if(ex.type==='choice') bodyHtml = renderChoiceExercise(ex, chId, saved);
+  else if(ex.type==='fondoTiempo') bodyHtml = renderFondoTiempoExercise(ex, chId, saved);
+  else if(ex.type==='selfcheck') bodyHtml = renderSelfcheckExercise(ex, chId, saved);
+  else if(ex.type==='creencias') bodyHtml = renderCreenciasExercise(ex, chId, saved);
+  else if(ex.type==='fuentesIngreso') bodyHtml = renderFuentesIngresoExercise(ex, chId, saved);
+  else if(ex.type==='patrimonio') bodyHtml = renderPatrimonioExercise(ex, chId, saved);
+  else if(ex.type==='creenciasSeleccion') bodyHtml = renderCreenciasSeleccionExercise(ex, chId, saved);
+  else if(ex.type==='objetivosFuturo') bodyHtml = renderObjetivosFuturoExercise(ex, chId, saved);
+  else if(ex.type==='metasEstrategia') bodyHtml = renderMetasEstrategiaExercise(ex, chId, saved);
+  else if(ex.type==='deudasPro') bodyHtml = renderDeudasProExercise(ex, chId, saved);
+
+  return `
+    <div class="exercise" id="ex-${chId}-${ex.id}">
+      <div class="exercise-head">
+        <div class="exercise-eyebrow"><span class="eyebrow">Ejercicio</span></div>
+        <h4 class="exercise-title">${ex.title}</h4>
+        ${ex.desc?`<div class="exercise-desc">${ex.desc}</div>`:''}
+      </div>
+      <div class="exercise-body">${bodyHtml}</div>
+    </div>
+  `;
+}
+
+/* ---- numbers (cap 1) ---- */
+function renderNumbersExercise(ex, chId, saved){
+  const v = saved.values || {};
+  return `
+    <div class="field-grid">
+      <div class="field-row"><label>Ingresos netos mensuales</label><input type="number" id="num-ingresos-${chId}" value="${v.ingresos||''}" placeholder="0"></div>
+      <div class="field-row"><label>Gastos fijos</label><input type="number" id="num-fijos-${chId}" value="${v.fijos||''}" placeholder="0"></div>
+      <div class="field-row"><label>Gastos variables</label><input type="number" id="num-variables-${chId}" value="${v.variables||''}" placeholder="0"></div>
+      <div class="field-row"><label>Cuota mensual de deudas</label><input type="number" id="num-deuda-${chId}" value="${v.deuda||''}" placeholder="0"></div>
+    </div>
+    <button class="btn btn-dark btn-sm" onclick="App.calcNumbers(${chId})">Calcular lo que sobra o falta</button>
+    <div id="numbers-result-${chId}">${saved.values ? numbersResultHtml(saved.values) : ''}</div>
+  `;
+}
+function numbersResultHtml(v){
+  const sobra = n(v.ingresos) - (n(v.fijos)+n(v.variables)+n(v.deuda));
+  const negative = sobra < 0;
+  return `<div class="result-box" style="${negative?'border-left-color:var(--rust);':''}">
+    <div class="result-score" style="${negative?'color:var(--rust);':''}">${sobra<0?'−':''}${fmt(Math.abs(sobra))}</div>
+    <div class="result-band" style="${negative?'color:var(--rust);':''}">${negative?'Hay una fuga activa':'Te sobra cada mes'}</div>
+    <div class="result-desc">Cuota mensual de deudas registrada: ${fmt(v.deuda)}. ${negative?'Ahí empieza el trabajo real: revisa tus gastos variables primero.':'Este es tu punto de partida real para construir tu presupuesto 50/30/20.'}</div>
+  </div>`;
+}
+App.calcNumbers = (chId)=>{
+  const values = {
+    ingresos: document.getElementById('num-ingresos-'+chId).value,
+    fijos: document.getElementById('num-fijos-'+chId).value,
+    variables: document.getElementById('num-variables-'+chId).value,
+    deuda: document.getElementById('num-deuda-'+chId).value
+  };
+  saveExerciseState(chId, 'numeros', {values});
+  document.getElementById('numbers-result-'+chId).innerHTML = numbersResultHtml(values);
+};
+
+/* ---- autoeval (cada pregunta con sus propias opciones) ---- */
+function renderAutoevalExercise(ex, chId, saved){
+  const answers = saved.answers || {};
+  let qIndex = 0;
+  let groupsHtml = ex.groups.map(g=>{
+    let qs = g.qs.map(q=>{
+      const myIndex = qIndex++;
+      const val = answers[myIndex];
+      let btns = q.options.map(opt=>{
+        return `<button class="likert-btn ${val===opt.v?'active':''}" data-q="${myIndex}" data-v="${opt.v}" onclick="App.setLikert(${chId},'${ex.id}',${myIndex},${opt.v},${ex.max})">${opt.label}</button>`;
+      }).join('');
+      return `<div class="likert-group"><div class="likert-q">${q.text}</div><div class="likert-btns">${btns}</div></div>`;
+    }).join('');
+    return `<div class="likert-group-label">${g.label}</div>${qs}`;
+  }).join('');
+  return `${groupsHtml}
+    <div id="autoeval-result-${chId}-${ex.id}">${saved.score!==undefined ? autoevalResultHtml(saved.score, ex, answers) : ''}</div>
+  `;
+}
+function autoevalResultHtml(score, ex, answers){
+  const band = bandFor(score, ex.bands);
+  // compute per-group score using absolute indices
+  let idx = 0;
+  const groupStats = ex.groups.map(g=>{
+    const start = idx;
+    idx += g.qs.length;
+    let s = 0;
+    for(let i=start;i<idx;i++){ s += n(answers[i]); }
+    const max = g.qs.length*3;
+    let estado = 'Débil', color='var(--rust)';
+    if(s >= max-1){ estado='Sólido'; color='var(--forest)'; }
+    else if(s >= max-3){ estado='En desarrollo'; color='var(--gold)'; }
+    return {label:g.label, score:s, max, estado, color};
+  });
+  const groupHtml = groupStats.map(gs=>`
+    <div class="mini-stat"><span>${gs.label}</span><b style="color:${gs.color};">${gs.estado} (${gs.score}/${gs.max})</b></div>
+  `).join('');
+  return `<div class="result-box">
+    <div class="result-score">${score} / ${ex.max}</div>
+    <div class="result-band">${band.label}</div>
+    <div class="result-desc">${band.desc}</div>
+  </div>
+  <div style="margin-top:14px;">
+    <div class="likert-group-label" style="margin:0 0 6px;">Evaluación de tu estado financiero actual</div>
+    <div class="dash-grid" style="grid-template-columns:1fr;gap:8px;">${groupHtml}</div>
+    <p style="font-size:0.86rem;color:var(--ink-soft);margin-top:10px;">Con base en tus respuestas: ${groupStats.filter(g=>g.estado==='Débil').length ? 'tu punto más débil está en '+groupStats.filter(g=>g.estado==='Débil').map(g=>g.label.toLowerCase()).join(' y ')+' — empieza por ahí.' : 'ya tienes una base pareja en todas las áreas. El siguiente paso es acelerar.'}</p>
+  </div>`;
+}
+App.setLikert = (chId, exId, qIndex, val, max)=>{
+  const saved = exerciseState(chId, exId);
+  const answers = Object.assign({}, saved.answers, {[qIndex]:val});
+  const totalQs = getChapter(chId).exercises.find(e=>e.id===exId).groups.reduce((s,g)=>s+g.qs.length,0);
+  let answeredAll = Object.keys(answers).length >= totalQs;
+  let score = Object.values(answers).reduce((s,v)=>s+v,0);
+  saveExerciseState(chId, exId, {answers, score: answeredAll?score:undefined});
+  render();
+};
+
+/* ---- journal ---- */
+function renderJournalExercise(ex, chId, saved){
+  const ans = saved.answers || {};
+  let fields = ex.prompts.map((p,i)=>`
+    <div class="field-row"><label>${p}</label><textarea id="jr-${chId}-${ex.id}-${i}">${ans[i]||''}</textarea></div>
+  `).join('');
+  return `${fields}
+    <button class="btn btn-dark btn-sm" onclick="App.saveJournal(${chId},'${ex.id}',${ex.prompts.length})">Guardar mis respuestas</button>
+    <span class="save-feedback" id="jr-feedback-${chId}-${ex.id}">Guardado ✓</span>`;
+}
+App.saveJournal = (chId, exId, count)=>{
+  const answers = {};
+  for(let i=0;i<count;i++){ answers[i] = document.getElementById(`jr-${chId}-${exId}-${i}`).value; }
+  saveExerciseState(chId, exId, {answers, savedAt:Date.now()});
+  flash(`jr-feedback-${chId}-${exId}`);
+};
+
+/* ---- presupuesto 50/30/20 ---- */
+function renderPresupuestoExercise(ex, chId, saved){
+  return `
+    <div class="field-row" style="max-width:260px;">
+      <label>Ingreso neto mensual</label>
+      <input type="number" id="presu-ingreso-${chId}" value="${saved.ingreso||''}" placeholder="0">
+    </div>
+    <button class="btn btn-dark btn-sm" onclick="App.calcPresupuesto(${chId})">Calcular mi mapa</button>
+    <div id="presu-result-${chId}" style="margin-top:14px;">${saved.ingreso? presupuestoResultHtml(ex, saved.ingreso): ''}</div>
+  `;
+}
+function presupuestoResultHtml(ex, ingreso){
+  const v = n(ingreso);
+  return ex.buckets.map(b=>`
+    <div class="bucket-row"><div class="bucket-card ${b.cls}">
+      <div class="bucket-pct">${b.pct}%</div>
+      <div class="bucket-label">${b.label}</div>
+      <div class="bucket-amount">${fmt(v*b.pct/100)}</div>
+      <div class="bucket-desc">${b.desc}</div>
+    </div></div>`).join('');
+}
+App.calcPresupuesto = (chId)=>{
+  const ingreso = document.getElementById('presu-ingreso-'+chId).value;
+  const ex = getChapter(chId).exercises.find(e=>e.type==='presupuesto');
+  saveExerciseState(chId, ex.id, {ingreso});
+  document.getElementById('presu-result-'+chId).innerHTML = presupuestoResultHtml(ex, ingreso);
+};
+
+/* ---- checklist ---- */
+function renderChecklistExercise(ex, chId, saved){
+  const checked = saved.checked || [];
+  let items = ex.items.map((it,i)=>`
+    <div class="checklist-item">
+      <input type="checkbox" id="chk-${chId}-${ex.id}-${i}" ${checked.includes(i)?'checked':''} onchange="App.toggleChecklist(${chId},'${ex.id}',${i},${ex.items.length})">
+      <label for="chk-${chId}-${ex.id}-${i}">${it}</label>
+    </div>`).join('');
+  const pct = ex.items.length? Math.round((checked.length/ex.items.length)*100):0;
+  return `${items}
+    ${ex.noProgress ? '' : `<div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+    <div style="font-size:0.78rem;color:var(--ink-soft);margin-top:6px;">${checked.length} de ${ex.items.length} completado · ${pct}%</div>`}`;
+}
+App.toggleChecklist = (chId, exId, i, total)=>{
+  const saved = exerciseState(chId, exId);
+  let checked = saved.checked || [];
+  if(checked.includes(i)) checked = checked.filter(x=>x!==i); else checked = checked.concat([i]);
+  saveExerciseState(chId, exId, {checked});
+  render();
+};
+
+/* ---- checklist con puntaje ponderado (ej. tranquilidad financiera) ---- */
+function renderChecklistScoreExercise(ex, chId, saved){
+  const checked = saved.checked || [];
+  let items = ex.items.map((it,i)=>`
+    <div class="checklist-item">
+      <input type="checkbox" id="chks-${chId}-${ex.id}-${i}" ${checked.includes(i)?'checked':''} onchange="App.toggleChecklistScore(${chId},'${ex.id}',${i})">
+      <label for="chks-${chId}-${ex.id}-${i}">${it.text}</label>
+    </div>`).join('');
+  return `${items}
+    ${checked.length ? checklistScoreResultHtml(ex, checked) : `<div style="font-size:0.78rem;color:var(--ink-faint);margin-top:6px;">Marca al menos una opción para ver tu resultado.</div>`}`;
+}
+function checklistScoreResultHtml(ex, checked){
+  const weights = ex.items.map(it=>it.weight);
+  const minPossible = weights.filter(w=>w<0).reduce((s,w)=>s+w,0);
+  const maxPossible = weights.filter(w=>w>0).reduce((s,w)=>s+w,0);
+  const score = checked.reduce((s,i)=>s+ex.items[i].weight,0);
+  const range = maxPossible-minPossible || 1;
+  let pct = Math.round(((score-minPossible)/range)*100);
+  pct = Math.max(0, Math.min(100, pct));
+  let banda = 'Baja', color='var(--rust)';
+  if(pct>=70){ banda='Alta'; color='var(--forest)'; }
+  else if(pct>=40){ banda='Media'; color='var(--gold)'; }
+  return `<div class="result-box" style="margin-top:10px;">
+    <div class="result-score" style="color:${color};">${pct}%</div>
+    <div class="result-band" style="color:${color};">${banda} ${ex.resultLabel||''}</div>
+    <div class="result-desc">${pct>=70?'Tienes buena diversificación y margen frente a imprevistos.':pct>=40?'Vas en camino, pero todavía dependes bastante de una sola fuente.':'Tu tranquilidad depende casi por completo de un solo ingreso — empieza a diversificar cuanto antes.'}</div>
+  </div>`;
+}
+App.toggleChecklistScore = (chId, exId, i)=>{
+  const saved = exerciseState(chId, exId);
+  let checked = saved.checked || [];
+  if(checked.includes(i)) checked = checked.filter(x=>x!==i); else checked = checked.concat([i]);
+  saveExerciseState(chId, exId, {checked});
+  render();
+};
+
+/* ---- deudas ---- */
+let localDeudas = {};
+function getLocalDeudas(chId, exId, saved){
+  const key = chId+':'+exId;
+  if(!localDeudas[key]) localDeudas[key] = (saved.rows||[]).map(r=>Object.assign({},r));
+  return localDeudas[key];
+}
+function renderDeudasExercise(ex, chId, saved){
+  const rows = getLocalDeudas(chId, ex.id, saved);
+  return `
+    <div style="overflow-x:auto;">
+    <table class="deuda-table" id="deuda-table-${chId}-${ex.id}">
+      <thead><tr><th>Acreedor</th><th>Saldo total</th><th>Tasa %</th><th>Cuota mín.</th><th></th></tr></thead>
+      <tbody>${deudaRowsHtml(chId, ex.id, rows)}</tbody>
+    </table>
+    </div>
+    <button class="btn btn-outline btn-sm" onclick="App.addDeudaRow(${chId},'${ex.id}')">+ Agregar deuda</button>
+    <button class="btn btn-dark btn-sm" onclick="App.saveDeudas(${chId},'${ex.id}')">Guardar y calcular total</button>
+    <div id="deuda-result-${chId}-${ex.id}">${saved.rows && saved.rows.length ? deudaResultHtml(saved.rows) : ''}</div>
+  `;
+}
+function deudaRowsHtml(chId, exId, rows){
+  if(!rows.length) return `<tr><td colspan="5" style="color:var(--ink-faint);font-size:0.8rem;">Aún no has agregado deudas.</td></tr>`;
+  return rows.map((r,i)=>`
+    <tr data-i="${i}">
+      <td><input value="${r.acreedor||''}" oninput="App.editDeuda(${chId},'${exId}',${i},'acreedor',this.value)"></td>
+      <td><input type="number" value="${r.saldo||''}" oninput="App.editDeuda(${chId},'${exId}',${i},'saldo',this.value)"></td>
+      <td><input type="number" value="${r.tasa||''}" oninput="App.editDeuda(${chId},'${exId}',${i},'tasa',this.value)"></td>
+      <td><input type="number" value="${r.cuota||''}" oninput="App.editDeuda(${chId},'${exId}',${i},'cuota',this.value)"></td>
+      <td><button class="row-del" onclick="App.delDeudaRow(${chId},'${exId}',${i})">✕</button></td>
+    </tr>`).join('');
+}
+App.addDeudaRow = (chId, exId)=>{
+  const key = chId+':'+exId;
+  localDeudas[key] = localDeudas[key]||[];
+  localDeudas[key].push({});
+  document.querySelector(`#deuda-table-${chId}-${exId} tbody`).innerHTML = deudaRowsHtml(chId, exId, localDeudas[key]);
+};
+App.delDeudaRow = (chId, exId, i)=>{
+  const key = chId+':'+exId;
+  localDeudas[key].splice(i,1);
+  document.querySelector(`#deuda-table-${chId}-${exId} tbody`).innerHTML = deudaRowsHtml(chId, exId, localDeudas[key]);
+};
+App.editDeuda = (chId, exId, i, field, val)=>{
+  const key = chId+':'+exId;
+  localDeudas[key][i][field] = val;
+};
+function deudaResultHtml(rows){
+  const total = rows.reduce((s,r)=>s+n(r.saldo),0);
+  const sorted = rows.slice().sort((a,b)=>n(b.tasa)-n(a.tasa));
+  const top = sorted[0];
+  return `<div class="result-box">
+    <div class="result-score">${fmt(total)}</div>
+    <div class="result-band">Total de tu deuda</div>
+    ${top && top.acreedor ? `<div class="result-desc">Mayor prioridad por tasa (método Avalancha): <b>${top.acreedor}</b> al ${top.tasa||0}%.</div>` : ''}
+  </div>`;
+}
+App.saveDeudas = (chId, exId)=>{
+  const key = chId+':'+exId;
+  const rows = (localDeudas[key]||[]).filter(r=>r.acreedor || r.saldo);
+  saveExerciseState(chId, exId, {rows});
+  document.getElementById(`deuda-result-${chId}-${exId}`).innerHTML = deudaResultHtml(rows);
+};
+
+/* ---- choice ---- */
+function renderChoiceExercise(ex, chId, saved){
+  const sel = saved.selected;
+  let cards = ex.options.map(o=>`
+    <div class="choice-card ${sel===o.key?'selected':''}" onclick="App.selectChoice(${chId},'${ex.id}','${o.key}')">
+      <div class="ct">${o.label}</div><div class="cd">${o.desc}</div>
+    </div>`).join('');
+  return `
+    <div class="choice-cards">${cards}</div>
+    ${ex.noteLabel?`<div class="field-row"><label>${ex.noteLabel}</label><textarea id="choice-note-${chId}-${ex.id}">${saved.note||''}</textarea></div>`:''}
+    <button class="btn btn-dark btn-sm" onclick="App.saveChoice(${chId},'${ex.id}')">Guardar</button>
+    <span class="save-feedback" id="choice-feedback-${chId}-${ex.id}">Guardado ✓</span>
+  `;
+}
+App.selectChoice = (chId, exId, key)=>{
+  saveExerciseState(chId, exId, {selected:key});
+  render();
+};
+App.saveChoice = (chId, exId)=>{
+  const noteEl = document.getElementById(`choice-note-${chId}-${exId}`);
+  saveExerciseState(chId, exId, {note: noteEl? noteEl.value : undefined});
+  flash(`choice-feedback-${chId}-${exId}`);
+};
+
+/* ---- fondo de emergencia: cuánto tardarás en construirlo ---- */
+function renderFondoTiempoExercise(ex, chId, saved){
+  return `
+    <div class="field-grid">
+      <div class="field-row"><label>Ingreso mensual</label><input type="number" id="fondot-ingreso-${chId}" value="${saved.ingreso||''}" placeholder="0"></div>
+      <div class="field-row"><label>% que destinarás a construir tu fondo</label><input type="number" id="fondot-pct-${chId}" value="${saved.pct||''}" placeholder="Ej. 10"></div>
+    </div>
+    <button class="btn btn-dark btn-sm" onclick="App.calcFondoTiempo(${chId})">Calcular cuánto tardaré</button>
+    <div id="fondot-result-${chId}" style="margin-top:14px;">${saved.ingreso? fondoTiempoResultHtml(saved.ingreso, saved.pct): ''}</div>
+  `;
+}
+function fondoTiempoResultHtml(ingreso, pct){
+  const ing = n(ingreso), p = n(pct);
+  const ahorroMensual = ing*(p/100);
+  const meta = ing*3; // meta: al menos 3 meses de ingreso, como aproximación de gastos esenciales
+  if(ahorroMensual<=0){
+    return `<div class="result-box" style="border-left-color:var(--rust);">
+      <div class="result-band" style="color:var(--rust);">Con 0% no construyes tu fondo</div>
+      <div class="result-desc">Define un porcentaje mayor a 0 para ver en cuánto tiempo lo lograrías.</div>
+    </div>`;
+  }
+  const meses = Math.ceil(meta/ahorroMensual);
+  const años = Math.floor(meses/12), mesesResto = meses%12;
+  const tiempoTxt = años>0 ? `${años} año${años>1?'s':''}${mesesResto? ' y '+mesesResto+' mes'+(mesesResto>1?'es':''):''}` : `${meses} mes${meses>1?'es':''}`;
+  return `<div class="result-box">
+    <div class="result-score">${tiempoTxt}</div>
+    <div class="result-band">Tiempo estimado para tu fondo de 3 meses</div>
+    <div class="result-desc">Ahorrando ${fmt(ahorroMensual)} al mes (${p}% de ${fmt(ing)}), llegarás a tu meta de ${fmt(meta)} (3 meses de ingreso) en ${tiempoTxt}.</div>
+  </div>`;
+}
+App.calcFondoTiempo = (chId)=>{
+  const ingreso = document.getElementById('fondot-ingreso-'+chId).value;
+  const pct = document.getElementById('fondot-pct-'+chId).value;
+  const ex = getChapter(chId).exercises.find(e=>e.type==='fondoTiempo');
+  saveExerciseState(chId, ex.id, {ingreso, pct});
+  document.getElementById('fondot-result-'+chId).innerHTML = fondoTiempoResultHtml(ingreso, pct);
+};
+
+/* ---- selfcheck ---- */
+function renderSelfcheckExercise(ex, chId, saved){
+  const checked = saved.checked || [];
+  let items = ex.items.map((it,i)=>`
+    <div class="checklist-item">
+      <input type="checkbox" id="sc-${chId}-${ex.id}-${i}" ${checked.includes(i)?'checked':''} onchange="App.toggleSelfcheck(${chId},'${ex.id}',${i})">
+      <label for="sc-${chId}-${ex.id}-${i}">${it}</label>
+    </div>`).join('');
+  const pct = Math.round((checked.length/ex.items.length)*100);
+  return `${items}
+    <div class="result-box">
+      <div class="result-score">${pct}%</div>
+      <div class="result-band">de consciencia financiera</div>
+    </div>`;
+}
+App.toggleSelfcheck = (chId, exId, i)=>{
+  const saved = exerciseState(chId, exId);
+  let checked = saved.checked || [];
+  if(checked.includes(i)) checked = checked.filter(x=>x!==i); else checked = checked.concat([i]);
+  saveExerciseState(chId, exId, {checked});
+  render();
+};
+
+/* ---- creencias (37 sliders) ---- */
+function renderCreenciasExercise(ex, chId, saved){
+  const values = saved.values || {};
+  let rows = ex.statements.map((s,i)=>`
+    <div class="slider-row">
+      <div class="sq">${String(i+1).padStart(2,'0')}. ${s}</div>
+      <div class="sline">
+        <input type="range" min="1" max="10" value="${values[i]||1}" id="bel-${chId}-${i}" oninput="App.updateBeliefTotal(${chId},'${ex.id}',${ex.statements.length})">
+        <span class="slider-val" id="bel-val-${chId}-${i}">${values[i]||1}</span>
+      </div>
+    </div>`).join('');
+  return `
+    <div>${rows}</div>
+    <div class="total-bar">
+      <div>Total: <b id="bel-total-${chId}">${saved.score!==undefined?saved.score:'—'}</b> / ${ex.max}</div>
+      <button class="btn btn-gold btn-sm" onclick="App.saveCreencias(${chId},'${ex.id}',${ex.statements.length})">Guardar resultados</button>
+    </div>
+    <div id="bel-result-${chId}">${saved.score!==undefined ? creenciasResultHtml(ex, saved) : ''}</div>
+  `;
+}
+App.updateBeliefTotal = (chId, exId, count)=>{
+  let total = 0;
+  for(let i=0;i<count;i++){
+    const v = n(document.getElementById(`bel-${chId}-${i}`).value);
+    document.getElementById(`bel-val-${chId}-${i}`).textContent = v;
+    total += v;
+  }
+  document.getElementById(`bel-total-${chId}`).textContent = total;
+};
+function creenciasResultHtml(ex, saved){
+  const band = bandFor(saved.score, ex.bands);
+  const top = (saved.top||[]).map((t,i)=>`
+    <div class="belief-top"><div class="belief-rank">${i+1}</div><div>${t.text} <span style="color:var(--gold);font-weight:700;">(${t.val}/10)</span></div></div>
+  `).join('');
+  return `<div class="result-box">
+    <div class="result-score">${saved.score} / ${ex.max}</div>
+    <div class="result-band">${band.label}</div>
+    <div class="result-desc">${band.desc}</div>
+  </div>
+  ${top?`<div style="margin-top:14px;"><div class="likert-group-label" style="margin:0 0 6px;">Tus 5 creencias más activas</div>${top}</div>`:''}
+  ${saved.history && saved.history.length>1 ? `<div class="history-tag" style="margin-top:10px;">Intentos guardados: ${saved.history.map(h=>h.score).join(' → ')}</div>` : ''}
+  `;
+}
+App.saveCreencias = (chId, exId, count)=>{
+  const ex = getChapter(chId).exercises.find(e=>e.id===exId);
+  const values = {};
+  let total = 0;
+  for(let i=0;i<count;i++){
+    const v = n(document.getElementById(`bel-${chId}-${i}`).value);
+    values[i]=v; total+=v;
+  }
+  const ranked = Object.keys(values).map(i=>({text:ex.statements[i], val:values[i]})).sort((a,b)=>b.val-a.val).slice(0,5);
+  const prevSaved = exerciseState(chId, exId);
+  const history = (prevSaved.history||[]).concat([{score:total, date:Date.now()}]).slice(-8);
+  saveExerciseState(chId, exId, {values, score:total, top:ranked, history});
+  document.getElementById('bel-result-'+chId).innerHTML = creenciasResultHtml(ex, exerciseState(chId, exId));
+};
+
+/* ---- fuentes de ingreso (tabla dinámica) ---- */
+let localFuentes = {};
+function getLocalFuentes(chId, exId, saved){
+  const key = chId+':'+exId;
+  if(!localFuentes[key]) localFuentes[key] = (saved.rows||[]).map(r=>Object.assign({},r));
+  if(!localFuentes[key].length) localFuentes[key] = [{},{}];
+  return localFuentes[key];
+}
+function renderFuentesIngresoExercise(ex, chId, saved){
+  const rows = getLocalFuentes(chId, ex.id, saved);
+  return `
+    <div style="overflow-x:auto;">
+    <table class="deuda-table" id="fuentes-table-${chId}-${ex.id}">
+      <thead><tr><th>Fuente</th><th>Tipo</th><th>Monto mensual</th><th></th></tr></thead>
+      <tbody>${fuentesRowsHtml(chId, ex.id, rows)}</tbody>
+    </table>
+    </div>
+    <button class="btn btn-outline btn-sm" onclick="App.addFuenteRow(${chId},'${ex.id}')">+ Agregar fuente</button>
+    <button class="btn btn-dark btn-sm" onclick="App.saveFuentes(${chId},'${ex.id}')">Guardar y calcular total</button>
+    <div id="fuentes-result-${chId}-${ex.id}">${saved.rows && saved.rows.length ? fuentesResultHtml(saved.rows) : ''}</div>
+  `;
+}
+const TIPOS_INGRESO = ['Activo','Pasivo','Extraordinario'];
+function fuentesRowsHtml(chId, exId, rows){
+  if(!rows.length) return `<tr><td colspan="4" style="color:var(--ink-faint);font-size:0.8rem;">Aún no has agregado fuentes.</td></tr>`;
+  return rows.map((r,i)=>`
+    <tr data-i="${i}">
+      <td><input value="${r.fuente||''}" placeholder="Ej. Salario" oninput="App.editFuente(${chId},'${exId}',${i},'fuente',this.value)"></td>
+      <td><select onchange="App.editFuente(${chId},'${exId}',${i},'tipo',this.value)">
+        <option value="" ${!r.tipo?'selected':''}>—</option>
+        ${TIPOS_INGRESO.map(t=>`<option value="${t}" ${r.tipo===t?'selected':''}>${t}</option>`).join('')}
+      </select></td>
+      <td><input type="number" value="${r.monto||''}" oninput="App.editFuente(${chId},'${exId}',${i},'monto',this.value)"></td>
+      <td><button class="row-del" onclick="App.delFuenteRow(${chId},'${exId}',${i})">✕</button></td>
+    </tr>`).join('');
+}
+App.addFuenteRow = (chId, exId)=>{
+  const key = chId+':'+exId;
+  localFuentes[key] = localFuentes[key]||[];
+  localFuentes[key].push({});
+  document.querySelector(`#fuentes-table-${chId}-${exId} tbody`).innerHTML = fuentesRowsHtml(chId, exId, localFuentes[key]);
+};
+App.delFuenteRow = (chId, exId, i)=>{
+  const key = chId+':'+exId;
+  localFuentes[key].splice(i,1);
+  document.querySelector(`#fuentes-table-${chId}-${exId} tbody`).innerHTML = fuentesRowsHtml(chId, exId, localFuentes[key]);
+};
+App.editFuente = (chId, exId, i, field, val)=>{
+  const key = chId+':'+exId;
+  localFuentes[key][i][field] = val;
+};
+function fuentesResultHtml(rows){
+  const total = rows.reduce((s,r)=>s+n(r.monto),0);
+  const cuenta = rows.filter(r=>r.fuente || r.monto).length;
+  return `<div class="result-box">
+    <div class="result-score">${fmt(total)}</div>
+    <div class="result-band">Ingreso mensual total · ${cuenta} fuente${cuenta===1?'':'s'}</div>
+    <div class="result-desc">${cuenta<=1?'Depender de una sola fuente te deja más expuesto. Piensa en cómo diversificar con el tiempo.':'Ya tienes más de una fuente de ingreso — eso te da margen frente a imprevistos.'}</div>
+  </div>`;
+}
+App.saveFuentes = (chId, exId)=>{
+  const key = chId+':'+exId;
+  const rows = (localFuentes[key]||[]).filter(r=>r.fuente || r.monto);
+  saveExerciseState(chId, exId, {rows});
+  document.getElementById(`fuentes-result-${chId}-${exId}`).innerHTML = fuentesResultHtml(rows);
+};
+
+/* ---- patrimonio (activos - pasivos, dos tablas dinámicas) ---- */
+let localPatrimonio = {};
+function getLocalPatrimonio(chId, exId, saved){
+  const key = chId+':'+exId;
+  if(!localPatrimonio[key]) localPatrimonio[key] = {
+    activos: (saved.activos||[]).map(r=>Object.assign({},r)),
+    pasivos: (saved.pasivos||[]).map(r=>Object.assign({},r))
+  };
+  if(!localPatrimonio[key].activos.length) localPatrimonio[key].activos = [{},{}];
+  if(!localPatrimonio[key].pasivos.length) localPatrimonio[key].pasivos = [{},{}];
+  return localPatrimonio[key];
+}
+function renderPatrimonioExercise(ex, chId, saved){
+  const data = getLocalPatrimonio(chId, ex.id, saved);
+  return `
+    <div class="likert-group-label" style="margin-top:0;">Activos</div>
+    <div style="overflow-x:auto;">
+    <table class="deuda-table" id="activos-table-${chId}-${ex.id}">
+      <thead><tr><th>Activo</th><th>Valor</th><th></th></tr></thead>
+      <tbody>${patrimonioRowsHtml(chId, ex.id, 'activos', data.activos)}</tbody>
+    </table>
+    </div>
+    <button class="btn btn-outline btn-sm" onclick="App.addPatriRow(${chId},'${ex.id}','activos')">+ Agregar activo</button>
+
+    <div class="likert-group-label">Pasivos</div>
+    <div style="overflow-x:auto;">
+    <table class="deuda-table" id="pasivos-table-${chId}-${ex.id}">
+      <thead><tr><th>Pasivo</th><th>Saldo pendiente</th><th></th></tr></thead>
+      <tbody>${patrimonioRowsHtml(chId, ex.id, 'pasivos', data.pasivos)}</tbody>
+    </table>
+    </div>
+    <button class="btn btn-outline btn-sm" onclick="App.addPatriRow(${chId},'${ex.id}','pasivos')">+ Agregar pasivo</button>
+    <br><br>
+    <button class="btn btn-dark btn-sm" onclick="App.savePatrimonio(${chId},'${ex.id}')">Calcular mi patrimonio</button>
+    <div id="patri-result-${chId}-${ex.id}">${saved.activos ? patrimonioResultHtml(saved.activos||[], saved.pasivos||[]) : ''}</div>
+  `;
+}
+function patrimonioRowsHtml(chId, exId, group, rows){
+  if(!rows.length) return `<tr><td colspan="3" style="color:var(--ink-faint);font-size:0.8rem;">Nada agregado todavía.</td></tr>`;
+  return rows.map((r,i)=>`
+    <tr data-i="${i}">
+      <td><input value="${r.nombre||''}" oninput="App.editPatri(${chId},'${exId}','${group}',${i},'nombre',this.value)"></td>
+      <td><input type="number" value="${r.valor||''}" oninput="App.editPatri(${chId},'${exId}','${group}',${i},'valor',this.value)"></td>
+      <td><button class="row-del" onclick="App.delPatriRow(${chId},'${exId}','${group}',${i})">✕</button></td>
+    </tr>`).join('');
+}
+App.addPatriRow = (chId, exId, group)=>{
+  const key = chId+':'+exId;
+  localPatrimonio[key][group].push({});
+  document.querySelector(`#${group}-table-${chId}-${exId} tbody`).innerHTML = patrimonioRowsHtml(chId, exId, group, localPatrimonio[key][group]);
+};
+App.delPatriRow = (chId, exId, group, i)=>{
+  const key = chId+':'+exId;
+  localPatrimonio[key][group].splice(i,1);
+  document.querySelector(`#${group}-table-${chId}-${exId} tbody`).innerHTML = patrimonioRowsHtml(chId, exId, group, localPatrimonio[key][group]);
+};
+App.editPatri = (chId, exId, group, i, field, val)=>{
+  const key = chId+':'+exId;
+  localPatrimonio[key][group][i][field] = val;
+};
+function patrimonioResultHtml(activos, pasivos){
+  const totalA = activos.reduce((s,r)=>s+n(r.valor),0);
+  const totalP = pasivos.reduce((s,r)=>s+n(r.valor),0);
+  const patrimonio = totalA - totalP;
+  const negative = patrimonio < 0;
+  return `<div class="result-box" style="${negative?'border-left-color:var(--rust);':''}">
+    <div class="result-score" style="${negative?'color:var(--rust);':''}">${negative?'−':''}${fmt(Math.abs(patrimonio))}</div>
+    <div class="result-band" style="${negative?'color:var(--rust);':''}">Tu patrimonio hoy</div>
+    <div class="result-desc">Total activos: ${fmt(totalA)} · Total pasivos: ${fmt(totalP)}. ${negative?'Debes más de lo que tienes — no lo juzgues, úsalo como punto de partida.':'Vas construyendo patrimonio real. Sigue convirtiendo ingresos en activos.'}</div>
+  </div>`;
+}
+App.savePatrimonio = (chId, exId)=>{
+  const key = chId+':'+exId;
+  const activos = (localPatrimonio[key].activos||[]).filter(r=>r.nombre || r.valor);
+  const pasivos = (localPatrimonio[key].pasivos||[]).filter(r=>r.nombre || r.valor);
+  saveExerciseState(chId, exId, {activos, pasivos});
+  document.getElementById(`patri-result-${chId}-${exId}`).innerHTML = patrimonioResultHtml(activos, pasivos);
+};
+
+/* ---- creencias de infancia (multi-select con resumen de reprogramación) ---- */
+function renderCreenciasSeleccionExercise(ex, chId, saved){
+  const sel = saved.selected || [];
+  let cards = ex.items.map((it,i)=>`
+    <div class="choice-card ${sel.includes(i)?'selected':''}" onclick="App.toggleCreenciaSel(${chId},'${ex.id}',${i})">
+      <div class="ct">${it.title}</div><div class="cd">${it.manifiesta}</div>
+    </div>`).join('');
+  return `
+    <div class="choice-cards">${cards}</div>
+    <button class="btn btn-dark btn-sm" onclick="App.saveCreenciasSel(${chId},'${ex.id}')">Ver mi resumen</button>
+    <div id="creencias-sel-result-${chId}-${ex.id}">${saved.confirmed ? creenciasSelResultHtml(ex, sel) : ''}</div>
+  `;
+}
+App.toggleCreenciaSel = (chId, exId, i)=>{
+  const saved = exerciseState(chId, exId);
+  let selected = saved.selected || [];
+  if(selected.includes(i)) selected = selected.filter(x=>x!==i); else selected = selected.concat([i]);
+  saveExerciseState(chId, exId, {selected, confirmed:false});
+  render();
+};
+function creenciasSelResultHtml(ex, sel){
+  if(!sel.length){
+    return `<div class="result-box"><div class="result-band">Ninguna te resuena</div><div class="result-desc">Buena señal — sigue construyendo tu camino financiero sin este peso de fondo.</div></div>`;
+  }
+  const items = sel.map(i=>ex.items[i]).map((it,idx)=>`
+    <div class="belief-top">
+      <div class="belief-rank">${idx+1}</div>
+      <div>
+        <div style="font-weight:700;margin-bottom:2px;">${it.title}</div>
+        <div style="font-size:0.82rem;color:var(--ink-soft);margin-bottom:4px;">${it.manifiesta}</div>
+        <div style="font-size:0.86rem;color:var(--forest);"><b>Reprograma a:</b> ${it.nueva}</div>
+      </div>
+    </div>`).join('');
+  return `
+    <div class="result-box">
+      <div class="result-score">${sel.length}</div>
+      <div class="result-band">creencia${sel.length===1?'':'s'} limitante${sel.length===1?'':'s'} identificada${sel.length===1?'':'s'}</div>
+      <div class="result-desc">Esto no te define — es solo lo que aprendiste. A partir de hoy puedes empezar a reemplazarlo, una creencia a la vez.</div>
+    </div>
+    <div style="margin-top:14px;">
+      <div class="likert-group-label" style="margin:0 0 6px;">Tu resumen de reprogramación</div>
+      ${items}
+    </div>
+  `;
+}
+App.saveCreenciasSel = (chId, exId)=>{
+  const saved = exerciseState(chId, exId);
+  saveExerciseState(chId, exId, {selected: saved.selected||[], confirmed:true});
+  document.getElementById(`creencias-sel-result-${chId}-${exId}`).innerHTML = creenciasSelResultHtml(getChapter(chId).exercises.find(e=>e.id===exId), saved.selected||[]);
+};
+
+/* ---- objetivos del 20% (selección + resumen avanza/frena) ---- */
+function renderObjetivosFuturoExercise(ex, chId, saved){
+  const sel = saved.selected || [];
+  let cards = ex.items.map(it=>`
+    <div class="choice-card ${sel.includes(it.key)?'selected':''}" onclick="App.toggleObjetivo(${chId},'${ex.id}','${it.key}')">
+      <div class="ct">${it.label}</div>
+    </div>`).join('');
+  return `
+    <div class="choice-cards">${cards}</div>
+    <button class="btn btn-dark btn-sm" onclick="App.saveObjetivos(${chId},'${ex.id}')">Ver mi resumen</button>
+    <div id="objetivos-result-${chId}-${ex.id}">${saved.confirmed ? objetivosResultHtml(ex, sel) : ''}</div>
+  `;
+}
+App.toggleObjetivo = (chId, exId, key)=>{
+  const saved = exerciseState(chId, exId);
+  let selected = saved.selected || [];
+  if(selected.includes(key)) selected = selected.filter(x=>x!==key); else selected = selected.concat([key]);
+  saveExerciseState(chId, exId, {selected, confirmed:false});
+  render();
+};
+function objetivosResultHtml(ex, sel){
+  if(!sel.length) return `<div class="result-box"><div class="result-band">Aún no seleccionas nada</div><div class="result-desc">Elige al menos un objetivo para ver tu resumen.</div></div>`;
+  const items = sel.map(k=>ex.items.find(i=>i.key===k));
+  const base = items.filter(i=>i.base);
+  const otros = items.filter(i=>!i.base);
+  const baseCompleta = ex.items.filter(i=>i.base).every(i=>sel.includes(i.key));
+  let html = `<div class="result-box"><div class="result-band">Tu resumen</div>`;
+  if(base.length){
+    html += `<div class="result-desc" style="color:var(--forest);"><b>Te ayudan a avanzar ahora mismo:</b> ${base.map(i=>i.label).join(', ')}.</div>`;
+  }
+  if(otros.length){
+    if(baseCompleta){
+      html += `<div class="result-desc" style="color:var(--forest);margin-top:6px;"><b>Ya tienes tu base cubierta, así que estos también suman:</b> ${otros.map(i=>i.label).join(', ')}.</div>`;
+    } else {
+      html += `<div class="result-desc" style="color:var(--rust);margin-top:6px;"><b>Podrían frenarte si aún no tienes resuelto lo esencial:</b> ${otros.map(i=>i.label).join(', ')}. Prioriza primero tu fondo de emergencia y cancelar deudas.</div>`;
+    }
+  }
+  html += `</div>`;
+  return html;
+}
+App.saveObjetivos = (chId, exId)=>{
+  const saved = exerciseState(chId, exId);
+  saveExerciseState(chId, exId, {selected: saved.selected||[], confirmed:true});
+  document.getElementById(`objetivos-result-${chId}-${exId}`).innerHTML = objetivosResultHtml(getChapter(chId).exercises.find(e=>e.id===exId), saved.selected||[]);
+};
+
+/* ---- metas con estrategia especifica (selección + resumen accionable) ---- */
+function renderMetasEstrategiaExercise(ex, chId, saved){
+  const sel = saved.selected || [];
+  let cards = ex.items.map(it=>`
+    <div class="choice-card ${sel.includes(it.key)?'selected':''}" onclick="App.toggleMeta(${chId},'${ex.id}','${it.key}')">
+      <div class="ct">${it.label}</div>
+    </div>`).join('');
+  return `
+    <div class="choice-cards">${cards}</div>
+    <button class="btn btn-dark btn-sm" onclick="App.saveMetas(${chId},'${ex.id}')">Guardar y ver mi estrategia</button>
+    <div id="metas-result-${chId}-${ex.id}">${saved.confirmed ? metasResultHtml(ex, sel) : ''}</div>
+  `;
+}
+App.toggleMeta = (chId, exId, key)=>{
+  const saved = exerciseState(chId, exId);
+  let selected = saved.selected || [];
+  if(selected.includes(key)) selected = selected.filter(x=>x!==key); else selected = selected.concat([key]);
+  saveExerciseState(chId, exId, {selected, confirmed:false});
+  render();
+};
+function metasResultHtml(ex, sel){
+  if(!sel.length) return `<div class="result-box"><div class="result-band">Aún no seleccionas nada</div><div class="result-desc">Elige al menos una meta para ver tu estrategia.</div></div>`;
+  const items = sel.map(k=>ex.items.find(i=>i.key===k)).filter(Boolean);
+  const rows = items.map((it,idx)=>`
+    <div class="belief-top">
+      <div class="belief-rank">${idx+1}</div>
+      <div>
+        <div style="font-weight:700;margin-bottom:2px;">${it.label}</div>
+        <div style="font-size:0.86rem;color:var(--forest);">${it.strategy}</div>
+      </div>
+    </div>`).join('');
+  return `
+    <div class="result-box">
+      <div class="result-score">${sel.length}</div>
+      <div class="result-band">meta${sel.length===1?'':'s'} seleccionada${sel.length===1?'':'s'}</div>
+      <div class="result-desc">Aquí tienes una estrategia concreta para cada una. Empieza por la que más te urja.</div>
+    </div>
+    <div style="margin-top:14px;">
+      <div class="likert-group-label" style="margin:0 0 6px;">Tu estrategia por meta</div>
+      ${rows}
+    </div>
+  `;
+}
+App.saveMetas = (chId, exId)=>{
+  const saved = exerciseState(chId, exId);
+  saveExerciseState(chId, exId, {selected: saved.selected||[], confirmed:true});
+  document.getElementById(`metas-result-${chId}-${exId}`).innerHTML = metasResultHtml(getChapter(chId).exercises.find(e=>e.id===exId), saved.selected||[]);
+};
+
+/* ---- deudas avanzado: tabla + buena/mala + abono extra + avalancha/bola de nieve ---- */
+let localDeudasPro = {};
+function getLocalDeudasPro(chId, exId, saved){
+  const key = chId+':'+exId;
+  if(!localDeudasPro[key]) localDeudasPro[key] = (saved.rows||[]).map(r=>Object.assign({},r));
+  if(!localDeudasPro[key].length) localDeudasPro[key] = [{}];
+  return localDeudasPro[key];
+}
+function renderDeudasProExercise(ex, chId, saved){
+  const rows = getLocalDeudasPro(chId, ex.id, saved);
+  return `
+    <div style="overflow-x:auto;">
+    <table class="deuda-table" id="deudapro-table-${chId}-${ex.id}">
+      <thead><tr><th>Acreedor</th><th>Saldo</th><th>Tasa % anual</th><th>Cuota mensual</th><th>Tipo</th><th></th></tr></thead>
+      <tbody>${deudaProRowsHtml(chId, ex.id, rows)}</tbody>
+    </table>
+    </div>
+    <button class="btn btn-outline btn-sm" onclick="App.addDeudaProRow(${chId},'${ex.id}')">+ Agregar deuda</button>
+    <button class="btn btn-dark btn-sm" onclick="App.saveDeudasPro(${chId},'${ex.id}')">Guardar y calcular</button>
+    <div id="deudapro-result-${chId}-${ex.id}">${saved.rows && saved.rows.length ? deudaProResultHtml(saved.rows) : ''}</div>
+
+    <div class="likert-group-label">Simulador: abona un % extra de tus ingresos</div>
+    <div class="field-grid">
+      <div class="field-row"><label>Ingreso mensual</label><input type="number" id="deudapro-ingreso-${chId}" value="${saved.ingreso||''}" placeholder="0"></div>
+      <div class="field-row"><label>% a abonar extra cada mes</label><input type="number" id="deudapro-pct-${chId}" value="${saved.pct||''}" placeholder="Ej. 10"></div>
+    </div>
+    <button class="btn btn-dark btn-sm" onclick="App.simularDeudasPro(${chId},'${ex.id}')">Comparar Avalancha vs. Bola de Nieve</button>
+    <div id="deudapro-sim-${chId}-${ex.id}">${saved.simHtml||''}</div>
+  `;
+}
+const TIPOS_DEUDA = ['Buena','Mala'];
+function deudaProRowsHtml(chId, exId, rows){
+  if(!rows.length) return `<tr><td colspan="6" style="color:var(--ink-faint);font-size:0.8rem;">Aún no has agregado deudas.</td></tr>`;
+  return rows.map((r,i)=>`
+    <tr data-i="${i}">
+      <td><input value="${r.acreedor||''}" oninput="App.editDeudaPro(${chId},'${exId}',${i},'acreedor',this.value)"></td>
+      <td><input type="number" value="${r.saldo||''}" oninput="App.editDeudaPro(${chId},'${exId}',${i},'saldo',this.value)"></td>
+      <td><input type="number" value="${r.tasa||''}" oninput="App.editDeudaPro(${chId},'${exId}',${i},'tasa',this.value)"></td>
+      <td><input type="number" value="${r.cuota||''}" oninput="App.editDeudaPro(${chId},'${exId}',${i},'cuota',this.value)"></td>
+      <td><select onchange="App.editDeudaPro(${chId},'${exId}',${i},'tipo',this.value)">
+        <option value="" ${!r.tipo?'selected':''}>—</option>
+        ${TIPOS_DEUDA.map(t=>`<option value="${t}" ${r.tipo===t?'selected':''}>${t}</option>`).join('')}
+      </select></td>
+      <td><button class="row-del" onclick="App.delDeudaProRow(${chId},'${exId}',${i})">✕</button></td>
+    </tr>`).join('');
+}
+App.addDeudaProRow = (chId, exId)=>{
+  const key = chId+':'+exId;
+  localDeudasPro[key] = localDeudasPro[key]||[];
+  localDeudasPro[key].push({});
+  document.querySelector(`#deudapro-table-${chId}-${exId} tbody`).innerHTML = deudaProRowsHtml(chId, exId, localDeudasPro[key]);
+};
+App.delDeudaProRow = (chId, exId, i)=>{
+  const key = chId+':'+exId;
+  localDeudasPro[key].splice(i,1);
+  document.querySelector(`#deudapro-table-${chId}-${exId} tbody`).innerHTML = deudaProRowsHtml(chId, exId, localDeudasPro[key]);
+};
+App.editDeudaPro = (chId, exId, i, field, val)=>{
+  const key = chId+':'+exId;
+  localDeudasPro[key][i][field] = val;
+};
+/* Calcula meses e interés total de UNA deuda con cuota fija, sin pagos extra */
+function calcDeudaSimple(saldo, tasaAnual, cuota){
+  const P = n(saldo), r = n(tasaAnual)/100/12, c = n(cuota);
+  if(P<=0) return {months:0, totalInterest:0, ok:true};
+  if(c<=0) return {months:0, totalInterest:0, ok:false};
+  if(r<=0){
+    const months = Math.ceil(P/c);
+    return {months, totalInterest:0, ok: c>0};
+  }
+  if(c <= P*r) return {months:Infinity, totalInterest:Infinity, ok:false}; // la cuota nunca cubre el interés
+  const months = Math.ceil(-Math.log(1-(P*r)/c)/Math.log(1+r));
+  const totalPaid = months*c;
+  return {months, totalInterest: Math.max(0,totalPaid-P), ok:true};
+}
+function deudaProResultHtml(rows){
+  const valid = rows.filter(r=>r.acreedor || r.saldo);
+  let totalSaldo=0, totalInteres=0, hasInsuficiente=false;
+  valid.forEach(r=>{
+    totalSaldo += n(r.saldo);
+    const c = calcDeudaSimple(r.saldo, r.tasa, r.cuota);
+    if(!c.ok) hasInsuficiente = true; else totalInteres += c.totalInterest;
+  });
+  return `<div class="result-box">
+    <div class="result-score">${fmt(totalSaldo)}</div>
+    <div class="result-band">Total que te falta por pagar</div>
+    <div class="result-desc">Intereses estimados si solo pagas la cuota mínima: <b>${fmt(totalInteres)}</b>${hasInsuficiente?' · Una o más cuotas no alcanzan a cubrir el interés — esa deuda nunca se pagaría sola.':''}</div>
+  </div>`;
+}
+App.saveDeudasPro = (chId, exId)=>{
+  const key = chId+':'+exId;
+  const rows = (localDeudasPro[key]||[]).filter(r=>r.acreedor || r.saldo);
+  const prev = exerciseState(chId, exId);
+  saveExerciseState(chId, exId, Object.assign({}, prev, {rows}));
+  document.getElementById(`deudapro-result-${chId}-${exId}`).innerHTML = deudaProResultHtml(rows);
+};
+/* Simulación mes a mes: aplica el extra a la deuda prioritaria según el método (avalancha/bola de nieve) */
+function simulateDebtPayoff(rows, extraMonthly, sortFn){
+  let debts = rows.filter(r=>n(r.saldo)>0).map(r=>({acreedor:r.acreedor||'Deuda', bal:n(r.saldo), rate:n(r.tasa)/100/12, min:n(r.cuota)}));
+  if(!debts.length) return {months:0, totalInterest:0, order:[]};
+  const order = debts.slice().sort(sortFn).map(d=>d.acreedor);
+  let totalInterest = 0, months = 0;
+  let freedPool = 0; // minimos ya liberados de deudas que se terminaron de pagar
+  const maxMonths = 600;
+  while(debts.some(d=>d.bal>0.01) && months < maxMonths){
+    months++;
+    // acumular interes
+    debts.forEach(d=>{ if(d.bal>0){ const interest = d.bal*d.rate; totalInterest += interest; d.bal += interest; } });
+    const sorted = debts.slice().sort(sortFn);
+    // pagar minimos de cada deuda activa
+    sorted.forEach(d=>{
+      if(d.bal<=0) return;
+      let pay = Math.min(d.min, d.bal);
+      d.bal -= pay;
+    });
+    // pool = extra fijo + minimos ya liberados de deudas saldadas en meses anteriores
+    let pool = extraMonthly + freedPool;
+    for(const d of sorted){
+      if(d.bal>0 && pool>0){
+        const pay = Math.min(pool, d.bal);
+        d.bal -= pay; pool -= pay;
+      }
+    }
+    // recalcular el pool liberado para el siguiente mes (deudas ya en 0)
+    freedPool = debts.filter(d=>d.bal<=0.01).reduce((s,d)=>s+d.min,0);
+  }
+  return {months: months>=maxMonths?null:months, totalInterest, order};
+}
+App.simularDeudasPro = (chId, exId)=>{
+  const key = chId+':'+exId;
+  const rows = (localDeudasPro[key]||[]).filter(r=>r.acreedor || r.saldo);
+  if(!rows.length){
+    document.getElementById(`deudapro-sim-${chId}-${exId}`).innerHTML = `<div class="result-box" style="border-left-color:var(--rust);"><div class="result-band" style="color:var(--rust);">Agrega tus deudas arriba primero</div><div class="result-desc">Necesitas al menos una deuda con saldo, tasa y cuota para poder comparar los métodos.</div></div>`;
+    return;
+  }
+  const ingreso = document.getElementById('deudapro-ingreso-'+chId).value;
+  const pct = document.getElementById('deudapro-pct-'+chId).value;
+  const extra = n(ingreso) * (n(pct)/100);
+  const avalancha = simulateDebtPayoff(rows, extra, (a,b)=>b.rate-a.rate);
+  const bola = simulateDebtPayoff(rows, extra, (a,b)=>a.bal-b.bal);
+  const mismoOrden = avalancha.order.length>1 && avalancha.order.join('|')===bola.order.join('|');
+  const simHtml = `
+    <div class="cards-grid cols-2" style="margin-top:10px;">
+      <div class="info-card">
+        <div class="card-title">Método Avalancha</div>
+        <div class="card-body" style="font-size:0.76rem;color:var(--ink-faint);">Ataca primero la deuda con la <b>tasa de interés más alta</b></div>
+        <div class="card-body">🎯 Orden de ataque: <b>${avalancha.order.join(' → ')||'—'}</b></div>
+        <div class="card-body"><b>Tiempo:</b> ${avalancha.months? avalancha.months+' meses' : 'más de 50 años con este abono'}</div>
+        <div class="card-body"><b>Interés total pagado:</b> ${fmt(avalancha.totalInterest)}</div>
+      </div>
+      <div class="info-card">
+        <div class="card-title">Método Bola de Nieve</div>
+        <div class="card-body" style="font-size:0.76rem;color:var(--ink-faint);">Ataca primero la deuda con el <b>saldo más bajo</b></div>
+        <div class="card-body">🎯 Orden de ataque: <b>${bola.order.join(' → ')||'—'}</b></div>
+        <div class="card-body"><b>Tiempo:</b> ${bola.months? bola.months+' meses' : 'más de 50 años con este abono'}</div>
+        <div class="card-body"><b>Interés total pagado:</b> ${fmt(bola.totalInterest)}</div>
+      </div>
+    </div>
+    ${mismoOrden ? `<div class="callout" style="margin-top:10px;">Tu deuda con la tasa más alta también es la de menor saldo — por eso ambos métodos atacan en el mismo orden y dan el mismo resultado. Si agregas una deuda donde el interés más alto no coincida con el saldo más bajo, verás la diferencia entre ambos métodos.</div>` : ''}
+    <p style="font-size:0.78rem;color:var(--ink-faint);margin-top:8px;">Avalancha suele pagar menos interés total. Bola de nieve suele dar victorias más rápidas para mantener la motivación. Extra mensual usado: ${fmt(extra)}.</p>
+  `;
+  const prev = exerciseState(chId, exId);
+  saveExerciseState(chId, exId, Object.assign({}, prev, {ingreso, pct, simHtml}));
+  document.getElementById(`deudapro-sim-${chId}-${exId}`).innerHTML = simHtml;
+};
+
+/* ============================================================
+   RENDER: CHAPTER VIEW
+   ============================================================ */
+function renderChapterView(chId){
+  const ch = getChapter(chId);
+  const parte = getParte(ch.parte);
+  const idx = CHAPTERS.findIndex(c=>c.id===chId);
+  const prevCh = idx>0 ? CHAPTERS[idx-1] : null;
+  const isLast = idx === CHAPTERS.length-1;
+  const done = isDone(chId);
+
+  let html = `
+    <div class="chapter-head">
+      <div class="chapter-numeral">${String(parte.n).padStart(2,'0')}</div>
+      <div class="chapter-head-content">
+        <div class="eyebrow chapter-eyebrow">Parte ${parte.n} · ${parte.title} — Capítulo ${chId} de ${TOTAL_CHAPTERS}</div>
+        <h1 class="chapter-title">${ch.title}</h1>
+        <p class="chapter-sub">${ch.subtitle}</p>
+      </div>
+    </div>
+    <hr class="divider">
+  `;
+  ch.blocks.forEach(b=>{ html += renderBlock(b); });
+  (ch.exercises||[]).forEach(ex=>{ html += renderExercise(ex, chId); });
+  (ch.blocksAfter||[]).forEach(b=>{ html += renderBlock(b); });
+
+  html += `
+    <div class="chapter-footer">
+      <div>${prevCh ? `<span class="footer-link" onclick="App.goChapter(${prevCh.id})" style="cursor:pointer;">← Cap. ${prevCh.id}: ${prevCh.title}</span>` : '<span></span>'}</div>
+      <button class="btn ${done?'btn-outline':'btn-gold'}" onclick="App.completeChapter(${chId})">
+        ${done ? '✓ Completado — ir al siguiente' : (isLast? 'Marcar como completado y terminar' : 'Marcar como completado y continuar →')}
+      </button>
+    </div>
+  `;
+  return html;
+}
+
+/* ============================================================
+   RENDER: DASHBOARD
+   ============================================================ */
+function renderDashboard(){
+  const pct = progressPct();
+  let cards = '';
+
+  // Numeros clave
+  const nu = state.exercises['1:numeros'];
+  cards += dashCard('Tus 5 números', nu && nu.values
+    ? `<div class="mini-stat"><span>Ingresos netos</span><b>${fmt(nu.values.ingresos)}</b></div><div class="mini-stat"><span>Te sobra / falta</span><b>${fmt(n(nu.values.ingresos)-(n(nu.values.fijos)+n(nu.values.variables)))}</b></div>`
+    : null, 1);
+
+  // Autoeval
+  const ae = state.exercises['1:autoeval1'];
+  cards += dashCard('Autoevaluación inicial', ae && ae.score!==undefined
+    ? `<div class="mini-stat"><span>Puntaje</span><b>${ae.score} / 27</b></div><div class="mini-stat"><span>Estado</span><b>${bandFor(ae.score, getChapter(1).exercises[1].bands).label}</b></div>`
+    : null, 1);
+
+  // Historia / creencias
+  const hi = state.exercises['2:creencias_historia'];
+  cards += dashCard('Creencias sobre el dinero', hi && hi.confirmed
+    ? `<div class="mini-stat"><span>Creencias identificadas</span><b>${(hi.selected||[]).length}</b></div>`
+    : null, 2);
+
+  // Fuentes de ingreso
+  const fi = state.exercises['3:fuentes'];
+  const totalIngreso = fi && fi.rows ? fi.rows.reduce((s,r)=>s+n(r.monto),0) : 0;
+  cards += dashCard('Fuentes de ingreso', fi && fi.rows && fi.rows.length
+    ? `<div class="mini-stat"><span>Fuentes registradas</span><b>${fi.rows.length}</b></div><div class="mini-stat"><span>Total mensual</span><b>${fmt(totalIngreso)}</b></div>`
+    : null, 3);
+
+  // Presupuesto
+  const pr = state.exercises['5:presupuesto'];
+  cards += dashCard('Presupuesto 50/30/20', pr && pr.ingreso
+    ? `<div class="mini-stat"><span>Ingreso registrado</span><b>${fmt(pr.ingreso)}</b></div><div class="mini-stat"><span>Para “Sanar” (20%)</span><b>${fmt(n(pr.ingreso)*0.2)}</b></div>`
+    : null, 5);
+
+  // Deudas
+  const de = state.exercises['7:deudas'];
+  const totalDeuda = de && de.rows ? de.rows.reduce((s,r)=>s+n(r.saldo),0) : 0;
+  cards += dashCard('Deudas mapeadas', de && de.rows && de.rows.length
+    ? `<div class="mini-stat"><span>Deudas registradas</span><b>${de.rows.length}</b></div><div class="mini-stat"><span>Total pendiente</span><b>${fmt(totalDeuda)}</b></div>`
+    : null, 7);
+
+  // Patrimonio
+  const pa = state.exercises['8:patrimonio'];
+  cards += dashCard('Tu patrimonio', pa && pa.activos
+    ? (()=>{ const tA=(pa.activos||[]).reduce((s,r)=>s+n(r.valor),0); const tP=(pa.pasivos||[]).reduce((s,r)=>s+n(r.valor),0); return `<div class="mini-stat"><span>Activos</span><b>${fmt(tA)}</b></div><div class="mini-stat"><span>Patrimonio</span><b>${fmt(tA-tP)}</b></div>`; })()
+    : null, 8);
+
+  return `
+    <div class="eyebrow">Mi progreso</div>
+    <h1 class="chapter-title" style="margin-top:8px;">Tus resultados hasta hoy</h1>
+    <div class="dash-hero">
+      <div class="ring-wrap">
+        <svg width="108" height="108" viewBox="0 0 108 108">
+          <circle cx="54" cy="54" r="46" fill="none" stroke="#E3D6BE" stroke-width="10"/>
+          <circle cx="54" cy="54" r="46" fill="none" stroke="#B07F4A" stroke-width="10" stroke-linecap="round"
+            stroke-dasharray="${2*Math.PI*46}" stroke-dashoffset="${2*Math.PI*46*(1-pct/100)}" transform="rotate(-90 54 54)"/>
+        </svg>
+        <div class="ring-num"><b>${pct}%</b><span>${state.completedChapters.length}/${TOTAL_CHAPTERS} caps.</span></div>
+      </div>
+      <div style="max-width:380px;">
+        <p style="margin:0;font-size:0.92rem;color:var(--ink-soft);">Has completado <b>${state.completedChapters.length} de ${TOTAL_CHAPTERS}</b> capítulos. Aquí abajo están tus resultados reales, tal como los guardaste.</p>
+        <button class="btn btn-gold btn-sm" style="margin-top:14px;" onclick="App.goChapter(${currentChapterId()})">Continuar mi camino</button>
+        <button class="btn btn-outline btn-sm" style="margin-top:14px;margin-left:8px;" onclick="App.downloadPDF()">⬇ Descargar en PDF</button>
+        <p style="font-size:0.72rem;color:var(--ink-faint);margin-top:6px;">Se genera un PDF real con tus resultados y se descarga directo a tu dispositivo.</p>
+      </div>
+    </div>
+    <div class="dash-grid">${cards}</div>
+    <div class="danger-zone">
+      ${ui.confirmReset
+        ? `<p style="font-size:0.86rem;">¿Seguro que quieres reiniciar todo tu progreso? Esta acción no se puede deshacer.</p>
+           <button class="btn btn-outline btn-sm" onclick="App.cancelReset()">Cancelar</button>
+           <button class="btn btn-sm" style="background:var(--rust);color:white;margin-left:8px;" onclick="App.doReset()">Sí, reiniciar todo</button>`
+        : `<button class="footer-link" style="background:none;border:none;cursor:pointer;" onclick="App.askReset()">Reiniciar todo mi progreso</button>`
+      }
+    </div>
+  `;
+}
+function dashCard(title, innerHtml, chId){
+  return `<div class="dash-card">
+    <h4>${title} <span style="font-size:0.7rem;color:var(--ink-faint);cursor:pointer;" onclick="App.goChapter(${chId})">Ver →</span></h4>
+    ${innerHtml || `<div class="dash-empty">Aún no has completado este ejercicio.</div>`}
+  </div>`;
+}
+
+/* ---- descargar resumen ---- */
+function buildSummaryText(){
+  let lines = [];
+  lines.push('SANANDO TUS FINANZAS — MI RESUMEN');
+  lines.push('Generado: ' + new Date().toLocaleDateString('es-CR'));
+  lines.push('='.repeat(50));
+
+  const nu = state.exercises['1:numeros'];
+  if(nu && nu.values){
+    lines.push('\n— TUS 5 NÚMEROS —');
+    lines.push('Ingresos netos: '+fmt(nu.values.ingresos));
+    lines.push('Gastos fijos: '+fmt(nu.values.fijos));
+    lines.push('Gastos variables: '+fmt(nu.values.variables));
+    lines.push('Cuota mensual de deudas: '+fmt(nu.values.deuda));
+    lines.push('Sobra/falta al mes: '+fmt(n(nu.values.ingresos)-(n(nu.values.fijos)+n(nu.values.variables)+n(nu.values.deuda))));
+  }
+  const ae = state.exercises['1:autoeval1'];
+  if(ae && ae.score!==undefined){
+    lines.push('\n— AUTOEVALUACIÓN —');
+    lines.push('Puntaje: '+ae.score+' / 27 · '+bandFor(ae.score, getChapter(1).exercises[1].bands).label);
+  }
+  const hi = state.exercises['2:creencias_historia'];
+  if(hi && hi.confirmed && hi.selected && hi.selected.length){
+    lines.push('\n— CREENCIAS IDENTIFICADAS —');
+    const items = getChapter(2).exercises[0].items;
+    hi.selected.forEach(i=>{
+      const it = items[i];
+      lines.push('• '+it.title+' → Reprograma a: '+it.nueva);
+    });
+  }
+  const fi = state.exercises['3:fuentes'];
+  if(fi && fi.rows && fi.rows.length){
+    lines.push('\n— FUENTES DE INGRESO —');
+    fi.rows.forEach(r=>lines.push('• '+(r.fuente||'—')+' ('+(r.tipo||'—')+'): '+fmt(r.monto)));
+  }
+  const di = state.exercises['3:diversificacion'];
+  if(di && di.checked && di.checked.length){
+    const exDi = getChapter(3).exercises[1];
+    const weights = exDi.items.map(it=>it.weight);
+    const minP = weights.filter(w=>w<0).reduce((s,w)=>s+w,0), maxP = weights.filter(w=>w>0).reduce((s,w)=>s+w,0);
+    const score = di.checked.reduce((s,i)=>s+exDi.items[i].weight,0);
+    let pct = Math.round(((score-minP)/((maxP-minP)||1))*100); pct=Math.max(0,Math.min(100,pct));
+    lines.push('Tranquilidad financiera (según tus fuentes): '+pct+'%');
+  }
+  const fl = state.exercises['4:flujo'];
+  if(fl && fl.selected){
+    lines.push('\n— FLUJO DE DINERO —');
+    lines.push('Tu estilo actual: '+fl.selected);
+  }
+  const pr = state.exercises['5:presupuesto'];
+  if(pr && pr.ingreso){
+    lines.push('\n— PRESUPUESTO 50/30/20 —');
+    lines.push('Ingreso: '+fmt(pr.ingreso));
+    lines.push('Gastos fijos (50%): '+fmt(n(pr.ingreso)*0.5));
+    lines.push('Gastos variables (30%): '+fmt(n(pr.ingreso)*0.3));
+    lines.push('Sanar y construir (20%): '+fmt(n(pr.ingreso)*0.2));
+  }
+  const ob = state.exercises['5:objetivos20'];
+  if(ob && ob.confirmed && ob.selected && ob.selected.length){
+    lines.push('Objetivos elegidos con tu 20%: '+ob.selected.join(', '));
+  }
+  const de = state.exercises['7:deudas'];
+  if(de && de.rows && de.rows.length){
+    lines.push('\n— DEUDAS —');
+    de.rows.forEach(r=>lines.push('• '+(r.acreedor||'—')+' | Saldo: '+fmt(r.saldo)+' | Tasa: '+(r.tasa||0)+'% | Cuota: '+fmt(r.cuota)+' | Tipo: '+(r.tipo||'—')));
+  }
+  const pa = state.exercises['8:patrimonio'];
+  if(pa && pa.activos){
+    const tA=(pa.activos||[]).reduce((s,r)=>s+n(r.valor),0), tP=(pa.pasivos||[]).reduce((s,r)=>s+n(r.valor),0);
+    lines.push('\n— PATRIMONIO —');
+    lines.push('Total activos: '+fmt(tA));
+    lines.push('Total pasivos: '+fmt(tP));
+    lines.push('Patrimonio neto: '+fmt(tA-tP));
+  }
+  const ft = state.exercises['9:fondo_tiempo'];
+  if(ft && ft.ingreso){
+    lines.push('\n— FONDO DE EMERGENCIA —');
+    lines.push('Ingreso mensual: '+fmt(ft.ingreso)+' · % destinado: '+(ft.pct||0)+'%');
+  }
+  const rj = state.exercises['11:reajuste'];
+  if(rj && rj.answers){
+    lines.push('\n— REAJUSTE —');
+    lines.push(rj.answers[0]||'');
+    lines.push(rj.answers[1]||'');
+  }
+  const me = state.exercises['12:metas'];
+  if(me && me.confirmed && me.selected && me.selected.length){
+    lines.push('\n— METAS Y ESTRATEGIA —');
+    const items = getChapter(12).exercises[0].items;
+    me.selected.forEach(k=>{
+      const it = items.find(i=>i.key===k);
+      if(it) lines.push('• '+it.label+' → '+it.strategy);
+    });
+  }
+  return lines.join('\n');
+}
+/* ---- generador de PDF propio, con diseño por secciones (sin dependencias externas) ---- */
+// ===== helpers de bajo nivel =====
+function winAnsiBytes(str){
+  const specialMap = {
+    '\u2018':0x91,'\u2019':0x92,'\u201C':0x93,'\u201D':0x94,'\u2022':0x95,'\u2013':0x96,'\u2014':0x97,'\u2122':0x99,'\u2026':0x85
+  };
+  const bytes = [];
+  for(const ch of String(str)){
+    const code = ch.codePointAt(0);
+    if(code < 0x80) bytes.push(code);
+    else if(code >= 0xA0 && code <= 0xFF) bytes.push(code);
+    else if(specialMap[ch]!==undefined) bytes.push(specialMap[ch]);
+    else bytes.push(0x3F);
+  }
+  return bytes;
+}
+function pdfEscapeBytes(bytes){
+  const out = [];
+  for(const b of bytes){
+    if(b===0x28||b===0x29||b===0x5C) out.push(0x5C);
+    out.push(b);
+  }
+  return out;
+}
+function asciiBytes(str){
+  const arr = new Uint8Array(str.length);
+  for(let i=0;i<str.length;i++) arr[i] = str.charCodeAt(i) & 0xFF;
+  return arr;
+}
+function concatBytes(arrays){
+  let total = 0; arrays.forEach(a=>total+=a.length);
+  const out = new Uint8Array(total);
+  let offset = 0; arrays.forEach(a=>{ out.set(a, offset); offset += a.length; });
+  return out;
+}
+function cleanText(s){
+  return String(s).replace(/→/g, '->').replace(/[✔🎯📘⬇]/g, '-');
+}
+function textWidth(str, fontSize, bold){
+  return String(str).length * fontSize * (bold?0.60:0.5);
+}
+function wrapByWidth(str, fontSize, bold, maxWidth){
+  const words = cleanText(str).split(' ');
+  let lines = [], cur = '';
+  words.forEach(w=>{
+    const test = cur? cur+' '+w : w;
+    if(textWidth(test, fontSize, bold) > maxWidth && cur){ lines.push(cur); cur = w; }
+    else cur = test;
+  });
+  if(cur) lines.push(cur);
+  return lines;
+}
+
+// ===== paleta =====
+const COLOR = {
+  gold: [0.694,0.498,0.290],
+  goldLight: [0.902,0.850,0.752],
+  cream: [0.961,0.937,0.894],
+  ink: [0.165,0.133,0.098],
+  inkSoft: [0.42,0.365,0.302],
+  inkFaint: [0.60,0.55,0.48],
+  forest: [0.247,0.365,0.298],
+  rust: [0.545,0.278,0.204],
+  white: [1,1,1]
+};
+
+// ===== motor de paginacion =====
+function makeLayoutEngine(){
+  const pageWidth = 595.28, pageHeight = 841.89;
+  const marginX = 50, marginTop = 792, marginBottom = 46;
+  const usableWidth = pageWidth - marginX*2;
+  let pages = [[]];
+  let pageIdx = 0;
+  let y = marginTop;
+
+  function ensureSpace(h){
+    if(y - h < marginBottom){
+      pages.push([]);
+      pageIdx++;
+      y = marginTop;
+    }
+  }
+  function push(op){ pages[pageIdx].push(op); }
+  function text(x, yy, fontSize, bold, color, str, align){
+    let xx = x;
+    if(align==='right') xx = x - textWidth(str, fontSize, bold);
+    push({op:'text', x:xx, y:yy, fontSize, bold, color, text:str});
+  }
+  function rect(x, yy, w, h, fill){
+    push({op:'rect', x, y:yy, w, h, fill});
+  }
+  return { pageWidth, pageHeight, marginX, marginTop, marginBottom, usableWidth,
+    get y(){ return y; }, set y(v){ y = v; },
+    get pageIdx(){ return pageIdx; },
+    pages, ensureSpace, push, text, rect };
+}
+
+function drawSectionHeader(L, title){
+  L.ensureSpace(30);
+  L.y -= 4;
+  L.rect(L.marginX, L.y-20, L.usableWidth, 24, COLOR.goldLight);
+  L.text(L.marginX+10, L.y-13, 11.5, true, COLOR.ink, title.toUpperCase());
+  L.y -= 32;
+}
+function drawStatsRow(L, label, value, opts){
+  opts = opts||{};
+  const rowH = 18;
+  L.ensureSpace(rowH);
+  const valueColor = opts.negative? COLOR.rust : (opts.positive? COLOR.forest : COLOR.ink);
+  L.text(L.marginX+10, L.y-6, 9.8, false, COLOR.inkSoft, label);
+  L.text(L.marginX+L.usableWidth-10, L.y-6, 10.3, true, valueColor, String(value), 'right');
+  L.rect(L.marginX+10, L.y-rowH+2, L.usableWidth-20, 0.6, COLOR.goldLight);
+  L.y -= rowH;
+}
+function drawListItem(L, main, sub){
+  const mainLines = wrapByWidth(main, 10.3, true, L.usableWidth-24);
+  const subLines = sub? wrapByWidth(sub, 9.6, false, L.usableWidth-24) : [];
+  L.ensureSpace(mainLines.length*13 + subLines.length*12 + 10);
+  L.rect(L.marginX+10, L.y-9, 5, 5, COLOR.gold);
+  mainLines.forEach((ln,i)=>{
+    L.text(L.marginX+24, L.y-6-(i*13), 10.3, true, COLOR.ink, ln);
+  });
+  L.y -= mainLines.length*13;
+  subLines.forEach(ln=>{
+    L.text(L.marginX+24, L.y-6, 9.6, false, COLOR.forest, ln);
+    L.y -= 12;
+  });
+  L.y -= 8;
+  L.rect(L.marginX+10, L.y+3, L.usableWidth-20, 0.6, COLOR.goldLight);
+}
+function drawTable(L, columns, rows){
+  const rowH = 17;
+  const headH = 20;
+  L.ensureSpace(headH);
+  L.rect(L.marginX+10, L.y-headH+2, L.usableWidth-20, headH, COLOR.cream);
+  let cx = L.marginX+16;
+  const colW = L.usableWidth-26;
+  columns.forEach(c=>{
+    if(c.align==='right') L.text(cx+colW*c.width-6, L.y-13, 9, true, COLOR.inkSoft, c.label.toUpperCase(), 'right');
+    else L.text(cx, L.y-13, 9, true, COLOR.inkSoft, c.label.toUpperCase());
+    cx += colW * c.width;
+  });
+  L.y -= headH;
+  rows.forEach(r=>{
+    L.ensureSpace(rowH);
+    let cxx = L.marginX+16;
+    columns.forEach((c,ci)=>{
+      const val = String(r[ci]!=null?r[ci]:'—');
+      if(c.align==='right') L.text(cxx+colW*c.width-6, L.y-6, 9.4, false, COLOR.ink, val, 'right');
+      else L.text(cxx, L.y-6, 9.4, false, COLOR.ink, val);
+      cxx += colW * c.width;
+    });
+    L.rect(L.marginX+10, L.y-rowH+3, L.usableWidth-20, 0.5, COLOR.goldLight);
+    L.y -= rowH;
+  });
+  L.y -= 6;
+}
+
+// ===== ensamblado del PDF binario =====
+function assemblePDF(pages, pageWidth, pageHeight){
+  const objects = [];
+  let nextId = 1;
+  const reserveId = ()=>nextId++;
+  const catalogId = reserveId(), pagesId = reserveId(), fontRegId = reserveId(), fontBoldId = reserveId();
+  const pageIds = pages.map(()=>reserveId());
+  const contentIds = pages.map(()=>reserveId());
+
+  objects.push({id:fontRegId, bytes: asciiBytes(`${fontRegId} 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>\nendobj\n`)});
+  objects.push({id:fontBoldId, bytes: asciiBytes(`${fontBoldId} 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>\nendobj\n`)});
+
+  pages.forEach((ops,i)=>{
+    let sp = [];
+    ops.forEach(op=>{
+      if(op.op==='rect'){
+        const c = op.fill;
+        sp.push(`${c[0].toFixed(3)} ${c[1].toFixed(3)} ${c[2].toFixed(3)} rg\n`);
+        sp.push(`${op.x.toFixed(2)} ${op.y.toFixed(2)} ${op.w.toFixed(2)} ${op.h.toFixed(2)} re\nf\n`);
+      } else if(op.op==='text'){
+        const font = op.bold ? '/F2' : '/F1';
+        const c = op.color;
+        const bytes = pdfEscapeBytes(winAnsiBytes(op.text));
+        const s = bytes.map(b=>String.fromCharCode(b)).join('');
+        sp.push(`${c[0].toFixed(3)} ${c[1].toFixed(3)} ${c[2].toFixed(3)} rg\n`);
+        sp.push(`BT ${font} ${op.fontSize} Tf 1 0 0 1 ${op.x.toFixed(2)} ${op.y.toFixed(2)} Tm (${s}) Tj ET\n`);
+      }
+    });
+    const streamBytes = asciiBytes(sp.join(''));
+    objects.push({id:contentIds[i], bytes: concatBytes([
+      asciiBytes(`${contentIds[i]} 0 obj\n<< /Length ${streamBytes.length} >>\nstream\n`),
+      streamBytes, asciiBytes(`\nendstream\nendobj\n`)
+    ])});
+    objects.push({id:pageIds[i], bytes: asciiBytes(
+      `${pageIds[i]} 0 obj\n<< /Type /Page /Parent ${pagesId} 0 R /Resources << /Font << /F1 ${fontRegId} 0 R /F2 ${fontBoldId} 0 R >> >> /MediaBox [0 0 ${pageWidth} ${pageHeight}] /Contents ${contentIds[i]} 0 R >>\nendobj\n`)});
+  });
+
+  objects.push({id:pagesId, bytes: asciiBytes(`${pagesId} 0 obj\n<< /Type /Pages /Kids [${pageIds.map(id=>id+' 0 R').join(' ')}] /Count ${pageIds.length} >>\nendobj\n`)});
+  objects.push({id:catalogId, bytes: asciiBytes(`${catalogId} 0 obj\n<< /Type /Catalog /Pages ${pagesId} 0 R >>\nendobj\n`)});
+  objects.sort((a,b)=>a.id-b.id);
+
+  const header = asciiBytes('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+  let body = [header];
+  let offsets = [0], running = header.length;
+  objects.forEach(o=>{ offsets[o.id]=running; body.push(o.bytes); running+=o.bytes.length; });
+  const xrefOffset = running, total = nextId;
+  let xref = [`xref\n0 ${total}\n0000000000 65535 f \n`];
+  for(let i=1;i<total;i++) xref.push(String(offsets[i]||0).padStart(10,'0')+' 00000 n \n');
+  body.push(asciiBytes(xref.join('')));
+  body.push(asciiBytes(`trailer\n<< /Size ${total} /Root ${catalogId} 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`));
+  return concatBytes(body);
+}
+
+// ===== construccion del documento a partir de "sections" =====
+function buildSectionsPDF(title, subtitle, sections){
+  const L = makeLayoutEngine();
+
+  L.rect(0, L.pageHeight-118, L.pageWidth, 118, COLOR.ink);
+  L.text(L.marginX, L.pageHeight-52, 22, true, COLOR.white, title);
+  L.text(L.marginX, L.pageHeight-74, 11, false, COLOR.goldLight, subtitle);
+  L.text(L.marginX, L.pageHeight-96, 8.5, false, [0.75,0.72,0.66], 'Generado el '+new Date().toLocaleDateString('es-CR'));
+  L.y = L.pageHeight-118-26;
+
+  sections.forEach(sec=>{
+    drawSectionHeader(L, sec.title);
+    if(sec.kind==='stats'){
+      sec.items.forEach(it=>drawStatsRow(L, it.label, it.value, it));
+    } else if(sec.kind==='list'){
+      sec.items.forEach(it=>drawListItem(L, it.main, it.sub));
+    } else if(sec.kind==='table'){
+      drawTable(L, sec.columns, sec.rows);
+    } else if(sec.kind==='text'){
+      wrapByWidth(sec.text, 10, false, L.usableWidth-20).forEach(ln=>{
+        L.ensureSpace(14);
+        L.text(L.marginX+10, L.y-6, 10, false, COLOR.ink, ln);
+        L.y -= 14;
+      });
+    }
+    L.y -= 10;
+  });
+
+  const total = L.pages.length;
+  L.pages.forEach((ops,i)=>{
+    ops.push({op:'text', x:L.pageWidth/2-70, y:26, fontSize:8, bold:false, color:COLOR.inkFaint, text:`Página ${i+1} de ${total}  ·  Sanando tus Finanzas`});
+  });
+
+  return assemblePDF(L.pages, L.pageWidth, L.pageHeight);
+}
+
+function buildPDFSectionsFromState(state, getChapter, n, fmt, bandFor){
+  const sections = [];
+
+  const nu = state.exercises['1:numeros'];
+  if(nu && nu.values){
+    const v = nu.values;
+    const sobra = n(v.ingresos)-(n(v.fijos)+n(v.variables)+n(v.deuda));
+    sections.push({title:'Tus 5 números', kind:'stats', items:[
+      {label:'Ingresos netos mensuales', value:fmt(v.ingresos)},
+      {label:'Gastos fijos', value:fmt(v.fijos)},
+      {label:'Gastos variables', value:fmt(v.variables)},
+      {label:'Cuota mensual de deudas', value:fmt(v.deuda)},
+      {label:'Balance mensual', value:(sobra<0?'-':'')+fmt(Math.abs(sobra)), negative:sobra<0, positive:sobra>=0}
+    ]});
+  }
+  const ae = state.exercises['1:autoeval1'];
+  if(ae && ae.score!==undefined){
+    const band = bandFor(ae.score, getChapter(1).exercises[1].bands);
+    sections.push({title:'Autoevaluación financiera', kind:'stats', items:[
+      {label:'Puntaje total', value:ae.score+' / 27'},
+      {label:'Estado', value:band.label}
+    ]});
+  }
+  const hi = state.exercises['2:creencias_historia'];
+  if(hi && hi.confirmed && hi.selected && hi.selected.length){
+    const items = getChapter(2).exercises[0].items;
+    sections.push({title:'Creencias identificadas', kind:'list', items: hi.selected.map(i=>({
+      main: items[i].title, sub: 'Reprograma a: '+items[i].nueva
+    }))});
+  }
+  const fi = state.exercises['3:fuentes'];
+  if(fi && fi.rows && fi.rows.length){
+    sections.push({title:'Fuentes de ingreso', kind:'table',
+      columns:[{label:'Fuente',width:0.42},{label:'Tipo',width:0.28},{label:'Monto',width:0.3,align:'right'}],
+      rows: fi.rows.map(r=>[r.fuente||'—', r.tipo||'—', fmt(r.monto)])});
+  }
+  const di = state.exercises['3:diversificacion'];
+  if(di && di.checked && di.checked.length){
+    const exDi = getChapter(3).exercises[1];
+    const weights = exDi.items.map(it=>it.weight);
+    const minP = weights.filter(w=>w<0).reduce((s,w)=>s+w,0), maxP = weights.filter(w=>w>0).reduce((s,w)=>s+w,0);
+    const score = di.checked.reduce((s,i)=>s+exDi.items[i].weight,0);
+    let pct = Math.round(((score-minP)/((maxP-minP)||1))*100); pct=Math.max(0,Math.min(100,pct));
+    sections.push({title:'Tranquilidad financiera', kind:'stats', items:[
+      {label:'Según tus fuentes de ingreso', value:pct+'%', positive:pct>=70, negative:pct<40}
+    ]});
+  }
+  const fl = state.exercises['4:flujo'];
+  if(fl && fl.selected){
+    const ex4 = getChapter(4).exercises[0];
+    const opt = ex4.options.find(o=>o.key===fl.selected);
+    sections.push({title:'Flujo de dinero', kind:'stats', items:[
+      {label:'Tu estilo actual', value: opt?opt.label:fl.selected}
+    ]});
+  }
+  const pr = state.exercises['5:presupuesto'];
+  if(pr && pr.ingreso){
+    sections.push({title:'Presupuesto 50/30/20', kind:'stats', items:[
+      {label:'Ingreso registrado', value:fmt(pr.ingreso)},
+      {label:'Gastos fijos (50%)', value:fmt(n(pr.ingreso)*0.5)},
+      {label:'Gastos variables (30%)', value:fmt(n(pr.ingreso)*0.3)},
+      {label:'Sanar y construir (20%)', value:fmt(n(pr.ingreso)*0.2)}
+    ]});
+  }
+  const ob = state.exercises['5:objetivos20'];
+  if(ob && ob.confirmed && ob.selected && ob.selected.length){
+    const ex5b = getChapter(5).exercises[1];
+    sections.push({title:'Objetivos con tu 20%', kind:'list', items: ob.selected.map(k=>{
+      const it = ex5b.items.find(i=>i.key===k);
+      return {main: it?it.label:k};
+    })});
+  }
+  const de = state.exercises['7:deudas'];
+  if(de && de.rows && de.rows.length){
+    sections.push({title:'Deudas', kind:'table',
+      columns:[{label:'Acreedor',width:0.28},{label:'Saldo',width:0.18,align:'right'},{label:'Tasa',width:0.14,align:'right'},{label:'Cuota',width:0.2,align:'right'},{label:'Tipo',width:0.2}],
+      rows: de.rows.map(r=>[r.acreedor||'—', fmt(r.saldo), (r.tasa||0)+'%', fmt(r.cuota), r.tipo||'—'])});
+  }
+  const pa = state.exercises['8:patrimonio'];
+  if(pa && pa.activos){
+    const tA=(pa.activos||[]).reduce((s,r)=>s+n(r.valor),0), tP=(pa.pasivos||[]).reduce((s,r)=>s+n(r.valor),0);
+    sections.push({title:'Patrimonio', kind:'stats', items:[
+      {label:'Total activos', value:fmt(tA)},
+      {label:'Total pasivos', value:fmt(tP)},
+      {label:'Patrimonio neto', value:(tA-tP<0?'-':'')+fmt(Math.abs(tA-tP)), negative:tA-tP<0, positive:tA-tP>=0}
+    ]});
+  }
+  const ft = state.exercises['9:fondo_tiempo'];
+  if(ft && ft.ingreso){
+    sections.push({title:'Fondo de emergencia', kind:'stats', items:[
+      {label:'Ingreso mensual', value:fmt(ft.ingreso)},
+      {label:'% destinado cada mes', value:(ft.pct||0)+'%'}
+    ]});
+  }
+  const rj = state.exercises['11:reajuste'];
+  if(rj && rj.answers && (rj.answers[0]||rj.answers[1])){
+    const items = [];
+    if(rj.answers[0]) items.push({main: rj.answers[0]});
+    if(rj.answers[1]) items.push({main: rj.answers[1]});
+    sections.push({title:'Reajuste', kind:'list', items});
+  }
+  const me = state.exercises['12:metas'];
+  if(me && me.confirmed && me.selected && me.selected.length){
+    const items = getChapter(12).exercises[0].items;
+    sections.push({title:'Metas y estrategia', kind:'list', items: me.selected.map(k=>{
+      const it = items.find(i=>i.key===k);
+      return it? {main: it.label, sub: it.strategy} : {main:k};
+    })});
+  }
+
+  return sections;
+}
+
+App.downloadPDF = ()=>{
+  try{
+    const sections = buildPDFSectionsFromState(state, getChapter, n, fmt, bandFor);
+    if(!sections.length){
+      alert('Todavía no tienes resultados guardados para incluir en el PDF. Completa al menos un ejercicio primero.');
+      return;
+    }
+    const pdfBytes = buildSectionsPDF('SANANDO TUS FINANZAS', 'Mi resumen completo, por secciones', sections);
+    const blob = new Blob([pdfBytes], {type:"application/pdf"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = "mi-resumen-financiero.pdf";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(()=>URL.revokeObjectURL(url), 1000);
+  }catch(err){
+    console.error("Error generando el PDF:", err);
+    alert("No se pudo generar el PDF. Por favor intenta de nuevo o avísame para revisarlo.");
+  }
+};
+
+/* ---- resumen de cada ejercicio (para la pantalla final dinámica) ---- */
+function exerciseSummaryLine(chId, ex){
+  const saved = state.exercises[chId+':'+ex.id];
+  if(!saved) return null;
+  switch(ex.type){
+    case 'numbers': {
+      if(!saved.values) return null;
+      const v = saved.values;
+      const sobra = n(v.ingresos)-(n(v.fijos)+n(v.variables)+n(v.deuda));
+      return `Ingresos ${fmt(v.ingresos)} · Balance mensual: ${sobra<0?'−':''}${fmt(Math.abs(sobra))}`;
+    }
+    case 'autoeval':
+      if(saved.score===undefined) return null;
+      return `${saved.score}/${ex.max} · ${bandFor(saved.score, ex.bands).label}`;
+    case 'creenciasSeleccion':
+      if(!saved.confirmed || !saved.selected) return null;
+      if(!saved.selected.length) return 'Ninguna creencia limitante seleccionada';
+      return saved.selected.map(i=>ex.items[i].title).join(', ');
+    case 'fuentesIngreso': {
+      if(!saved.rows || !saved.rows.length) return null;
+      const total = saved.rows.reduce((s,r)=>s+n(r.monto),0);
+      return `${saved.rows.length} fuente(s) · Total: ${fmt(total)}`;
+    }
+    case 'checklistScore': {
+      if(!saved.checked || !saved.checked.length) return null;
+      const weights = ex.items.map(it=>it.weight);
+      const minP = weights.filter(w=>w<0).reduce((s,w)=>s+w,0), maxP = weights.filter(w=>w>0).reduce((s,w)=>s+w,0);
+      const score = saved.checked.reduce((s,i)=>s+ex.items[i].weight,0);
+      let pct = Math.round(((score-minP)/((maxP-minP)||1))*100); pct=Math.max(0,Math.min(100,pct));
+      return `${pct}% ${ex.resultLabel||''}`;
+    }
+    case 'checklist':
+      if(!saved.checked || !saved.checked.length) return null;
+      return saved.checked.map(i=>ex.items[i]).join(', ');
+    case 'journal':
+      if(!saved.answers) return null;
+      { const vals = Object.values(saved.answers).filter(Boolean); return vals.length? vals.join(' / ') : null; }
+    case 'choice': {
+      if(!saved.selected) return null;
+      const opt = ex.options.find(o=>o.key===saved.selected);
+      return opt? opt.label : saved.selected;
+    }
+    case 'presupuesto':
+      if(!saved.ingreso) return null;
+      return ex.buckets.map(b=>`${b.label}: ${fmt(n(saved.ingreso)*b.pct/100)}`).join(' · ');
+    case 'objetivosFuturo':
+      if(!saved.confirmed || !saved.selected || !saved.selected.length) return null;
+      return saved.selected.map(k=>{ const it=ex.items.find(i=>i.key===k); return it?it.label:k; }).join(', ');
+    case 'metasEstrategia':
+      if(!saved.confirmed || !saved.selected || !saved.selected.length) return null;
+      return saved.selected.map(k=>{ const it=ex.items.find(i=>i.key===k); return it?it.label:k; }).join(', ');
+    case 'deudasPro': {
+      if(!saved.rows || !saved.rows.length) return null;
+      const totalSaldo = saved.rows.reduce((s,r)=>s+n(r.saldo),0);
+      return `${saved.rows.length} deuda(s) · Pendiente: ${fmt(totalSaldo)}`;
+    }
+    case 'patrimonio': {
+      if(!saved.activos) return null;
+      const tA=(saved.activos||[]).reduce((s,r)=>s+n(r.valor),0), tP=(saved.pasivos||[]).reduce((s,r)=>s+n(r.valor),0);
+      return `Patrimonio: ${fmt(tA-tP)}`;
+    }
+    case 'selfcheck': {
+      if(!saved.checked) return null;
+      const pctSc = Math.round((saved.checked.length/ex.items.length)*100);
+      return `${pctSc}% de consciencia financiera`;
+    }
+    case 'fondoTiempo':
+      if(!saved.ingreso) return null;
+      return `Ingreso ${fmt(saved.ingreso)} · ${saved.pct||0}% mensual`;
+    default: return null;
+  }
+}
+function buildParteResultsHtml(parteN){
+  const parte = getParte(parteN);
+  let html = '';
+  parte.chs.forEach(chId=>{
+    const ch = getChapter(chId);
+    const lines = (ch.exercises||[]).map(ex=>{
+      const line = exerciseSummaryLine(chId, ex);
+      return line? `<div class="mini-stat"><span>${ex.title}</span><b style="text-align:right;font-size:0.76rem;font-weight:600;">${line}</b></div>` : null;
+    }).filter(Boolean);
+    html += `<div class="dash-card" style="margin-bottom:10px;">
+      <h4>Cap. ${chId} · ${ch.title} <span style="font-size:0.7rem;color:var(--ink-faint);cursor:pointer;" onclick="App.goChapter(${chId})">Ir →</span></h4>
+      ${lines.length? lines.join('') : `<div class="dash-empty">Aún no completaste ejercicios aquí.</div>`}
+    </div>`;
+  });
+  return html;
+}
+
+/* ============================================================
+   RENDER: CLOSING
+   ============================================================ */
+function renderClosing(){
+  return `
+    <div class="closing-view">
+      <div class="eyebrow">— El precio del crecimiento —</div>
+      <h1 class="serif" style="font-size:2rem;font-weight:700;margin:14px 0 6px;">El dinero no es el enemigo</h1>
+      <p class="serif" style="font-style:italic;font-size:1.1rem;color:var(--ink-soft);max-width:480px;margin:0 auto;">
+        “La prosperidad no es un destino. Es el resultado de decisiones pequeñas y constantes tomadas durante suficiente tiempo.”
+      </p>
+      <p style="margin-top:18px;font-size:0.86rem;color:var(--ink-soft);">Toca cada parte para ver los resultados que obtuviste.</p>
+      <div class="closing-list" style="text-align:left;">
+        ${PARTES.map(p=>{
+          const open = ui.closingExpanded===p.n;
+          return `<div class="info-card" style="cursor:pointer;" onclick="App.toggleClosingPart(${p.n})">
+            <div class="card-title" style="display:flex;justify-content:space-between;align-items:center;">
+              <span>Parte ${p.n} — ${p.title}</span><span style="color:var(--gold);">${open?'▲':'▼'}</span>
+            </div>
+            <div class="card-body">Capítulo${p.chs.length>1?'s':''} ${p.chs.join(' y ')}</div>
+            ${open? `<div style="margin-top:10px;" onclick="event.stopPropagation();">${buildParteResultsHtml(p.n)}</div>` : ''}
+          </div>`;
+        }).join('')}
+      </div>
+      <button class="btn btn-gold" style="margin-top:18px;" onclick="App.downloadPDF()">⬇ Descargar mis resultados en PDF</button>
+      <p style="font-size:0.72rem;color:var(--ink-faint);margin-top:6px;">Se genera un PDF real con tus resultados y se descarga directo a tu dispositivo.</p>
+      <p style="margin-top:26px;font-size:0.92rem;color:var(--ink-soft);">Como consejo personal: no intentes aplicar todo de golpe. Ve sección por sección, poniendo en práctica cada aprendizaje antes de pasar al siguiente.</p>
+
+      <hr class="divider" style="max-width:480px;margin:32px auto;">
+      <div style="max-width:520px;margin:0 auto;text-align:left;">
+        <p class="serif" style="font-style:italic;font-size:1.05rem;text-align:center;color:var(--ink);">Sanar tus finanzas, como todo lo que vale la pena, requiere tiempo. Esto no es el final — es el inicio de tu vida financiera en abundancia.</p>
+        <div class="likert-group-label" style="margin:26px 0 10px;text-align:center;">En recursos te dejé</div>
+        <div class="cards-grid" style="margin-top:6px;">
+          <div class="info-card">
+            <div class="card-title">📚 Las ideas clave de los 10 mejores libros sobre mentalidad de dinero</div>
+            <div class="card-body">Un resumen de los aprendizajes más importantes de cada uno, para que entrenes tu mente financiera incluso sin tiempo para leerlos todos.</div>
+          </div>
+          <div class="info-card">
+            <div class="card-title">🧾 El machote de presupuesto que yo misma uso</div>
+            <div class="card-body">La plantilla real con la que organizo mis propias finanzas, lista para que la copies y la adaptes a tu vida.</div>
+          </div>
+        </div>
+        <p style="font-size:0.78rem;color:var(--ink-faint);margin-top:14px;text-align:center;">Búscalos en la sección de recursos / bonus de tu guía.</p>
+      </div>
+
+      <button class="btn btn-gold" style="margin-top:28px;" onclick="App.goDashboard()">Ver mi progreso completo</button>
+    </div>
+  `;
+}
+
+/* ============================================================
+   EVENTS + INIT
+   ============================================================ */
+function attachDynamicEvents(){ /* events are inline via onclick/oninput for simplicity */ }
+
+(async function init(){
+  await loadState();
+  render();
+})();
+</script>
+</body>
+</html>
